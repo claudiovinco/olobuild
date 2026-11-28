@@ -331,9 +331,24 @@ class Olobuild_Accordion_Tile extends Olobuild_Tile_Base {
             .<?php echo esc_attr( $uid ); ?> .uk-accordion-title:hover,
             .<?php echo esc_attr( $uid ); ?> .uk-accordion-title:focus,
             .<?php echo esc_attr( $uid ); ?> .uk-accordion-title:active { text-decoration: none; }
+            <?php
+            // La fascia al passaggio (1.4.1490): senza «Header Background» il titolo sotto il mouse si tinge. Col
+            // Padding a 0 ai lati (la Fisarmonica del kit dei temi, 252 su 279) testo e «+» toccavano i bordi della
+            // fascia, anche sul telefono, dove dopo il tocco resta. Allargarla non si può (la voce ha overflow:hidden e
+            // il testo deve restare allineato alla pagina), rientrare il titolo nemmeno: sotto i 12 px per lato niente
+            // fascia, il titolo prende il colore della voce aperta, e solo dove c'è un mouse. Con 12 px o più (o con lo
+            // sfondo del titolo) resta tutto com'era.
+            $fascia_ok = $header_bg || min( $header_pad['left'], $header_pad['right'] ) >= 12;
+            $hover_clr = $header_text_active ?: ( $icon_clr ?: $brand_accent );
+            ?>
             .<?php echo esc_attr( $uid ); ?> .uk-accordion-title:hover {
-                <?php if ( $header_bg ) : ?>filter: brightness(0.97);<?php else : ?>background: rgba(0,0,0,0.025);<?php endif; ?>
+                <?php if ( $header_bg ) : ?>filter: brightness(0.97);<?php elseif ( $fascia_ok ) : ?>background: rgba(0,0,0,0.025);<?php endif; ?>
             }
+            <?php if ( ! $fascia_ok ) : ?>
+            @media (hover: hover) {
+                .<?php echo esc_attr( $uid ); ?> .uk-accordion-title:hover { color: <?php echo $hover_clr; ?>; }
+            }
+            <?php endif; ?>
             /* a11y: anello di focus visibile da tastiera sull'header */
             .<?php echo esc_attr( $uid ); ?> .uk-accordion-title:focus-visible {
                 outline: none;
