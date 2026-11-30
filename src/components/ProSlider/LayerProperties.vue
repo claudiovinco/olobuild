@@ -2074,7 +2074,7 @@ const OPTS_LINK_TARGET = [
   { value: '_blank', label: t('Nuova scheda') },
 ];
 // Il pulsante del livello sa anche aprire un video sopra la pagina (1.4.1492, come il Pulsante: olo-video-finestra.js).
-const OPTS_PULSANTE_TARGET = [...OPTS_LINK_TARGET, { value: 'video', label: t('Video in una finestra') }];
+const OPTS_PULSANTE_TARGET = [...OPTS_LINK_TARGET, { value: 'video', label: t('Video o PDF in una finestra') }];
 const OPTS_TRIGGER = [
   { value: 'click', label: t('Al clic') },
   { value: 'hover', label: t('Al passaggio del mouse (sul telefono al tocco)') },

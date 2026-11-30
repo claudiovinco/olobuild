@@ -1,5 +1,5 @@
 /**
- * OLObuild — «Video in una finestra» (1.4.1492).
+ * OLObuild — «Video o PDF in una finestra» (1.4.1492; i PDF dalla 1.4.1494, vedi sorgente()).
  *
  * Un collegamento con data-olo-video (il Pulsante con «Apri in: Video in una finestra», il pulsante di un livello
  * del Pro Slider con la stessa destinazione) apre il video sopra la pagina, in una finestra, invece di portare su
@@ -39,6 +39,18 @@
       if (m) { return { tipo: 'iframe', src: 'https://player.vimeo.com/video/' + m[1] + '?autoplay=1' }; }
     }
     if (/\.(mp4|webm|ogg|ogv|mov)$/i.test(u.pathname)) { return { tipo: 'video', src: u.href }; }
+    // PDF e documenti (1.4.1494, utente: «quando il pulsante è "apri il pdf" anche qui si può fare pop-up?»):
+    // un file di Google Drive o un documento di Google si vede con la loro anteprima (/preview); un .pdf con il
+    // lettore del browser. Sul telefono Android e iOS un .pdf in una finestra non si legge (si vede solo la prima
+    // pagina o niente): lì il .pdf si apre in una nuova scheda.
+    var drive = host === 'drive.google.com' && u.pathname.match(/\/file\/d\/([\w-]{10,})/);
+    if (drive) { return { tipo: 'iframe', documento: true, src: 'https://drive.google.com/file/d/' + drive[1] + '/preview', apri: u.href }; }
+    var gdoc = host === 'docs.google.com' && u.pathname.match(/^\/(document|presentation|spreadsheets)\/d\/([\w-]{10,})/);
+    if (gdoc) { return { tipo: 'iframe', documento: true, src: 'https://docs.google.com/' + gdoc[1] + '/d/' + gdoc[2] + '/preview', apri: u.href }; }
+    if (/\.pdf$/i.test(u.pathname)) {
+      if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) { return { tipo: 'scheda', src: u.href }; }
+      return { tipo: 'iframe', documento: true, src: u.href, apri: u.href };
+    }
     return null;
   }
 
@@ -55,6 +67,13 @@
       + 'transform:scale(.96);transition:transform .25s ease}'
       + '.olo-vf.is-aperta .olo-vf-schermo{transform:none}'
       + '.olo-vf-schermo.is-verticale{width:min(420px,100%,calc((100vh - 120px) * 9 / 16));aspect-ratio:9/16}'
+      + '.olo-vf-schermo.is-documento{width:min(1000px,100%);height:calc(100vh - 100px);height:calc(100dvh - 100px);aspect-ratio:auto;'
+      + 'background:var(--olo-color-light,#fff)}'
+      + '.olo-vf-apri{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(64px,calc(env(safe-area-inset-right) + 52px));'
+      + 'height:44px;padding:0 16px;border-radius:22px;display:flex;align-items:center;gap:8px;text-decoration:none;font:600 13px/1 inherit;'
+      + 'background:color-mix(in srgb,var(--olo-color-light,#fff) 14%,transparent);color:var(--olo-color-light,#fff)}'
+      + '.olo-vf-apri:hover{background:color-mix(in srgb,var(--olo-color-light,#fff) 26%,transparent)}'
+      + '.olo-vf-apri:focus-visible{outline:2px solid var(--olo-color-primary,#e1474f);outline-offset:3px}'
       + '.olo-vf-schermo iframe,.olo-vf-schermo video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}'
       + '.olo-vf-chiudi{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));'
       + 'width:44px;height:44px;border:0;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;'
@@ -89,7 +108,7 @@
     el.setAttribute('aria-modal', 'true');
     el.setAttribute('aria-label', titolo || 'Video');
     var schermo = document.createElement('div');
-    schermo.className = 'olo-vf-schermo' + (src.verticale ? ' is-verticale' : '');
+    schermo.className = 'olo-vf-schermo' + (src.verticale ? ' is-verticale' : '') + (src.documento ? ' is-documento' : '');
     var media;
     if (src.tipo === 'video') {
       media = document.createElement('video');
@@ -112,10 +131,25 @@
     x.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     el.appendChild(schermo);
     el.appendChild(x);
-    el.addEventListener('click', function (e) { if (!schermo.contains(e.target)) { chiudi(); } });
+    // un documento si può anche aprire a tutta pagina (stampare, scaricare): «Apri in una nuova scheda»
+    var nuova = null;
+    if (src.apri) {
+      nuova = document.createElement('a');
+      nuova.className = 'olo-vf-apri';
+      nuova.href = src.apri;
+      nuova.target = '_blank';
+      nuova.rel = 'noopener noreferrer';
+      nuova.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+      nuova.appendChild(document.createTextNode((window.oloVideoFinestraTesti && window.oloVideoFinestraTesti.nuova) || 'Apri in una nuova scheda'));
+      el.appendChild(nuova);
+    }
+    el.addEventListener('click', function (e) { if (!schermo.contains(e.target) && (!nuova || !nuova.contains(e.target))) { chiudi(); } });
     var tasti = function (e) {
       if (e.key === 'Escape') { e.preventDefault(); chiudi(); }
-      else if (e.key === 'Tab') { e.preventDefault(); x.focus(); } // il fuoco resta nella finestra
+      else if (e.key === 'Tab') { // il fuoco resta fra i comandi della finestra
+        e.preventDefault();
+        if (nuova && document.activeElement === x) { nuova.focus(); } else { x.focus(); }
+      }
     };
     document.addEventListener('keydown', tasti, true);
     aperta = { el: el, tasti: tasti, ritorno: ritorno, overflow: document.documentElement.style.overflow };
@@ -133,6 +167,7 @@
     var src = sorgente(a.getAttribute('href') || '');
     if (!src) { return; }
     e.preventDefault();
+    if (src.tipo === 'scheda') { window.open(src.src, '_blank', 'noopener'); return; }
     apri(src, (a.textContent || '').trim(), a);
   });
 

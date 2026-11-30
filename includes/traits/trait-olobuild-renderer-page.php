@@ -360,7 +360,7 @@ trait Olobuild_Renderer_Page_Trait {
             OLOBUILD_VERSION,
             array( 'in_footer' => true, 'strategy' => 'defer' )
         );
-        // «Video in una finestra» (1.4.1492): un Pulsante o un pulsante del Pro Slider con «Apri in: Video in una
+        // «Video o PDF in una finestra» (1.4.1492, i PDF dalla 1.4.1494): un Pulsante o un pulsante del Pro Slider con «Apri in: Video in una
         // finestra» apre YouTube, Vimeo o un mp4 sopra la pagina. Pochi KB, e i pulsanti possono stare anche nella
         // testata o nel piè: sempre accodato.
         wp_enqueue_script(
@@ -372,7 +372,7 @@ trait Olobuild_Renderer_Page_Trait {
         );
         wp_add_inline_script(
             'olo-video-finestra',
-            'window.oloVideoFinestraTesti=' . wp_json_encode( [ 'chiudi' => __( 'Chiudi', 'olobuilder' ) ] ) . ';',
+            'window.oloVideoFinestraTesti=' . wp_json_encode( [ 'chiudi' => __( 'Chiudi', 'olobuilder' ), 'nuova' => __( 'Apri in una nuova scheda', 'olobuilder' ) ] ) . ';',
             'before'
         );
 

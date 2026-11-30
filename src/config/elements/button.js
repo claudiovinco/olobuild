@@ -72,8 +72,8 @@ export default {
       { value: '_self', label: t('Stessa finestra') },
       { value: '_blank', label: t('Nuova scheda') },
       // 1.4.1492 (utente: «aggiungi la funzione al pulsante che faccia anche popup video»): olo-video-finestra.js
-      { value: 'video', label: t('Video in una finestra') },
-    ], description: t('Video in una finestra: un indirizzo di YouTube (anche uno short), di Vimeo o di un file mp4 si apre sopra la pagina e parte solo al clic; si chiude con la ×, con Esc o cliccando fuori. Con un indirizzo che non è un video il pulsante apre la pagina nella stessa scheda.') },
+      { value: 'video', label: t('Video o PDF in una finestra') },
+    ], description: t('Video o PDF in una finestra: un video di YouTube (anche uno short), di Vimeo o un file mp4, un PDF di Google Drive o un file .pdf si aprono sopra la pagina; il video parte solo al clic, il PDF ha anche «Apri in una nuova scheda». Si chiude con la ×, con Esc o cliccando fuori. Sul telefono un file .pdf si apre in una nuova scheda; un indirizzo che non è un video né un PDF apre la pagina nella stessa scheda.') },
   ],
 
   // ─── STILE ─────────────────────────────────────────────────

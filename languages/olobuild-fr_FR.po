@@ -58741,3 +58741,11 @@ msgstr "Vidéo dans une fenêtre"
 #: 1.4.1492
 msgid "Video in una finestra: un indirizzo di YouTube (anche uno short), di Vimeo o di un file mp4 si apre sopra la pagina e parte solo al clic; si chiude con la ×, con Esc o cliccando fuori. Con un indirizzo che non è un video il pulsante apre la pagina nella stessa scheda."
 msgstr "Vidéo dans une fenêtre : une adresse YouTube (même un short), Vimeo ou un fichier mp4 s’ouvre au-dessus de la page et ne démarre qu’au clic ; elle se ferme avec la ×, avec Échap ou en cliquant à côté. Avec une adresse qui n’est pas une vidéo, le bouton ouvre la page dans le même onglet."
+
+#: 1.4.1494
+msgid "Video o PDF in una finestra"
+msgstr "Vidéo ou PDF dans une fenêtre"
+
+#: 1.4.1494
+msgid "Video o PDF in una finestra: un video di YouTube (anche uno short), di Vimeo o un file mp4, un PDF di Google Drive o un file .pdf si aprono sopra la pagina; il video parte solo al clic, il PDF ha anche «Apri in una nuova scheda». Si chiude con la ×, con Esc o cliccando fuori. Sul telefono un file .pdf si apre in una nuova scheda; un indirizzo che non è un video né un PDF apre la pagina nella stessa scheda."
+msgstr "Vidéo ou PDF dans une fenêtre : une vidéo YouTube (même un short), Vimeo ou un fichier mp4, un PDF Google Drive ou un fichier .pdf s’ouvrent au-dessus de la page ; la vidéo ne démarre qu’au clic, et le PDF propose aussi « Ouvrir dans un nouvel onglet ». Elle se ferme avec la ×, avec Échap ou en cliquant à côté. Sur téléphone, un fichier .pdf s’ouvre dans un nouvel onglet ; une adresse qui n’est ni une vidéo ni un PDF ouvre la page dans le même onglet."
