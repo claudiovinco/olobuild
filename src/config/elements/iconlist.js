@@ -64,6 +64,9 @@ export default {
         { key: 'icon', label: t('Icona'), type: 'icon' },
         { key: 'text', label: t('Testo'), type: 'text' },
         { key: 'link', label: t('Link'), type: 'link', placeholder: t('https://...') },
+        // 1.4.1493 (utente: «tutti i link esterni di siti o pdf esterni aprili in nuova finestra»): prima non c'era
+        { key: 'nuova_scheda', label: t('Apri in una nuova scheda'), type: 'toggle',
+          condition: { field: 'link', op: 'notEmpty' } },
       ],
       newItemDefaults: { icon: 'check', text: t('Nuova voce'), color: '', link: '' },
     },

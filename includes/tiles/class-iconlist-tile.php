@@ -103,7 +103,9 @@ class Olobuild_Iconlist_Tile extends Olobuild_Tile_Base {
                     $item_style .= 'text-decoration:none;color:inherit;';
                 }
                 $ratio = $icon_size > 0 ? round($icon_size / 20, 2) : 1;
-                $tag_open  = $has_link ? '<a href="' . esc_url( $item['link'] ) . '" style="' . $item_style . '">' : '<div style="' . $item_style . '">';
+                // «Apri in una nuova scheda» della voce (1.4.1493): come il retro della Flipcard
+                $nuova     = $has_link && ! empty( $item['nuova_scheda'] ) ? ' target="_blank" rel="noopener noreferrer"' : '';
+                $tag_open  = $has_link ? '<a href="' . esc_url( $item['link'] ) . '"' . $nuova . ' style="' . $item_style . '">' : '<div style="' . $item_style . '">';
                 $tag_close = $has_link ? '</a>' : '</div>';
                 ?>
                 <?php echo $tag_open; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- anchor/div opener built above with esc_url() and a style string assembled from absint() sizes and safe_color_css() colours ?>
