@@ -408,6 +408,11 @@ class Olobuild_Button_Tile extends Olobuild_Tile_Base {
         <div class="olo-button <?php echo esc_attr( $align_class ); ?> <?php echo esc_attr( $uid ); ?>" style="padding: <?php echo esc_attr( $wrap_pad_css ); ?>; overflow: visible;">
             <?php
             $target_attr = $s['target'] === '_blank' ? ' target="_blank" rel="noopener noreferrer"' : ' target="_self"';
+            // «Video in una finestra» (1.4.1492): YouTube, Vimeo o un mp4 si aprono sopra la pagina (olo-video-finestra.js);
+            // un indirizzo che non è un video resta un collegamento nella stessa scheda.
+            if ( 'video' === $s['target'] ) {
+                $target_attr .= ' data-olo-video="1"';
+            }
 
             $text_html = esc_html( $s['text'] );
             $icon_spacing_px = absint( $s['icon_spacing'] ?? 8 );

@@ -1513,6 +1513,11 @@ class Olobuild_ProSlider_Tile extends Olobuild_Tile_Base {
             case 'button':
                 $url    = esc_url( $layer['buttonUrl'] ?? '#' );
                 $target = esc_attr( $layer['buttonTarget'] ?? '_self' );
+                // «Video in una finestra» (1.4.1492): come il Pulsante, il video si apre sopra la pagina (olo-video-finestra.js)
+                $video  = 'video' === $target ? ' data-olo-video="1"' : '';
+                if ( $video ) {
+                    $target = '_self';
+                }
                 $label  = esc_html( $layer['content'] ?? __( 'Pulsante', 'olobuilder' ) );
                 $btn_style = $base_style . 'display:inline-block;text-decoration:none;cursor:pointer;';
                 // Pulsante senza colori: il fondo è il primario (render_layer), il testo il suo
@@ -1520,7 +1525,7 @@ class Olobuild_ProSlider_Tile extends Olobuild_Tile_Base {
                 if ( '' === $color && '' === $this->safe_color_css( $layer['bgColor'] ?? '' ) ) {
                     $btn_style .= 'color:var(--olo-color-primary-contrast, #ffffff);';
                 }
-                return '<a href="' . $url . '" target="' . $target . '" style="' . esc_attr( $btn_style ) . '">' . $label . '</a>';
+                return '<a href="' . $url . '" target="' . $target . '"' . $video . ' style="' . esc_attr( $btn_style ) . '">' . $label . '</a>';
 
             case 'icon':
                 $icon_name = esc_attr( $layer['iconName'] ?? 'star' );

@@ -78,7 +78,7 @@
             </div>
             <div>
               <label class="mps-label">{{ t('Destinazione') }}</label>
-              <FieldSelect ui="dropdown" size="compact" theme="dark" :model-value="layer.buttonTarget" :options="OPTS_LINK_TARGET" @update:model-value="up('buttonTarget', $event)" />
+              <FieldSelect ui="dropdown" size="compact" theme="dark" :model-value="layer.buttonTarget" :options="OPTS_PULSANTE_TARGET" @update:model-value="up('buttonTarget', $event)" />
             </div>
           </template>
           <!-- Icon -->
@@ -2073,6 +2073,8 @@ const OPTS_LINK_TARGET = [
   { value: '_self', label: t('Stessa scheda') },
   { value: '_blank', label: t('Nuova scheda') },
 ];
+// Il pulsante del livello sa anche aprire un video sopra la pagina (1.4.1492, come il Pulsante: olo-video-finestra.js).
+const OPTS_PULSANTE_TARGET = [...OPTS_LINK_TARGET, { value: 'video', label: t('Video in una finestra') }];
 const OPTS_TRIGGER = [
   { value: 'click', label: t('Al clic') },
   { value: 'hover', label: t('Al passaggio del mouse (sul telefono al tocco)') },

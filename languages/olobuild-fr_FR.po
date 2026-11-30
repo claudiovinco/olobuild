@@ -58733,3 +58733,11 @@ msgstr "Premier mois de la liste"
 #: OLObuild 1.4.1489
 msgid "Con «Il primo mese dell’elenco» la pagina si apre su un mese solo: il primo in arrivo o, con «Dal più recente», l’ultimo andato in scena. Gli altri mesi restano a un tocco; senza JavaScript si vedono tutti gli appuntamenti."
 msgstr "Avec « Premier mois de la liste », la page s’ouvre sur un seul mois : le premier à venir ou, avec « Du plus récent », le dernier déjà joué. Les autres mois restent à portée de clic ; sans JavaScript, tous les rendez-vous sont visibles."
+
+#: 1.4.1492
+msgid "Video in una finestra"
+msgstr "Vidéo dans une fenêtre"
+
+#: 1.4.1492
+msgid "Video in una finestra: un indirizzo di YouTube (anche uno short), di Vimeo o di un file mp4 si apre sopra la pagina e parte solo al clic; si chiude con la ×, con Esc o cliccando fuori. Con un indirizzo che non è un video il pulsante apre la pagina nella stessa scheda."
+msgstr "Vidéo dans une fenêtre : une adresse YouTube (même un short), Vimeo ou un fichier mp4 s’ouvre au-dessus de la page et ne démarre qu’au clic ; elle se ferme avec la ×, avec Échap ou en cliquant à côté. Avec une adresse qui n’est pas une vidéo, le bouton ouvre la page dans le même onglet."
