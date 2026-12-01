@@ -144,6 +144,23 @@ class Olobuild_Newsletter {
         $custom_msg = sanitize_text_field( (string) ( $request->get_param( 'success_message' ) ?? '' ) );
         $success_msg = $custom_msg ?: __( 'Iscrizione completata! Ti avviseremo al lancio.', 'olobuild' );
 
+        // 1.4.1500: un gestore delle newsletter (OLOnews) può prendere l'iscrizione: doppio consenso, liste, prova del
+        // consenso. Restituisce [ 'ok' => bool, 'message' => string ]; null = la tiene OLObuild, come prima.
+        $gestita = apply_filters( 'olobuild_newsletter_iscrizione', null, [
+            'email'   => $email,
+            'name'    => $name,
+            'source'  => $source,
+            'privacy' => sanitize_text_field( (string) ( $request->get_param( 'privacy' ) ?? '' ) ),
+            'pagina'  => esc_url_raw( (string) ( $request->get_param( 'page' ) ?? '' ) ),
+            'lingua'  => sanitize_key( (string) ( $request->get_param( 'lang' ) ?? '' ) ),
+            'ip'      => $ip,
+        ] );
+        if ( is_array( $gestita ) ) {
+            return ! empty( $gestita['ok'] )
+                ? self::ok( (string) ( $gestita['message'] ?? $success_msg ) )
+                : self::err( (string) ( $gestita['message'] ?? __( 'Errore durante l\'iscrizione. Riprova.', 'olobuild' ) ), 400 );
+        }
+
         global $wpdb;
         $table = self::table();
 
@@ -308,6 +325,12 @@ class Olobuild_Newsletter {
         }
 
         $total = self::count();
+
+        // 1.4.1500: con OLOnews le iscrizioni nuove vanno lì (doppio consenso, liste, campagne).
+        if ( has_filter( 'olobuild_newsletter_iscrizione' ) && defined( 'OLO_NEWS_VERSION' ) ) {
+            echo '<div class="notice notice-info"><p>' . esc_html__( 'Le iscrizioni nuove vanno in OLOnews, col doppio consenso. Qui restano quelle raccolte prima: da OLOnews › Iscritti › Importa le porti nelle sue liste.', 'olobuild' )
+                . ' <a href="' . esc_url( admin_url( 'admin.php?page=olonews#/iscritti' ) ) . '">' . esc_html__( 'Apri OLOnews', 'olobuild' ) . '</a></p></div>';
+        }
 
         // Paginazione semplice.
         $per_page = 50;
