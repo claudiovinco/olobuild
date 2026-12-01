@@ -175,11 +175,21 @@ class Olobuild_Newsletter {
             'pagina'  => esc_url_raw( (string) ( $request->get_param( 'page' ) ?? '' ) ),
             'lingua'  => sanitize_key( (string) ( $request->get_param( 'lang' ) ?? '' ) ),
             'ip'      => $ip,
+            // 1.4.1505: la tile sa chiedere «Forse intendevi…?»: il gestore controlla il dominio; «conferma_indirizzo» = è giusto così
+            'controlla'          => (bool) $request->get_param( 'controlla' ),
+            'conferma_indirizzo' => (bool) $request->get_param( 'conferma_indirizzo' ),
             // 1.4.1501: i campi in più della tile ([ chiave => valore ]); li pulisce e li salva il gestore
             'campi'   => array_map( function ( $v ) {
                 return substr( sanitize_text_field( (string) $v ), 0, 255 );
             }, array_filter( (array) ( $request->get_param( 'campi' ) ?? [] ), 'is_scalar' ) ),
         ] );
+        if ( is_array( $gestita ) && ! empty( $gestita['proposta'] ) ) {
+            // un dominio che pare sbagliato («gmial.com»): la tile chiede se correggerlo
+            return new WP_REST_Response( [
+                'success' => false,
+                'data'    => [ 'message' => (string) ( $gestita['message'] ?? '' ), 'proposta' => sanitize_email( (string) $gestita['proposta'] ) ],
+            ], 200 );
+        }
         if ( is_array( $gestita ) ) {
             return ! empty( $gestita['ok'] )
                 ? self::ok( (string) ( $gestita['message'] ?? $success_msg ) )

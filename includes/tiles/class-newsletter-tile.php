@@ -183,6 +183,9 @@ class Olobuild_Newsletter_Tile extends Olobuild_Tile_Base {
         .<?php echo $uid; ?> .olo-nl-privacy a{color:inherit;text-decoration:underline}
         .<?php echo $uid; ?> .olo-nl-msg{padding:16px;border-radius:8px;font-size:14px;text-align:center;display:none}
         .<?php echo $uid; ?> .olo-nl-msg.olo-nl-ok{background:<?php echo ! empty( $s['success_bg'] ) ? esc_attr( $s['success_bg'] ) : '#ECFDF5'; ?>;color:<?php echo ! empty( $s['success_color'] ) ? esc_attr( $s['success_color'] ) : '#065F46'; ?>}
+        .<?php echo $uid; ?> .olo-nl-scelta{margin:8px 4px 0;padding:6px 12px;border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+        .<?php echo $uid; ?> .olo-nl-scelta:hover{background:rgba(0,0,0,.06)}
+        .<?php echo $uid; ?> .olo-nl-scelta:focus-visible{outline:2px solid currentColor;outline-offset:2px}
         .<?php echo $uid; ?> .olo-nl-msg.olo-nl-err{background:<?php echo ! empty( $s['error_bg'] ) ? esc_attr( $s['error_bg'] ) : '#FEF2F2'; ?>;color:<?php echo ! empty( $s['error_color'] ) ? esc_attr( $s['error_color'] ) : '#991B1B'; ?>}
         .<?php echo $uid; ?> .olo-nl-loading{opacity:0.6;pointer-events:none}
         <?php if ( $lock_attivo ) : ?>
@@ -373,6 +376,9 @@ class Olobuild_Newsletter_Tile extends Olobuild_Tile_Base {
             // 1.4.1501: i campi in più (OLOnews)
             var extra=document.getElementById('<?php echo esc_js( $uid ); ?>-extra');
             if(extra){payload.campi={};extra.querySelectorAll('[name^="campi["]').forEach(function(x){var k=x.name.slice(6,-1);payload.campi[k]=x.type==='checkbox'?(x.checked?'1':'0'):x.value})}
+            // 1.4.1505: «Forse intendevi…?» (OLOnews controlla il dominio; «No, è giusto» lo rimanda così com'è)
+            payload.controlla=1;
+            if(form.dataset.giusto===email){payload.conferma_indirizzo=1}
             var hp1=form.querySelector('input[name="olo_website_url"]'); if(hp1&&hp1.value){payload.olo_website_url=hp1.value}
             var hp2=form.querySelector('input[name="olo_hp_field"]'); if(hp2&&hp2.value){payload.olo_hp_field=hp2.value}
 
@@ -400,6 +406,16 @@ class Olobuild_Newsletter_Tile extends Olobuild_Tile_Base {
                 var vai=redirectUrl;
                 if(!vai){if(data.data){vai=data.data.redirect||''}}
                 if(vai){setTimeout(function(){window.location.href=vai},1500)}
+              }else if(data&&data.data&&data.data.proposta){
+                var proposta=data.data.proposta;
+                errEl.textContent=msg+' ';
+                [[<?php echo wp_json_encode( olobuild_t( 'Sì, correggi' ) ); ?>,function(){emailField.value=proposta}],[<?php echo wp_json_encode( olobuild_t( 'No, è giusto' ) ); ?>,function(){form.dataset.giusto=email}]].forEach(function(x){
+                  var b=document.createElement('button');b.type='button';b.className='olo-nl-scelta';b.textContent=x[0];
+                  b.addEventListener('click',function(){x[1]();if(form.requestSubmit){form.requestSubmit()}else{form.dispatchEvent(new Event('submit',{cancelable:true}))}});
+                  errEl.appendChild(b);
+                });
+                errEl.style.display='block';
+                var primo=errEl.querySelector('.olo-nl-scelta');if(primo){primo.focus()}
               }else{
                 errEl.textContent=msg||'Errore durante l\'iscrizione';
                 errEl.style.display='block';
