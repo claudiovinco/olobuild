@@ -8,6 +8,9 @@ require_once __DIR__ . '/traits/trait-olobuild-builder-settings.php';
 require_once __DIR__ . '/traits/trait-olobuild-builder-tiles.php';
 
 class Olobuild_Builder {
+    /** Chi apre l'editor visuale (1.4.1495): Editore e Amministratore. Vedi la scheda Permessi & Ruoli. */
+    const CAPACITA_BUILDER = 'edit_others_pages';
+
     use Olobuild_Builder_Cockpit_Trait;
     use Olobuild_Builder_Settings_Trait;
     use Olobuild_Builder_Tiles_Trait;
@@ -688,7 +691,10 @@ class Olobuild_Builder {
             'olobuild',
             __( 'Costruisci', 'olobuild' ),
             __( 'Costruisci', 'olobuild' ),
-            'manage_options',
+            // 1.4.1495 (utente: «dai il builder anche all'Editore»): chi modifica le pagine di tutti, cioè Editore e
+            // Amministratore (prima solo «manage_options»). Le API del builder chiedono già edit_pages; Sistema,
+            // Raccolta, Newsletter e le impostazioni di tutto il sito (cursore, chiavi) restano agli amministratori.
+            self::CAPACITA_BUILDER,
             'olobuilder-templates',
             [ $this, 'render_builder_page' ]
         );
