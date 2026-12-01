@@ -325,6 +325,11 @@ class Olobuild_Newsletter_Tile extends Olobuild_Tile_Base {
               source:(location.pathname||'')+(document.title?(' — '+document.title):''),
               success_message:'<?php echo esc_js( $s['success_message'] ); ?>'
             };
+            // 1.4.1500: la pagina, la lingua e il testo della spunta della privacy, per la prova del consenso di OLOnews
+            var privTxt=form.parentElement.querySelector('.olo-nl-privacy');
+            payload.page=location.origin+location.pathname;
+            payload.lang=(document.documentElement.lang||'').slice(0,2);
+            if(privTxt){payload.privacy=(privTxt.innerText||privTxt.textContent||'').replace(/\s+/g,' ').trim()}
             var hp1=form.querySelector('input[name="olo_website_url"]'); if(hp1&&hp1.value){payload.olo_website_url=hp1.value}
             var hp2=form.querySelector('input[name="olo_hp_field"]'); if(hp2&&hp2.value){payload.olo_hp_field=hp2.value}
 

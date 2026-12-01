@@ -3,6 +3,10 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1500 - 2026-12-01 (Newsletter: pronta per OLOnews)
+- Newsletter: con OLOnews attivo, chi si iscrive dalla tile Newsletter riceve un'email per confermare, ed entra nelle liste di OLOnews solo dopo il clic. Resta scritto quando e da quale pagina si è iscritto, e con quale testo della privacy. Senza OLOnews la tile funziona come prima.
+- Olobuild › Newsletter: con OLOnews attivo un avviso dice che le iscrizioni nuove vanno lì, e da dove portare in OLOnews quelle raccolte prima.
+
 ## v1.4.1499 - 2026-12-01 (Spettacoli: gallerie in righe ordinate, foto che si aprono grandi)
 - Spettacoli: le gallerie di WordPress nel testo dello spettacolo («Aggiungi media › Crea galleria») mettono le foto in righe ordinate, intere e nelle loro proporzioni. Prima una foto più alta delle vicine spingeva quelle della riga dopo a gradini. Sul telefono le foto stanno su due colonne.
 - Spettacoli: se la galleria collega le foto al loro file («Collegamento a: File multimediale»), al clic la foto si apre grande sopra la pagina e si passa alle altre con le frecce. Prima si lasciava la pagina per aprire il solo file dell'immagine.
