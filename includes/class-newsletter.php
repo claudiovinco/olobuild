@@ -20,6 +20,27 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Olobuild_Newsletter {
 
+    /**
+     * 1.4.1501: i campi in più che un gestore delle newsletter (OLOnews) chiede all'iscritto, per la tile Newsletter:
+     * [ [ chiave, nome, tipo (testo|numero|data|scelta|si_no), opzioni ] ]. Senza gestore: nessuno, e la tile non
+     * mostra il controllo.
+     */
+    public static function campi_extra() {
+        $out = [];
+        foreach ( (array) apply_filters( 'olobuild_newsletter_campi', [] ) as $c ) {
+            if ( is_array( $c ) && ! empty( $c['chiave'] ) && ! empty( $c['nome'] ) ) {
+                $out[] = [
+                    'chiave'  => sanitize_key( $c['chiave'] ),
+                    'nome'    => (string) $c['nome'],
+                    'tipo'    => in_array( $c['tipo'] ?? '', [ 'testo', 'numero', 'data', 'scelta', 'si_no' ], true ) ? $c['tipo'] : 'testo',
+                    'opzioni' => array_values( array_map( 'strval', (array) ( $c['opzioni'] ?? [] ) ) ),
+                ];
+            }
+        }
+        return $out;
+    }
+
+
     /** Versione schema DB — bump per forzare dbDelta. */
     const DB_VERSION = '1.0.0';
 
@@ -154,6 +175,10 @@ class Olobuild_Newsletter {
             'pagina'  => esc_url_raw( (string) ( $request->get_param( 'page' ) ?? '' ) ),
             'lingua'  => sanitize_key( (string) ( $request->get_param( 'lang' ) ?? '' ) ),
             'ip'      => $ip,
+            // 1.4.1501: i campi in più della tile ([ chiave => valore ]); li pulisce e li salva il gestore
+            'campi'   => array_map( function ( $v ) {
+                return substr( sanitize_text_field( (string) $v ), 0, 255 );
+            }, array_filter( (array) ( $request->get_param( 'campi' ) ?? [] ), 'is_scalar' ) ),
         ] );
         if ( is_array( $gestita ) ) {
             return ! empty( $gestita['ok'] )

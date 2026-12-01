@@ -979,6 +979,10 @@ const resolvedOptions = computed(() => {
       // «Indice argomenti»: i tipi con argomenti e sottoargomenti (e le Pagine); vuoto = quello del contenuto aperto.
       return [{ value: '', label: t('Quello del contenuto aperto') }, ...(md.tipiArgomenti || [])];
     }
+    if (props.field.optionsSource === 'campiNewsletter') {
+      // I campi in più della tile Newsletter: quelli che OLOnews chiede all'iscritto (Iscritti › Campi)
+      return md.campiNewsletter || [];
+    }
     if (props.field.optionsSource === 'campiAllegati') {
       // I campi Allegati dei tipi di contenuto (Impostazioni › Tipi di contenuto); il primo è «Elenco qui sotto».
       return md.campiAllegati?.length ? md.campiAllegati : [{ value: '', label: t('Elenco qui sotto') }];
@@ -1349,7 +1353,7 @@ const fieldProps = computed(() => {
     case 'media': return { ...base, accept: mediaAccept.value };
     case 'editor': return { ...base, mode: props.field.mode || 'inline', strumenti: props.field.strumenti || null, aCapo: !!props.field.aCapo };
     case 'icon-select': return { ...base, options: props.field.options || [] };
-    case 'multi_pills': return { ...base, options: props.field.options || [] };
+    case 'multi_pills': return { ...base, options: props.field.optionsSource ? resolvedOptions.value : (props.field.options || []) };
     case 'megapanel-map': return { ...base, vuoto: props.field.vuoto || '' };
     case 'mappa-stati': return { ...base, tileSettings: props.tileSettings };
     case 'tabella': return { ...base, tileSettings: props.tileSettings };

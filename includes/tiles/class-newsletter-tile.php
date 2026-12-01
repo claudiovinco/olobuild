@@ -23,6 +23,7 @@ class Olobuild_Newsletter_Tile extends Olobuild_Tile_Base {
         'icon_name'         => '',
         'icon_image'        => '',
         'show_name'         => false,
+        'campi_extra'       => '',
         'name_placeholder'  => 'Il tuo nome',
         'email_placeholder' => 'La tua email',
         'button_text'       => 'Iscriviti',
@@ -160,6 +161,13 @@ class Olobuild_Newsletter_Tile extends Olobuild_Tile_Base {
         .<?php echo $uid; ?> .olo-nl-form{display:flex;<?php echo $is_h ? 'flex-direction:row;gap:8px;align-items:stretch' : 'flex-direction:column;gap:10px'; ?>}
         .<?php echo $uid; ?> .olo-nl-form input[type="text"],
         .<?php echo $uid; ?> .olo-nl-form input[type="email"]{height:<?php echo $ih; ?>px;padding:0 14px;background:<?php echo esc_attr($s['input_bg']); ?>;color:<?php echo esc_attr($s['input_color']); ?>;border:1px solid <?php echo esc_attr($s['input_border']); ?>;border-radius:<?php echo $ir; ?>px;font-size:14px;outline:none;transition:border-color 0.2s<?php if ( $ir_h ) echo ', ' . $ir_h['transition']; ?>;<?php echo $is_h ? 'flex:1;min-width:0' : 'flex:none;width:100%;box-sizing:border-box'; ?>}<?php if ( $ir_h ) : ?>.<?php echo $uid; ?> .olo-nl-form input[type="email"]:hover{border-radius:<?php echo $ir_h['css']; ?> !important}<?php endif; ?>
+        .<?php echo $uid; ?> .olo-nl-extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.625em;margin:0 0 .625em;text-align:left}
+        .<?php echo $uid; ?> .olo-nl-extra label{display:flex;flex-direction:column;gap:.3em;font-size:13px;color:inherit}
+        .<?php echo $uid; ?> .olo-nl-extra label.olo-nl-si{flex-direction:row;align-items:center;gap:.5em}
+        .<?php echo $uid; ?> .olo-nl-extra input:not([type="checkbox"]),
+        .<?php echo $uid; ?> .olo-nl-extra select{height:<?php echo $ih; ?>px;padding:0 .85em;background:<?php echo esc_attr($s['input_bg']); ?>;color:<?php echo esc_attr($s['input_color']); ?>;border:1px solid <?php echo esc_attr($s['input_border']); ?>;border-radius:<?php echo $ir; ?>px;font:inherit;font-size:14px;width:100%;box-sizing:border-box;outline:none}
+        .<?php echo $uid; ?> .olo-nl-extra input[type="checkbox"]{width:18px;height:18px;accent-color:var(--olo-color-primary,#e1474f)}
+        .<?php echo $uid; ?> .olo-nl-extra input:focus,.<?php echo $uid; ?> .olo-nl-extra select:focus{border-color:<?php echo esc_attr($focus_b); ?>;box-shadow:0 0 0 3px color-mix(in srgb, var(--olo-color-primary, #e1474f) 30%, transparent)}
         .<?php echo $uid; ?> .olo-nl-form input:focus{border-color:<?php echo esc_attr($focus_b); ?>;box-shadow:0 0 0 3px color-mix(in srgb, var(--olo-color-primary, #e1474f) 30%, transparent)}
         <?php if ( ! empty( $s['input_placeholder_color'] ) ) : ?>.<?php echo $uid; ?> .olo-nl-form input::placeholder{color:<?php echo esc_attr($s['input_placeholder_color']); ?>;opacity:1}<?php else : /* vuoto: era il grigio del browser (#757575), 3,2:1 sui fondi crema; ora il testo del campo al 70%, come nel Modulo */ ?>.<?php echo $uid; ?> .olo-nl-form input::placeholder{color:currentColor;opacity:.7}<?php endif; ?>
         .<?php echo $uid; ?> .olo-nl-btn{height:<?php echo $ih; ?>px;padding:0 <?php echo $is_minimal ? '16' : '24'; ?>px;background:<?php echo esc_attr($btn_bg); ?>;color:<?php echo esc_attr($s['btn_color']); ?>;border:none;border-radius:<?php echo $br; ?>px;font-size:<?php echo absint($s['btn_font_size']); ?>px;font-weight:<?php echo esc_attr($s['btn_font_weight']); ?>;cursor:pointer;transition:background <?php echo esc_attr( $btn_bg_dur ); ?>,transform 0.15s<?php if ( $br_h ) echo ', ' . $br_h['transition']; ?>;display:inline-flex;align-items:center;gap:6px;justify-content:center;white-space:nowrap;<?php echo $is_h ? '' : 'width:100%'; ?>}
@@ -208,6 +216,32 @@ class Olobuild_Newsletter_Tile extends Olobuild_Tile_Base {
             <div class="olo-nl-msg olo-nl-ok" id="<?php echo esc_attr( $uid ); ?>-ok"></div>
             <div class="olo-nl-msg olo-nl-err" id="<?php echo esc_attr( $uid ); ?>-err"></div>
 
+            <?php
+            // 1.4.1501: i campi in più scelti nella tile, fra quelli che il gestore delle newsletter (OLOnews) chiede
+            $scelti = $s['campi_extra'] ?? '';
+            $scelti = is_array( $scelti ) ? $scelti : array_filter( array_map( 'trim', explode( ',', (string) $scelti ) ) ); // multi_pills: «citta,compleanno»
+            $extra  = array_values( array_filter( Olobuild_Newsletter::campi_extra(), function ( $c ) use ( $scelti ) {
+                return in_array( $c['chiave'], $scelti, true );
+            } ) );
+            if ( $extra ) :
+            ?>
+              <div class="olo-nl-extra" id="<?php echo esc_attr( $uid ); ?>-extra">
+                <?php if ( ! empty( $s['show_name'] ) ) : // coi campi in più il nome sta con loro, primo: prima di Città, non dopo ?>
+                  <label><?php echo esc_html( olobuild_t( 'Nome' ) ); ?><input type="text" name="name" placeholder="<?php echo esc_attr( $s['name_placeholder'] ); ?>" autocomplete="name" /></label>
+                <?php endif; ?>
+                <?php foreach ( $extra as $c ) :
+                    $nome = 'campi[' . sanitize_key( $c['chiave'] ) . ']'; ?>
+                  <?php if ( 'si_no' === $c['tipo'] ) : ?>
+                    <label class="olo-nl-si"><input type="checkbox" name="<?php echo esc_attr( $nome ); ?>" value="1" /> <?php echo esc_html( $c['nome'] ); ?></label>
+                  <?php elseif ( 'scelta' === $c['tipo'] ) : ?>
+                    <label><?php echo esc_html( $c['nome'] ); ?><select name="<?php echo esc_attr( $nome ); ?>"><option value=""></option><?php foreach ( (array) $c['opzioni'] as $o ) : ?><option><?php echo esc_html( $o ); ?></option><?php endforeach; ?></select></label>
+                  <?php else : ?>
+                    <label><?php echo esc_html( $c['nome'] ); ?><input type="<?php echo esc_attr( [ 'numero' => 'number', 'data' => 'date' ][ $c['tipo'] ] ?? 'text' ); ?>" name="<?php echo esc_attr( $nome ); ?>"<?php echo 'numero' === $c['tipo'] ? ' step="any"' : ' maxlength="255"'; ?> /></label>
+                  <?php endif; ?>
+                <?php endforeach; ?>
+              </div>
+            <?php endif; ?>
+
             <form class="olo-nl-form" id="<?php echo esc_attr( $uid ); ?>-form" novalidate>
               <?php if ( ! empty( $s['honeypot'] ) ) : ?>
                 <div style="position:absolute;left:-9999px;top:-9999px" aria-hidden="true">
@@ -216,7 +250,7 @@ class Olobuild_Newsletter_Tile extends Olobuild_Tile_Base {
                 </div>
               <?php endif; ?>
 
-              <?php if ( ! empty( $s['show_name'] ) ) : ?>
+              <?php if ( ! empty( $s['show_name'] ) && ! $extra ) : ?>
                 <input type="text" name="name" placeholder="<?php echo esc_attr( $s['name_placeholder'] ); ?>" autocomplete="name" />
               <?php endif; ?>
               <input type="email" name="email" placeholder="<?php echo esc_attr( $s['email_placeholder'] ); ?>" required autocomplete="email" />
@@ -318,7 +352,7 @@ class Olobuild_Newsletter_Tile extends Olobuild_Tile_Base {
             errEl.style.display='none';
 
             // Payload mirato per il gestore newsletter dedicato.
-            var nameField=form.querySelector('input[name="name"]');
+            var nameField=form.parentElement.querySelector('input[name="name"]');
             var payload={
               email:email,
               name:nameField?nameField.value:'',
@@ -330,6 +364,9 @@ class Olobuild_Newsletter_Tile extends Olobuild_Tile_Base {
             payload.page=location.origin+location.pathname;
             payload.lang=(document.documentElement.lang||'').slice(0,2);
             if(privTxt){payload.privacy=(privTxt.innerText||privTxt.textContent||'').replace(/\s+/g,' ').trim()}
+            // 1.4.1501: i campi in più (OLOnews)
+            var extra=document.getElementById('<?php echo esc_js( $uid ); ?>-extra');
+            if(extra){payload.campi={};extra.querySelectorAll('[name^="campi["]').forEach(function(x){var k=x.name.slice(6,-1);payload.campi[k]=x.type==='checkbox'?(x.checked?'1':'0'):x.value})}
             var hp1=form.querySelector('input[name="olo_website_url"]'); if(hp1&&hp1.value){payload.olo_website_url=hp1.value}
             var hp2=form.querySelector('input[name="olo_hp_field"]'); if(hp2&&hp2.value){payload.olo_hp_field=hp2.value}
 
@@ -347,6 +384,7 @@ class Olobuild_Newsletter_Tile extends Olobuild_Tile_Base {
                 form.style.display='none';
                 var priv=form.parentElement.querySelector('.olo-nl-privacy');
                 if(priv)priv.style.display='none';
+                if(extra)extra.style.display='none';
                 okEl.textContent=msg||'<?php echo esc_js( $s['success_message'] ); ?>';
                 okEl.style.display='block';
 

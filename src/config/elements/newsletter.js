@@ -29,6 +29,7 @@ export default {
     icon_name: '',
     icon_image: '',
     show_name: false,
+    campi_extra: '', // le chiavi separate da virgola (come ogni multi_pills)
     name_placeholder: t('Il tuo nome'),
     email_placeholder: t('La tua email'),
     button_text: t('Iscriviti'),
@@ -143,6 +144,11 @@ export default {
     { key: 'name_placeholder', label: t('Testo nel campo nome'), type: 'text',
       condition: { field: 'show_name', value: true } },
     { key: 'email_placeholder', label: t('Testo nel campo email'), type: 'text' },
+    // 1.4.1501: i campi personalizzati di OLOnews (città, compleanno…) chiesti all'iscritto. Il controllo c'è solo se
+    // OLOnews ne ha: senza, non farebbe niente.
+    { key: 'campi_extra', label: t('Campi in più'), type: 'multi_pills', optionsSource: 'campiNewsletter',
+      show: () => ((window.oloData && window.oloData.campiNewsletter) || []).length > 0,
+      description: t('I campi personalizzati di OLOnews segnati «Chiesto all’iscritto» (OLOnews › Iscritti › Campi). Compaiono nel modulo sopra l’email e arrivano nella scheda dell’iscritto.') },
     { key: 'button_text', label: t('Testo pulsante'), type: 'text' },
     { key: 'button_icon', label: t('Icona nel pulsante'), type: 'toggle' },
     { key: 'button_icon_name', label: t('Icona'), type: 'icon', condition: { field: 'button_icon', value: true },
