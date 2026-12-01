@@ -554,6 +554,11 @@ class Olobuild_Spettacoli {
         }
         // Il segnaposto del testo lungo scritto nel testo stesso resta parola (non lo ripete dentro di sé).
         $c = str_replace( '{spettacolo:contenuto}', '&#123;spettacolo:contenuto&#125;', $c );
+        // Una galleria di WordPress con le foto collegate al loro file (link="file") le apre grandi nella lightbox del
+        // sito, come la tile Immagine, invece di lasciare la pagina per il solo file (1.4.1499).
+        $c = preg_replace_callback( '/<div\b[^>]*\bclass=[\'"](?:[^\'"]*\s)?gallery(?=[\s\'"])[^>]*>/i', static function ( $m ) {
+            return false === strpos( $m[0], 'uk-lightbox' ) ? substr( $m[0], 0, -1 ) . ' data-uk-lightbox="animation: fade">' : $m[0];
+        }, $c );
         return self::stile_corpo() . '<div class="olo-articolo">' . $c . '</div>';
     }
 
@@ -566,7 +571,7 @@ class Olobuild_Spettacoli {
         $fatto   = true;
         $colonne = '';
         for ( $n = 1; $n <= 9; $n++ ) {
-            $colonne .= '.olo-articolo .gallery-columns-' . $n . ' .gallery-item{width:' . round( 100 / $n, 4 ) . '%}';
+            $colonne .= '.olo-articolo .gallery-columns-' . $n . '{grid-template-columns:repeat(' . $n . ',minmax(0,1fr))}';
         }
         return '<style>.olo-articolo::after,.olo-articolo .gallery::after{content:"";display:table;clear:both}'
             . '.olo-articolo>:first-child{margin-top:0}.olo-articolo>:last-child{margin-bottom:0}'
@@ -579,10 +584,15 @@ class Olobuild_Spettacoli {
             // il riquadro del consenso ai cookie e l'iframe che rimette dopo arrivano con larghezza e altezza scritte sull'elemento
             . '.olo-articolo-media>*{position:absolute!important;inset:0;width:100%!important;height:100%!important;margin:0!important;box-sizing:border-box}'
             . '.olo-articolo-media iframe{border:0}'
-            . '.olo-articolo .gallery{margin:1.6em -6px;clear:both}.olo-articolo .gallery-item{float:left;margin:0;padding:6px;box-sizing:border-box;text-align:center}'
-            . '.olo-articolo .gallery-item img{display:block;margin:0 auto}' . $colonne
+            // 1.4.1499: le foto della galleria in righe (griglia), non più affiancate coi float: una foto più alta delle
+            // vicine fermava la riga dopo a gradini. Intere, nelle loro proporzioni: niente tagli.
+            . '.olo-articolo .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start;margin:1.6em 0;clear:both}'
+            . '.olo-articolo .gallery-item{margin:0;width:auto;text-align:center}'
+            . '.olo-articolo .gallery-item img{display:block;width:100%;height:auto;margin:0}'
+            . '.olo-articolo .gallery-item a{display:block;cursor:zoom-in}'
+            . '.olo-articolo .gallery-item a:focus-visible{outline:2px solid currentColor;outline-offset:2px}' . $colonne
             . '@media (max-width:640px){.olo-articolo .alignleft,.olo-articolo .alignright{float:none;margin:1em 0}'
-            . '.olo-articolo .gallery:not(.gallery-columns-1) .gallery-item{width:50%}}</style>';
+            . '.olo-articolo .gallery:not(.gallery-columns-1){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}</style>';
     }
 
     /**
