@@ -3,6 +3,9 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1503 - 2026-12-01 (Newsletter: i campi in più di OLOnews)
+- Newsletter › Campi in più: con OLOnews puoi chiedere nel modulo anche i campi personalizzati segnati «Chiesto all'iscritto» (città, compleanno, una scelta fra voci, sì o no). Compaiono sopra l'email, coi colori dei campi della tile, e arrivano nella scheda dell'iscritto in OLOnews. Senza OLOnews il controllo non c'è.
+
 ## v1.4.1500 - 2026-12-01 (Newsletter: pronta per OLOnews)
 - Newsletter: con OLOnews attivo, chi si iscrive dalla tile Newsletter riceve un'email per confermare, ed entra nelle liste di OLOnews solo dopo il clic. Resta scritto quando e da quale pagina si è iscritto, e con quale testo della privacy. Senza OLOnews la tile funziona come prima.
 - Olobuild › Newsletter: con OLOnews attivo un avviso dice che le iscrizioni nuove vanno lì, e da dove portare in OLOnews quelle raccolte prima.

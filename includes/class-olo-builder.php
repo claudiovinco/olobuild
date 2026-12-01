@@ -1340,6 +1340,10 @@ class Olobuild_Builder {
             'taxonomies'     => $this->get_public_taxonomies(),
             'termini'        => $this->get_terms_map(),
             'campiAllegati'  => class_exists( 'Olobuild_Tipi_Contenuto' ) ? Olobuild_Tipi_Contenuto::scelte_allegati() : [],
+            // 1.4.1501: i campi in più che un gestore delle newsletter (OLOnews) chiede all'iscritto, per la tile Newsletter
+            'campiNewsletter' => array_values( array_map( function ( $c ) {
+                return [ 'value' => (string) $c['chiave'], 'label' => (string) $c['nome'] ];
+            }, Olobuild_Newsletter::campi_extra() ) ),
             'metaPrefixes'   => $this->get_meta_prefixes(),
             'metaKeys'       => $this->get_meta_keys_map(),
             'serviceList'    => $this->get_service_list(),

@@ -22,7 +22,7 @@ import { computed } from 'vue';
 import { t } from '@/i18n';
 
 const props = defineProps({
-  modelValue: { type: String, default: '' },
+  modelValue: { type: [String, Array], default: '' }, // di solito «a,b»; un elenco salvato da un'importazione va bene uguale
   options: { type: Array, default: () => [] },
 });
 
@@ -30,6 +30,7 @@ const emit = defineEmits(['update:modelValue']);
 
 const selected = computed(() => {
   if (!props.modelValue) return [];
+  if (Array.isArray(props.modelValue)) return props.modelValue.map(String);
   // Split su virgola + pipe legacy (es. sort_options 'date|title' di postgrid).
   return props.modelValue.split(/[|,]/).map(s => s.trim()).filter(Boolean);
 });
