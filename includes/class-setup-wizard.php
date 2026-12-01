@@ -34,6 +34,93 @@ class Olobuild_Setup_Wizard {
         // qualunque richiesta successiva non rientra qui. Il notice resta come fallback
         // per i casi in cui il redirect viene saltato (bulk activate, AJAX, multisite).
         add_action( 'admin_init', [ $this, 'maybe_first_run_redirect' ], 2 );
+
+        // La copertina di Hello Olobuild in Aspetto → Temi anche dove il tema era già installato (1.4.1496).
+        add_action( 'load-themes.php', [ $this, 'copertina_tema' ] );
+        // «Personalizza» di Hello Olobuild apre Palette & Stili di OLObuild, non l'editor del sito di WordPress.
+        add_filter( 'wp_prepare_themes_for_js', [ $this, 'personalizza_tema' ] );
+        // …e accanto i pulsanti delle altre regolazioni principali (1.4.1497).
+        add_action( 'admin_footer-themes.php', [ $this, 'pulsanti_tema' ] );
+    }
+
+    /**
+     * Nella scheda di Hello Olobuild attivo (Aspetto › Temi, clic sul tema) i pulsanti che portano alle regolazioni
+     * principali di Olobuild: Tipografia, Spaziature, le pagine (Costruisci), l'assegnazione dei template. «Font» di
+     * WordPress lì si nasconde: per questo tema i caratteri stanno in Tipografia (la voce di menu Aspetto › Font resta).
+     * La scheda la disegna WordPress in JavaScript a ogni apertura: i pulsanti si aggiungono quando compare.
+     */
+    public function pulsanti_tema() {
+        if ( get_stylesheet() !== 'hello-olobuild' ) return;
+        $cfg     = admin_url( 'admin.php?page=olobuilder-settings&tab=' );
+        $pulsanti = [];
+        if ( current_user_can( 'manage_options' ) ) {
+            $pulsanti[] = [ __( 'Tipografia', 'olobuild' ), $cfg . 'tipografia' ];
+            $pulsanti[] = [ __( 'Spaziature', 'olobuild' ), $cfg . 'spaziature' ];
+        }
+        if ( current_user_can( Olobuild_Builder::CAPACITA_BUILDER ) ) {
+            $pulsanti[] = [ __( 'Pagine', 'olobuild' ), admin_url( 'admin.php?page=olobuilder-templates' ) ];
+        }
+        if ( current_user_can( 'manage_options' ) ) {
+            $pulsanti[] = [ __( 'Assegnazione template', 'olobuild' ), $cfg . 'tplconditions' ];
+        }
+        $dati = [
+            'nome'     => wp_get_theme( 'hello-olobuild' )->get( 'Name' ),
+            'pulsanti' => $pulsanti,
+        ];
+        ?>
+        <script>
+        (function () {
+            var d = <?php echo wp_json_encode( $dati ); ?>;
+            function aggiungi() {
+                var o = document.querySelector('.theme-overlay');
+                if (!o) return;
+                var nome = o.querySelector('.theme-name');
+                var zona = o.querySelector('.theme-actions .active-theme');
+                if (!nome || !zona || zona.querySelector('.olo-tema-azione')) return;
+                if (nome.textContent.trim().indexOf(d.nome) !== 0) return;
+                // display, non hidden: lo stile .button di WordPress (inline-block) vincerebbe sull'attributo
+                zona.querySelectorAll('a[href*="font-library"]').forEach(function (a) { a.style.display = 'none'; });
+                var dopo = zona.querySelector('.customize') || zona.firstElementChild;
+                d.pulsanti.forEach(function (p) {
+                    var a = document.createElement('a');
+                    a.className = 'button olo-tema-azione';
+                    a.href = p[1];
+                    a.textContent = p[0];
+                    // lo spazio fra un pulsante e l'altro, come quelli di WordPress (separati da uno spazio nel testo)
+                    if (dopo && dopo.parentNode === zona) { dopo.after(' ', a); dopo = a; } else { zona.append(' ', a); }
+                });
+            }
+            new MutationObserver(aggiungi).observe(document.body, { childList: true, subtree: true });
+            aggiungi();
+        })();
+        </script>
+        <?php
+    }
+
+    /**
+     * Il tema di Olobuild non ha niente da regolare nell'editor del sito: colori, caratteri e spazi stanno in
+     * Sistema › Palette & Stili. Chi non può aprirla (niente manage_options) tiene il collegamento di WordPress.
+     */
+    public function personalizza_tema( $temi ) {
+        if ( isset( $temi['hello-olobuild']['actions'] ) && ! empty( $temi['hello-olobuild']['actions']['customize'] )
+            && current_user_can( 'manage_options' ) ) {
+            $temi['hello-olobuild']['actions']['customize'] = admin_url( 'admin.php?page=olobuilder-settings&tab=colori' );
+        }
+        return $temi;
+    }
+
+    /**
+     * Hello Olobuild senza copertina compariva in Aspetto → Temi come un riquadro a scacchi: il tema si copia dal
+     * plugin solo la prima volta, quindi la copertina arrivata dopo si aggiunge qui, solo se manca.
+     */
+    public function copertina_tema() {
+        $tema = wp_get_theme( 'hello-olobuild' );
+        if ( ! $tema->exists() || $tema->get_screenshot() ) return;
+        $da = OLOBUILD_PATH . 'includes/theme-bundle/screenshot.png';
+        $a  = $tema->get_stylesheet_directory() . '/screenshot.png';
+        if ( is_readable( $da ) && is_writable( dirname( $a ) ) && @copy( $da, $a ) ) {
+            wp_clean_themes_cache();
+        }
     }
 
     /**

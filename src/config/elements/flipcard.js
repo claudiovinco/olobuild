@@ -282,7 +282,7 @@ export default {
     withHover({ key: 'back_cta_radius', label: t('Raggio pulsante'), type: 'border-radius', condition: { field: 'back_cta_text', op: 'notEmpty' } }),
 
     { type: 'separator', label: t('Forma') },
-    { key: 'card_height', label: t('Altezza'), type: 'range', unit: 'px', min: 200, max: 600, step: 10 },
+    { key: 'card_height', label: t('Altezza'), type: 'range', unit: 'px', min: 160, max: 600, step: 10, responsive: true },
     withHover({ key: 'card_border_radius', label: t('Raggio'), type: 'border-radius' }),
     withHover(
       { key: 'card_border', label: t('Bordo scheda'), type: 'border' },
