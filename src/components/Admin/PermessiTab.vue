@@ -24,7 +24,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L2 19l3 3 7.3-7.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z"/></svg>
       </div>
       <div>
-        <h3>{{ t('Ruoli del sito') }} <InfoTip :titolo="t('Ruoli del sito')" :testo="t('L\'editor visuale si apre solo con il permesso «Gestire le opzioni» (amministratori). I livelli per ruolo (solo contenuti, solo design) non sono ancora applicati nel builder.')" /></h3>
+        <h3>{{ t('Ruoli del sito') }} <InfoTip :titolo="t('Ruoli del sito')" :testo="t('L\'editor visuale si apre a chi può modificare le pagine di tutti: Editore e Amministratore. Sistema, Raccolta, Newsletter e le impostazioni di tutto il sito (cursore, chiavi dei servizi) restano agli amministratori. Il ruolo di una persona si cambia da Utenti; i permessi di un ruolo, con un plugin dei ruoli. I livelli per ruolo (solo contenuti, solo design) non sono ancora applicati nel builder.')" /></h3>
       </div>
     </div>
     <div class="cfg-card-body perm-body">
@@ -43,7 +43,7 @@
             <th scope="row" class="perm-name">{{ r.name }}</th>
             <td class="perm-num">{{ r.users }}</td>
             <td>
-              <span class="cfg-pill" :class="r.manage_options ? 'ok' : 'off'"><span class="dot"></span>{{ r.manage_options ? t('Sì') : t('No') }}</span>
+              <span class="cfg-pill" :class="apreBuilder(r) ? 'ok' : 'off'"><span class="dot"></span>{{ apreBuilder(r) ? t('Sì') : t('No') }}</span>
             </td>
           </tr>
         </tbody>
@@ -58,13 +58,16 @@ import { t } from '@/i18n';
 import InfoTip from '@/components/Builder/InfoTip.vue';
 import { okOrThrow } from './cfgSave';
 
+// 1.4.1495: Editore e Amministratore («builder» dal server; le versioni di prima mandavano solo manage_options)
+const apreBuilder = (r) => (r.builder !== undefined ? !!r.builder : !!r.manage_options);
+
 // Sola lettura sui dati veri (GET /role-manager): niente valori scritti nel
 // codice, niente puntino «da salvare», niente partecipazione a «Salva
 // impostazioni». La vecchia matrice inventata mandava { roles, matrix,
 // advanced } e il server riduceva l'accesso ai soli amministratori.
 const showToast = inject('showToast', () => {});
 
-const state = ref(null);      // { configured, allowed: [slug], roles: [{ slug, name, users, edit_pages, manage_options }] }
+const state = ref(null);      // { configured, allowed: [slug], roles: [{ slug, name, users, edit_pages, manage_options, builder }] }
 const loading = ref(true);
 const error = ref('');
 const resetting = ref(false);

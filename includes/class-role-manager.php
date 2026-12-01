@@ -539,6 +539,8 @@ class Olobuild_Role_Manager {
                 'users'          => isset( $avail[ $slug ] ) ? (int) $avail[ $slug ] : 0,
                 'edit_pages'     => ! empty( $caps['edit_pages'] ),
                 'manage_options' => ! empty( $caps['manage_options'] ),
+                // chi può aprire l'editor visuale (1.4.1495: Editore e Amministratore)
+                'builder'        => ! empty( $caps[ Olobuild_Builder::CAPACITA_BUILDER ] ) || ! empty( $caps['manage_options'] ),
             ];
         }
 
