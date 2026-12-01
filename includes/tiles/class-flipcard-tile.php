@@ -272,6 +272,16 @@ class Olobuild_FlipCard_Tile extends Olobuild_Tile_Base {
                 justify-content: <?php echo $back_valign; ?>;
                 text-align: <?php echo $back_align; ?>;
             }
+            <?php // Il clic va alla faccia che si vede (1.4.1496): la faccia girata di spalle resta «colpibile» anche
+                  // con backface-visibility nascosta, e a scheda girata il fronte si prendeva il clic del link
+                  // del retro, che così non portava da nessuna parte. ?>
+            .<?php echo $uid; ?> .olo-fc-back { pointer-events: none; }
+            .<?php echo $uid; ?>.olo-fc-flipped .olo-fc-front { pointer-events: none; }
+            .<?php echo $uid; ?>.olo-fc-flipped .olo-fc-back { pointer-events: auto; }
+            <?php if ( $trigger === 'hover' ) : ?>
+            .<?php echo $uid; ?>:hover .olo-fc-front { pointer-events: none; }
+            .<?php echo $uid; ?>:hover .olo-fc-back { pointer-events: auto; }
+            <?php endif; ?>
 
             .<?php echo $uid; ?> .olo-fc-icon {
                 line-height: 1;
@@ -329,7 +339,18 @@ class Olobuild_FlipCard_Tile extends Olobuild_Tile_Base {
                 .<?php echo $uid; ?>.olo-fc-flipped .olo-fc-inner {
                     transform: <?php echo $flip_transform; ?> !important;
                 }
+                <?php // qui il passaggio del mouse non gira la carta: il clic resta alla faccia che si vede ?>
+                .<?php echo $uid; ?>:not(.olo-fc-flipped):hover .olo-fc-front { pointer-events: auto; }
+                .<?php echo $uid; ?>:not(.olo-fc-flipped):hover .olo-fc-back { pointer-events: none; }
             }
+            <?php
+            // L'Altezza per dispositivo (1.4.1498): senza valore restano il 75% (tablet) e il 60% (telefono) qui sopra,
+            // che non guardano il testo: un retro lungo perdeva il pulsante, tagliato fuori dalla carta.
+            echo $this->css_per_dispositivo( $s, 'card_height', '.' . $uid, static function ( $v ) {
+                $v = intval( $v );
+                return $v > 0 ? 'height:' . $v . 'px !important;' : '';
+            } );
+            ?>
             <?php
             // Il disegno che uno stile ha e che non è un valore (16 nov 2026): prima «Vetro», «Neon», «Adesivo» e
             // «Inclinato in 3D» erano solo colori, e «Aurora» due sfumature in esadecimale che il renderer scartava.

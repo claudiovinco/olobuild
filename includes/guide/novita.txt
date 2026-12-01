@@ -3,6 +3,15 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1498 - 2026-12-01 (Flip Card: il link del retro si clicca; pulsanti di Hello Olobuild)
+- Flip Card: con la scheda girata, il pulsante o il link del retro non portava da nessuna parte, perché il clic andava al fronte, girato di spalle ma ancora lì. Ora il clic va sempre alla faccia che vedi: il fronte a scheda ferma, il retro a scheda girata, col mouse sopra o dopo un tocco sul telefono.
+- Flip Card › Altezza: ora ha il selettore del dispositivo. Senza un valore per tablet e telefono la carta resta al 75% e al 60% dell'altezza, come prima; con un retro lungo puoi darle più spazio e il pulsante non resta tagliato fuori.
+- Aspetto › Temi: nella scheda di Hello Olobuild attivo, accanto a «Personalizza», ci sono Tipografia, Spaziature, Pagine e Assegnazione template. «Font» di WordPress lì non compare più: per questo tema i caratteri si scelgono in Tipografia.
+- Aspetto › Temi: «Personalizza» di Hello Olobuild apre Sistema › Palette & Stili di Olobuild, dove stanno colori, caratteri e spazi del sito. Prima apriva l'editor del sito di WordPress, che con questo tema non ha niente da regolare.
+
+## v1.4.1496 - 2026-12-01 (Hello Olobuild ha la sua copertina)
+- Aspetto › Temi: Hello Olobuild, il tema di Olobuild, compariva come un riquadro vuoto a scacchi e non si riconosceva. Ora ha la sua copertina col marchio. Sui siti dove il tema era già installato la copertina si aggiunge da sé la prima volta che apri Aspetto › Temi.
+
 ## v1.4.1490 - 2026-11-28 (Fisarmonica: la fascia al passaggio non tocca più il testo)
 - Fisarmonica: senza sfondo del titolo, col mouse sopra il titolo si tingeva di una fascia leggera. Con il Padding del titolo a 0 ai lati, come nelle Fisarmoniche dei temi, testo e «+» toccavano i bordi della fascia, e sul telefono la fascia restava anche dopo il tocco. Ora, se il titolo ha meno di 12 px ai lati, al passaggio del mouse prende il colore della voce aperta, senza fascia; sul telefono non resta niente. Testo e «+» stanno dove stavano. Con 12 px o più ai lati, o con uno sfondo del titolo, non cambia niente.
 
