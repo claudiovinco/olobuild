@@ -3,6 +3,9 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1504 - 2026-12-01 (Newsletter: il testo dei campi si legge sempre)
+- Newsletter: sui temi scuri, coi colori di partenza, il testo scritto nei campi era chiaro sul fondo chiaro del campo (l'email e la data quasi invisibili) e la scritta del pulsante era bianca sul primario giallo. Ora, quando i due colori non si leggono, il testo prende da solo il chiaro o lo scuro della Palette.
+
 ## v1.4.1503 - 2026-12-01 (Newsletter: i campi in più di OLOnews)
 - Newsletter › Campi in più: con OLOnews puoi chiedere nel modulo anche i campi personalizzati segnati «Chiesto all'iscritto» (città, compleanno, una scelta fra voci, sì o no). Compaiono sopra l'email, coi colori dei campi della tile, e arrivano nella scheda dell'iscritto in OLOnews. Senza OLOnews il controllo non c'è.
 
