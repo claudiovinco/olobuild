@@ -592,6 +592,8 @@ class Olobuild_Form_Handler {
             $value = self::link_file( $value );
             if ( is_array( $value ) ) {
                 $body_lines[] = "{$label}: " . implode( ', ', $value );
+            } elseif ( false !== strpos( (string) $value, "\n" ) ) {
+                $body_lines[] = "{$label}:\n" . trim( (string) $value ) . "\n"; // un testo su più righe (il preventivo) va a capo
             } else {
                 $body_lines[] = "{$label}: {$value}";
             }
@@ -602,6 +604,9 @@ class Olobuild_Form_Handler {
         $body_lines[] = 'IP: ' . $this->get_client_ip();
         $body_lines[] = 'Data: ' . wp_date( 'd/m/Y H:i:s' );
         $body_lines[] = 'Pagina: ' . wp_get_referer();
+        if ( ! empty( $config['lingua'] ) ) {
+            $body_lines[] = 'Lingua: ' . sanitize_key( (string) $config['lingua'] ); // per rispondere nella sua lingua
+        }
 
         $body = implode( "\n", $body_lines );
 
@@ -652,16 +657,41 @@ class Olobuild_Form_Handler {
             $ar_message = sanitize_textarea_field( $config['auto_reply_message'] ?? '' );
 
             if ( $ar_message ) {
+                $copia    = ! empty( $config['auto_reply_copia'] );
                 $ar_body  = $ar_message . "\n\n";
+                // Copia dei dati: solo i campi del modulo con la loro etichetta (nella lingua della pagina), mai i
+                // campi nascosti, i file, le password o quelli che il gestore aggiunge (controllo della pagina).
+                if ( $copia ) {
+                    $righe = [];
+                    foreach ( (array) ( $config['etichette'] ?? [] ) as $nome => $etichetta ) {
+                        $v = $sanitized[ sanitize_key( (string) $nome ) ] ?? '';
+                        $v = is_array( $v ) ? implode( ', ', array_filter( array_map( 'strval', $v ) ) ) : trim( (string) $v );
+                        if ( '' === $v ) {
+                            continue;
+                        }
+                        $righe[] = sanitize_text_field( (string) $etichetta ) . ":\n" . $v . "\n";
+                    }
+                    if ( $righe ) {
+                        $titolo   = sanitize_text_field( (string) ( $config['copia_titolo'] ?? '' ) );
+                        $ar_body .= ( '' !== $titolo ? $titolo . "\n" . str_repeat( '─', 40 ) . "\n\n" : '' ) . implode( "\n", $righe ) . "\n";
+                    }
+                }
                 $ar_body .= str_repeat( '─', 40 ) . "\n";
                 /* translators: %s: nome del sito */
-                $ar_body .= sprintf( olobuild_t( 'Questo è un messaggio automatico da %s.' ), $site_name ) . "\n";
-                $ar_body .= olobuild_t( 'Non rispondere a questa email.' ) . "\n";
+                $piede    = $copia && ! empty( $config['copia_piede'] ) ? sanitize_text_field( (string) $config['copia_piede'] ) : olobuild_t( 'Questo è un messaggio automatico da %s.' );
+                $ar_body .= ( false !== strpos( $piede, '%s' ) ? sprintf( $piede, $site_name ) : $piede ) . "\n";
+                if ( ! $copia ) {
+                    $ar_body .= olobuild_t( 'Non rispondere a questa email.' ) . "\n";
+                }
 
                 $ar_headers = [
                     'Content-Type: text/plain; charset=UTF-8',
                     'From: ' . $from_name . ' <' . $from_email . '>',
                 ];
+                // Con la copia si può rispondere: la risposta va a chi riceve le richieste.
+                if ( $copia ) {
+                    $ar_headers[] = 'Reply-To: ' . $from_name . ' <' . $to . '>';
+                }
 
                 wp_mail( $reply_email, "[{$site_name}] {$ar_subject}", $ar_body, $ar_headers );
             }

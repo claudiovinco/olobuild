@@ -30,6 +30,10 @@ class Olobuild_Form_Tile extends Olobuild_Tile_Base {
         'auto_reply'        => false,
         'auto_reply_subject'=> 'Grazie per averci contattato',
         'auto_reply_message'=> 'Abbiamo ricevuto il tuo messaggio e ti risponderemo al più presto.',
+        // Nella conferma anche quello che la persona ha scritto, campo per campo (1.4.1506): chi chiede un
+        // preventivo ritrova le sue scelte, e rispondendo scrive al destinatario del modulo.
+        'auto_reply_copia'        => false,
+        'auto_reply_copia_titolo' => 'Ecco cosa ci hai scritto',
         'submit_text'       => 'Invia messaggio',
         'submit_icon'       => '',
         'submit_icon_pos'   => 'left',
@@ -494,6 +498,28 @@ JS;
             $form_config_data['page_min_tiles']    = max( 1, absint( $s['page_min_tiles'] ?? 8 ) );
             $form_config_data['page_min_sections'] = max( 1, absint( $s['page_min_sections'] ?? 3 ) );
             $form_config_data['page_min_personal'] = min( 100, absint( $s['page_min_personal'] ?? 50 ) );
+        }
+
+        // Copia dei dati nella conferma: nel config firmato solo se accesa (gli altri moduli stampano lo stesso token di
+        // prima). Le etichette e le frasi fisse si prendono qui, dove la lingua della pagina è nota: la conferma arriva
+        // nella lingua in cui la persona ha compilato.
+        if ( ! empty( $s['auto_reply'] ) && ! empty( $s['auto_reply_copia'] ) ) {
+            $etichette = [];
+            foreach ( $fields as $f ) {
+                $ft = $f['field_type'] ?? 'text';
+                $nm = sanitize_key( (string) ( $f['name'] ?? '' ) );
+                if ( '' === $nm || in_array( $ft, [ 'step', 'hidden', 'file', 'password', 'password_confirm' ], true ) ) {
+                    continue;
+                }
+                $et               = trim( wp_strip_all_tags( (string) ( $f['label'] ?? '' ) ) );
+                $etichette[ $nm ] = '' !== $et ? $et : $nm;
+            }
+            $form_config_data['auto_reply_copia'] = true;
+            $form_config_data['copia_titolo']     = sanitize_text_field( (string) ( $s['auto_reply_copia_titolo'] ?? '' ) );
+            $form_config_data['etichette']        = $etichette;
+            /* translators: %s: nome del sito */
+            $form_config_data['copia_piede']      = olobuild_t( 'Questo è un messaggio automatico da %s.' );
+            $form_config_data['lingua']           = class_exists( 'Olo_Lang_Language' ) ? sanitize_key( (string) Olo_Lang_Language::detect_current_lang() ) : '';
         }
 
         // HubSpot, ActiveCampaign, ConvertKit e Brevo: l'inspector li offre e l'handler li
