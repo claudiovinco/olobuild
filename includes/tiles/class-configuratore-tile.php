@@ -1444,6 +1444,7 @@ var k=ultimo?v.indexOf(ultimo):-1;
 nuovo=k>-1?v.slice(0,k)+blocco+v.slice(k+ultimo.length):blocco+"\n\n"+v;
 }}
 f.value=nuovo;
+if(f.tagName==="TEXTAREA"){var nr=nuovo.split(String.fromCharCode(10)).length+1;if(nr>(f.rows||2)){f.rows=Math.min(nr,24);}}
 try{f.dispatchEvent(new Event("input",{bubbles:true}));f.dispatchEvent(new Event("change",{bubbles:true}));}catch(e){}
 return true;
 }
