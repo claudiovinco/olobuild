@@ -728,6 +728,15 @@ class Olobuild_Form_Handler {
             $this->send_to_brevo( $sanitized, $config );
         }
 
+        // 12f. 1.4.1509: chi ascolta l'invio del modulo (OLOnews iscrive col doppio consenso chi ha spuntato la casella
+        //      della newsletter). La spunta conta solo se la casella era nel modulo: il config firmato lo dice, nessuno
+        //      la aggiunge dal browser.
+        $dati_azione = $sanitized;
+        if ( ! empty( $config['newsletter_olonews'] ) && $request->get_param( '_olo_newsletter' ) ) {
+            $dati_azione['_olo_newsletter'] = '1';
+        }
+        do_action( 'olobuild_modulo_inviato', $dati_azione, $config );
+
         // 13. Store submission in database if enabled
         $form_id = sanitize_text_field( $request->get_param( '_olo_form_id' ) ?? '' );
         $da_salvare = $sanitized;

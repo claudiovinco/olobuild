@@ -160,6 +160,9 @@ export default {
     page_min_personal: 50,
     privacy_checkbox: false,
     privacy_text: 'Accetto il trattamento dei dati personali secondo la <a href="/privacy-policy">Privacy Policy</a>',
+    // 1.4.1509: la casella facoltativa della newsletter, quando c'è OLOnews
+    newsletter_olonews: false,
+    newsletter_testo: 'Voglio ricevere la newsletter',
     ...textEffectsDefaults,
     text_effect_target: 'label',
     border: { ...borderDefault },
@@ -416,6 +419,13 @@ export default {
     { key: 'privacy_checkbox', label: t('Casella del consenso'), type: 'toggle' },
     { key: 'privacy_text', label: t('Testo consenso'), type: 'text',
       condition: { field: 'privacy_checkbox', op: 'eq', value: true } },
+
+    // 1.4.1509: iscrivere a OLOnews dal modulo. La sezione c'è solo se OLOnews è attivo: senza, non farebbe niente.
+    { type: 'separator', label: t('Newsletter (OLOnews)'), show: () => !!(window.oloData && window.oloData.olonews) },
+    { key: 'newsletter_olonews', label: t('Casella della newsletter'), type: 'toggle',
+      description: t('Sotto il modulo, una casella facoltativa e mai già spuntata. Chi la spunta riceve da OLOnews l’email per confermare l’iscrizione (doppio consenso), e la prova del consenso registra il testo della casella e la pagina. Serve accendere in OLOnews › Impostazioni › Collegamenti «Moduli degli altri plugin»; lì scegli anche la lista.') },
+    { key: 'newsletter_testo', label: t('Testo della casella'), type: 'text',
+      condition: { field: 'newsletter_olonews', op: 'eq', value: true } },
   ],
 
   // Stile nelle zone standard (16 nov 2026, prima di «Una tile in un minuto»): Aspetto · Testo · Campi · Pulsante ·

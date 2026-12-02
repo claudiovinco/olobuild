@@ -85,6 +85,9 @@ class Olobuild_Form_Tile extends Olobuild_Tile_Base {
         'rate_limit_window' => '60',
         'privacy_checkbox'  => false,
         'privacy_text'      => 'Accetto il trattamento dei dati personali secondo la <a href="/privacy-policy">Privacy Policy</a>',
+        // 1.4.1509: la casella facoltativa della newsletter, quando c'è OLOnews (iscrive col doppio consenso)
+        'newsletter_olonews' => false,
+        'newsletter_testo'   => 'Voglio ricevere la newsletter',
         'enable_multistep'  => false,
         'step_style'        => 'progress',
         'step_labels'       => '',
@@ -490,6 +493,12 @@ JS;
                 $form_config_data['limit_message'] = sanitize_text_field( (string) ( $s['limit_message'] ?? '' ) );
             }
         }
+        // 1.4.1509: la casella della newsletter (OLOnews). Nel config firmato solo se accesa e se OLOnews c'è: chi
+        // riceve l'azione olobuild_modulo_inviato sa che la casella era nel modulo, col suo testo (la prova del consenso).
+        if ( ! empty( $s['newsletter_olonews'] ) && defined( 'OLO_NEWS_VERSION' ) ) {
+            $form_config_data['newsletter_olonews'] = true;
+            $form_config_data['newsletter_testo']   = sanitize_text_field( (string) ( $s['newsletter_testo'] ?? '' ) ) ?: olobuild_t( 'Voglio ricevere la newsletter' );
+        }
         // Controllo della pagina allegata: nel config firmato solo se acceso (un modulo senza stampa lo stesso
         // token di prima); firmato, nessuno lo spegne o lo allenta dal browser.
         if ( ! empty( $s['page_check'] ) ) {
@@ -685,6 +694,7 @@ JS;
             .<?php echo $uid; ?> .uk-radio:focus{border-color:<?php echo $chk_accent ?: 'var(--olo-color-primary, #e1474f)'; ?>}
             .<?php echo $uid; ?> .olo-f-option{display:flex;align-items:center;gap:<?php echo $chk_gap; ?>px;color:<?php echo $label_color; ?>;font-size:<?php echo $label_size; ?>px;cursor:pointer}
             .<?php echo $uid; ?> .olo-f-privacy{margin-top:<?php echo $gap; ?>px}
+            .<?php echo $uid; ?> .olo-f-privacy .olo-f-option + .olo-f-option{margin-top:<?php echo (int) $chk_gap; ?>px}
             <?php // Il colore dei link del tema, non il primario: un primario chiaro (arancio, giallo) sul fondo chiaro del modulo non si leggeva (14 ott 2026). ?>
             .<?php echo $uid; ?> .olo-f-privacy a{color:var(--olo-color-link, var(--olo-color-primary, #e1474f));text-decoration:underline}
             <?php // Il messaggio sotto un campo (uno solo per gruppo di scelte): il primo colore vale dove color-mix() non c'è. ?>
@@ -1134,12 +1144,21 @@ JS;
                 <?php
                 // Nel modulo a passi consenso e invio compaiono solo all'ultimo passo (lo script li mostra), con
                 // «Indietro» sulla stessa riga dell'invio: prima il consenso si vedeva dal primo passo sotto «Avanti».
-                if ( ! empty( $s['privacy_checkbox'] ) ) : ?>
+                $con_newsletter = ! empty( $s['newsletter_olonews'] ) && defined( 'OLO_NEWS_VERSION' );
+                if ( ! empty( $s['privacy_checkbox'] ) || $con_newsletter ) : ?>
                 <div class="olo-f-privacy"<?php if ( $is_multistep ) : ?> data-olo-privacy style="display:none"<?php endif; ?>>
+                    <?php if ( ! empty( $s['privacy_checkbox'] ) ) : ?>
                     <label class="olo-f-option">
                         <input type="checkbox" class="uk-checkbox" name="_olo_privacy_consent" required />
                         <span><?php echo wp_kses_post( self::link_privacy( $s['privacy_text'] ) ); ?></span>
                     </label>
+                    <?php endif; ?>
+                    <?php if ( $con_newsletter ) : // facoltativa e mai già spuntata: il consenso alla newsletter si dà a parte ?>
+                    <label class="olo-f-option olo-f-newsletter">
+                        <input type="checkbox" class="uk-checkbox" name="_olo_newsletter" value="1" />
+                        <span><?php echo esc_html( (string) ( $s['newsletter_testo'] ?: olobuild_t( 'Voglio ricevere la newsletter' ) ) ); ?></span>
+                    </label>
+                    <?php endif; ?>
                 </div>
                 <?php endif; ?>
 
@@ -1614,6 +1633,9 @@ JS;
                 if (privacyCheck) {
                     if (privacyCheck.checked) { fd.append('_olo_privacy_consent', '1'); }
                 }
+                // La casella della newsletter (OLOnews): solo se spuntata
+                var newsletterCheck = form.querySelector('[name="_olo_newsletter"]');
+                if (newsletterCheck && newsletterCheck.checked) { fd.append('_olo_newsletter', '1'); }
                 // Add visible form fields only (skip hidden conditional fields)
                 var allFieldWrappers = form.querySelectorAll('[data-field-name]');
                 for (var w = 0; w < allFieldWrappers.length; w++) {
