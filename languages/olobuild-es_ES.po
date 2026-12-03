@@ -58586,3 +58586,3966 @@ msgstr "Vídeo o PDF en una ventana: un vídeo de YouTube (también un short), d
 #: 1.4.1495
 msgid "L'editor visuale si apre a chi può modificare le pagine di tutti: Editore e Amministratore. Sistema, Raccolta, Newsletter e le impostazioni di tutto il sito (cursore, chiavi dei servizi) restano agli amministratori. Il ruolo di una persona si cambia da Utenti; i permessi di un ruolo, con un plugin dei ruoli. I livelli per ruolo (solo contenuti, solo design) non sono ancora applicati nel builder."
 msgstr "El editor visual se abre para quien puede editar las páginas de todos: Editor y Administrador. Sistema, Colección, Newsletter y los ajustes de todo el sitio (cursor, claves de los servicios) quedan para los administradores. El rol de una persona se cambia desde Usuarios; los permisos de un rol, con un plugin de roles. Los niveles por rol (solo contenidos, solo diseño) todavía no se aplican en el builder."
+
+#: includes/class-accessibility.php
+msgid "Immagine senza testo alternativo nella tile \"%s\" (se decorativa, ignora; altrimenti aggiungi un alt descrittivo)."
+msgstr "Imagen sin texto alternativo en la tile «%s» (si es decorativa, ignóralo; si no, añade un alt descriptivo)."
+
+#: includes/class-ai-assistant.php
+msgid "Hai raggiunto il limite di richieste AI. Riprova tra qualche minuto."
+msgstr "Has alcanzado el límite de solicitudes de IA. Inténtalo de nuevo dentro de unos minutos."
+
+#: includes/class-media-search.php
+msgid "%1$s risultati per «%2$s» · pagina %3$s di %4$s"
+msgstr "%1$s resultados para «%2$s» · página %3$s de %4$s"
+
+#: includes/class-media-search.php
+msgid "2 · bassa"
+msgstr "2 · baja"
+
+#: includes/class-media-search.php
+msgid "3 · media"
+msgstr "3 · media"
+
+#: includes/class-media-search.php
+msgid "4 · alta"
+msgstr "4 · alta"
+
+#: includes/class-media-search.php
+msgid "API key mancante — configurala in Configurazione → Stock Media"
+msgstr "Falta la clave API — configúrala en Configuración → Stock Media"
+
+#: includes/class-media-search.php
+msgid "Apri originale"
+msgstr "Abrir original"
+
+#: includes/class-media-search.php
+msgid "Azzera filtri"
+msgstr "Borrar filtros"
+
+#: includes/class-media-search.php
+msgid "Breve · < 15s"
+msgstr "Corto · < 15 s"
+
+#: includes/class-media-search.php
+msgid "Brevissimo · < 5s"
+msgstr "Muy corto · < 5 s"
+
+#: includes/class-media-search.php
+msgid "CC0 · dominio pubblico"
+msgstr "CC0 · dominio público"
+
+#: includes/class-media-search.php
+msgid "Cerca nei provider stock"
+msgstr "Buscar en los proveedores stock"
+
+#: includes/class-media-search.php
+msgid "Cerca per parola chiave…"
+msgstr "Buscar por palabra clave…"
+
+#: includes/class-media-search.php
+msgid "Cerca suoni, musica, ambience…"
+msgstr "Buscar sonidos, música, ambientes…"
+
+#: includes/class-media-search.php
+msgid "Configura provider"
+msgstr "Configurar proveedores"
+
+#: includes/class-media-search.php
+msgid "Coordinate"
+msgstr "Coordenadas"
+
+#: includes/class-media-search.php
+msgid "Download tile in corso…"
+msgstr "Descargando teselas…"
+
+#: includes/class-media-search.php
+msgid "Foto, video, audio e panorami da provider stock, direttamente nella Media Library · %1$s/%2$s provider configurati"
+msgstr "Fotos, vídeos, audio y panorámicas de proveedores stock, directamente en la Biblioteca de medios · %1$s/%2$s proveedores configurados"
+
+#: includes/class-media-search.php
+msgid "Importa nella Media Library"
+msgstr "Importar a la Biblioteca de medios"
+
+#: includes/class-media-search.php
+msgid "Importa panorama JPG"
+msgstr "Importar panorámica JPG"
+
+#: includes/class-media-search.php
+msgid "Importazione…"
+msgstr "Importando…"
+
+#: includes/class-media-search.php
+msgid "Incolla un URL Google Maps, coordinate %1$s o un %2$s per scaricare un panorama Street View equirettangolare."
+msgstr "Pega una URL de Google Maps, coordenadas %1$s o un %2$s para descargar una panorámica equirrectangular de Street View."
+
+#: includes/class-media-search.php
+msgid "Licenza libera, attribuzione consigliata"
+msgstr "Licencia libre, atribución recomendada"
+
+#: includes/class-media-search.php
+msgid "Lungo · > 5 min"
+msgstr "Largo · > 5 min"
+
+#: includes/class-media-search.php
+msgid "Min A"
+msgstr "Mín. A"
+
+#: includes/class-media-search.php
+msgid "Min L"
+msgstr "Mín. An"
+
+#: includes/class-media-search.php
+msgid "Prova:"
+msgstr "Prueba:"
+
+#: includes/class-media-search.php
+msgid "Ricerca di «%s» in corso…"
+msgstr "Buscando «%s»…"
+
+#: includes/class-media-search.php
+msgid "Ricerca panorama Street View…"
+msgstr "Buscando panorámica de Street View…"
+
+#: includes/class-media-search.php
+msgid "Sconosciuto"
+msgstr "Desconocido"
+
+#: includes/class-media-search.php
+msgid "Scrivi una parola chiave e premi Invio: i risultati arrivano direttamente nella Media Library, con licenza libera."
+msgstr "Escribe una palabra clave y pulsa Intro: los resultados llegan directamente a la Biblioteca de medios, con licencia libre."
+
+#: includes/class-media-search.php
+msgid "Timeline:"
+msgstr "Cronología:"
+
+#: includes/class-media-search.php
+msgid "colazione"
+msgstr "desayuno"
+
+#: includes/class-media-search.php
+msgid "hotel resort"
+msgstr "hotel resort"
+
+#: includes/class-media-search.php
+msgid "https://www.google.com/maps/@45.4642,9.1900,3a… oppure 45.4642,9.1900"
+msgstr "https://www.google.com/maps/@45.4642,9.1900,3a… o 45.4642,9.1900"
+
+#: includes/class-media-search.php
+msgid "montagna"
+msgstr "montaña"
+
+#: includes/class-media-search.php
+msgid "piscina"
+msgstr "piscina"
+
+#: includes/class-media-search.php
+msgid "spa benessere"
+msgstr "spa bienestar"
+
+#: includes/class-media-search.php
+msgid "spiaggia tramonto"
+msgstr "playa atardecer"
+
+#: includes/class-media-search.php
+msgid "via %s"
+msgstr "vía %s"
+
+#: includes/class-newsletter.php
+msgid "%s iscritti attivi raccolti dalle tile Newsletter del sito."
+msgstr "%s suscriptores activos recogidos por las tiles Newsletter del sitio."
+
+#: includes/class-newsletter.php
+msgid "Apri OLOnews"
+msgstr "Abrir OLOnews"
+
+#: includes/class-newsletter.php
+msgid "Eliminare questo iscritto?"
+msgstr "¿Eliminar este suscriptor?"
+
+#: includes/class-newsletter.php
+msgid "Errore durante l'iscrizione. Riprova."
+msgstr "Error al suscribirse. Inténtalo de nuevo."
+
+#: includes/class-newsletter.php
+msgid "Inserisci un indirizzo email valido."
+msgstr "Introduce una dirección de correo válida."
+
+#: includes/class-newsletter.php
+msgid "Iscrizione completata!"
+msgstr "¡Suscripción completada!"
+
+#: includes/class-newsletter.php
+msgid "Iscrizione completata! Ti avviseremo al lancio."
+msgstr "¡Suscripción completada! Te avisaremos en el lanzamiento."
+
+#: includes/class-newsletter.php
+msgid "Le iscrizioni nuove vanno in OLOnews, col doppio consenso. Qui restano quelle raccolte prima: da OLOnews › Iscritti › Importa le porti nelle sue liste."
+msgstr "Las nuevas suscripciones van a OLOnews, con doble consentimiento. Las recogidas antes se quedan aquí: pásalas a sus listas desde OLOnews › Suscriptores › Importar."
+
+#: includes/class-newsletter.php
+msgid "Nessun iscritto ancora."
+msgstr "Todavía no hay suscriptores."
+
+#: includes/class-newsletter.php
+msgid "Sei già iscritto. Grazie!"
+msgstr "Ya estás suscrito. ¡Gracias!"
+
+#: includes/class-olo-builder.php
+msgid "%d minuti fa"
+msgstr "hace %d minutos"
+
+#: includes/class-olo-builder.php
+msgid "Carico l'indice…"
+msgstr "Cargando el índice…"
+
+#: includes/class-olo-builder.php
+msgid "Raccolta"
+msgstr "Colección"
+
+#: includes/class-olo-builder.php
+msgid "Scegli layout"
+msgstr "Elegir diseño"
+
+#: includes/class-olo-builder.php
+msgid "Vai a"
+msgstr "Ir a"
+
+#: includes/class-olo-builder.php
+msgid "apri"
+msgstr "abrir"
+
+#: includes/class-olo-builder.php
+msgid "pagine · template · impostazioni · azioni"
+msgstr "páginas · plantillas · ajustes · acciones"
+
+#: includes/class-olo-builder.php
+msgid "pochi secondi fa"
+msgstr "hace unos segundos"
+
+#: includes/class-olo-builder.php
+msgid "scorri"
+msgstr "desplazar"
+
+#: includes/class-olobuild-updater.php
+msgid "Per aggiornare serve una licenza OLObooking valida su questo sito: inseriscila nel gestionale di OLO Booking, in Impostazioni › Pacchetti moduli."
+msgstr "Para actualizar, este sitio necesita una licencia válida de OLObooking: introdúcela en el gestor de OLO Booking, en Ajustes › Paquetes de módulos."
+
+#: includes/class-olobuild-updater.php
+msgid "Per aggiornare serve una licenza OLOtheme valida su questo sito."
+msgstr "Para actualizar, este sitio necesita una licencia válida de OLOtheme."
+
+#: includes/class-performance-settings.php
+msgid "Cache svuotata: %1$d pagine, %2$d file CSS, %3$d Critical CSS."
+msgstr "Caché vaciada: %1$d páginas, %2$d archivos CSS, %3$d Critical CSS."
+
+#: includes/class-performance-settings.php
+msgid "Rigenerato %1$d su %2$d pagine (%3$d errori)"
+msgstr "Regeneradas %1$d de %2$d páginas (%3$d errores)"
+
+#: includes/class-redazione.php
+msgid "Aggiorna OLOsocial per scegliere la playlist."
+msgstr "Actualiza OLOsocial para elegir la playlist."
+
+#: includes/class-role-manager.php
+msgid "Dati dei permessi non validi: nessuna modifica salvata."
+msgstr "Datos de permisos no válidos: no se ha guardado ningún cambio."
+
+#: includes/class-seo-analisi.php
+msgid "%d parole di testo"
+msgstr "%d palabras de texto"
+
+#: includes/class-seo-analisi.php
+msgid "%d titoli H1: tienine uno solo"
+msgstr "%d títulos H1: deja solo uno"
+
+#: includes/class-seo-analisi.php
+msgid "Anche «%s» ha questa parola chiave: le due pagine si contendono la stessa ricerca. Dai a ognuna la sua."
+msgstr "También «%s» tiene esta palabra clave: las dos páginas compiten por la misma búsqueda. Da a cada una la suya."
+
+#: includes/class-seo-analisi.php
+msgid "Anche «%s» ha questo titolo: due pagine con lo stesso titolo si fanno concorrenza nei risultati."
+msgstr "También «%s» tiene este título: dos páginas con el mismo título compiten en los resultados."
+
+#: includes/class-seo-analisi.php
+msgid "Con 120–160 caratteri c’è spazio per dire cosa trova chi clicca."
+msgstr "Con 120–160 caracteres hay espacio para decir qué encuentra quien hace clic."
+
+#: includes/class-seo-analisi.php
+msgid "Con 30–60 caratteri il titolo dice di più: aggiungi cosa offri o dove."
+msgstr "Con 30–60 caracteres el título dice más: añade qué ofreces o dónde."
+
+#: includes/class-seo-analisi.php
+msgid "Con noindex Google e gli altri motori non mostrano la pagina nei risultati. Lascialo solo sulle pagine di servizio, come il grazie dopo un modulo: si toglie nella scheda Robots."
+msgstr "Con noindex, Google y los demás buscadores no muestran la página en los resultados. Déjalo solo en las páginas de servicio, como el agradecimiento tras un formulario: se quita en la pestaña Robots."
+
+#: includes/class-seo-analisi.php
+msgid "Contenuto non trovato"
+msgstr "Contenido no encontrado"
+
+#: includes/class-seo-analisi.php
+msgid "Da un H2 si scende a H3, non a H4: i titoli fanno da indice della pagina per i motori, le IA e chi usa lo screen reader. Nell’elenco dei titoli quelli da sistemare sono segnati."
+msgstr "De un H2 se baja a H3, no a H4: los títulos sirven de índice de la página para los buscadores, las IA y quien usa lector de pantalla. En la lista de títulos están marcados los que hay que corregir."
+
+#: includes/class-seo-analisi.php
+msgid "Descrizione corta: %d caratteri"
+msgstr "Descripción corta: %d caracteres"
+
+#: includes/class-seo-analisi.php
+msgid "Descrizione di %d caratteri"
+msgstr "Descripción de %d caracteres"
+
+#: includes/class-seo-analisi.php
+msgid "Descrizione lunga: %d caratteri, Google la taglia"
+msgstr "Descripción larga: %d caracteres, Google la corta"
+
+#: includes/class-seo-analisi.php
+msgid "Google mostrerà al suo posto %s. Va bene solo se questa pagina è una copia di quella."
+msgstr "Google mostrará %s en su lugar. Solo está bien si esta página es una copia de aquella."
+
+#: includes/class-seo-analisi.php
+msgid "I link nel testo verso le altre pagine del sito aiutano i motori a trovarle e a capire di cosa parlano. Testata e piè di pagina non contano qui."
+msgstr "Los enlaces en el texto a las demás páginas del sitio ayudan a los buscadores a encontrarlas y a entender de qué hablan. La cabecera y el pie de página no cuentan aquí."
+
+#: includes/class-seo-analisi.php
+msgid "I titoli scendono in ordine"
+msgstr "Los títulos bajan en orden"
+
+#: includes/class-seo-analisi.php
+msgid "Il canonical indica un’altra pagina come principale"
+msgstr "El canonical indica otra página como principal"
+
+#: includes/class-seo-analisi.php
+msgid "Il server non ha l’estensione DOM di PHP: l’analisi non è disponibile."
+msgstr "El servidor no tiene la extensión DOM de PHP: el análisis no está disponible."
+
+#: includes/class-seo-analisi.php
+msgid "Il testo alternativo descrive l’immagine a Google Immagini, alle IA e a chi non vede. Si scrive nella libreria dei media o nel campo dell’immagine della tile."
+msgstr "El texto alternativo describe la imagen a Google Imágenes, a las IA y a quien no ve. Se escribe en la biblioteca de medios o en el campo de imagen de la tile."
+
+#: includes/class-seo-analisi.php
+msgid "In Impostazioni › Lettura di WordPress è attivo «Scoraggia i motori di ricerca dall’indicizzazione di questo sito». Va bene su un sito di prova, su quello vero toglilo."
+msgstr "En Ajustes › Lectura de WordPress está activo «Disuadir a los motores de búsqueda de indexar este sitio». Está bien en un sitio de prueba; en el real quítalo."
+
+#: includes/class-seo-analisi.php
+msgid "La pagina è esclusa dai motori (noindex)"
+msgstr "La página está excluida de los buscadores (noindex)"
+
+#: includes/class-seo-analisi.php
+msgid "La parola chiave non compare mai nel testo"
+msgstr "La palabra clave nunca aparece en el texto"
+
+#: includes/class-seo-analisi.php
+msgid "Lo stesso titolo SEO è usato anche da un’altra pagina"
+msgstr "El mismo título SEO lo usa también otra página"
+
+#: includes/class-seo-analisi.php
+msgid "Manca la meta description"
+msgstr "Falta la meta descripción"
+
+#: includes/class-seo-analisi.php
+msgid "Motori e assistenti IA capiscono una pagina dal suo testo: qualche paragrafo che spieghi cosa offri, a chi e dove la rende più facile da trovare e da citare."
+msgstr "Los buscadores y los asistentes de IA entienden una página por su texto: unos párrafos que expliquen qué ofreces, a quién y dónde la hacen más fácil de encontrar y de citar."
+
+#: includes/class-seo-analisi.php
+msgid "Nei risultati Google mostra circa 60 caratteri: metti all’inizio le parole che contano."
+msgstr "En los resultados Google muestra unos 60 caracteres: pon al principio las palabras que cuentan."
+
+#: includes/class-seo-analisi.php
+msgid "Nessun link verso altre pagine del sito"
+msgstr "Ningún enlace a otras páginas del sitio"
+
+#: includes/class-seo-analisi.php
+msgid "Nessun titolo principale (H1) nelle tile"
+msgstr "Ningún título principal (H1) en las tiles"
+
+#: includes/class-seo-analisi.php
+msgid "Nessuna immagine per i social"
+msgstr "Ninguna imagen para las redes sociales"
+
+#: includes/class-seo-analisi.php
+msgid "Non serve ripeterla: basta che la pagina parli davvero di quello, con le parole che userebbe chi la cerca."
+msgstr "No hace falta repetirla: basta con que la página hable de verdad de eso, con las palabras que usaría quien la busca."
+
+#: includes/class-seo-analisi.php
+msgid "Ogni pagina ha bisogno di un titolo H1 che dica di cosa parla: imposta il tag H1 sul titolo più importante, di solito quello in cima."
+msgstr "Cada página necesita un título H1 que diga de qué trata: pon la etiqueta H1 en el título más importante, normalmente el de arriba."
+
+#: includes/class-seo-analisi.php
+msgid "Parola chiave all’inizio del testo"
+msgstr "Palabra clave al principio del texto"
+
+#: includes/class-seo-analisi.php
+msgid "Parola chiave assente dal titolo"
+msgstr "Palabra clave ausente del título"
+
+#: includes/class-seo-analisi.php
+msgid "Parola chiave assente dal titolo H1"
+msgstr "Palabra clave ausente del título H1"
+
+#: includes/class-seo-analisi.php
+msgid "Parola chiave assente dalla descrizione"
+msgstr "Palabra clave ausente de la descripción"
+
+#: includes/class-seo-analisi.php
+msgid "Parola chiave assente dall’indirizzo"
+msgstr "Palabra clave ausente de la dirección"
+
+#: includes/class-seo-analisi.php
+msgid "Parola chiave assente dall’inizio del testo"
+msgstr "Palabra clave ausente del principio del texto"
+
+#: includes/class-seo-analisi.php
+msgid "Parola chiave nel titolo"
+msgstr "Palabra clave en el título"
+
+#: includes/class-seo-analisi.php
+msgid "Parola chiave nel titolo H1"
+msgstr "Palabra clave en el título H1"
+
+#: includes/class-seo-analisi.php
+msgid "Parola chiave nella descrizione"
+msgstr "Palabra clave en la descripción"
+
+#: includes/class-seo-analisi.php
+msgid "Parola chiave nell’indirizzo"
+msgstr "Palabra clave en la dirección"
+
+#: includes/class-seo-analisi.php
+msgid "Poco testo: %d parole"
+msgstr "Poco texto: %d palabras"
+
+#: includes/class-seo-analisi.php
+msgid "Quando qualcuno condivide la pagina, l’anteprima userà l’immagine predefinita del sito o il logo. Ne puoi scegliere una nella scheda Social, o mettere un’immagine in evidenza."
+msgstr "Cuando alguien comparte la página, la vista previa usará la imagen predeterminada del sitio o el logotipo. Puedes elegir una en la pestaña Social o poner una imagen destacada."
+
+#: includes/class-seo-analisi.php
+msgid "Se il tema non stampa il titolo della pagina, la pagina resta senza titolo principale: imposta il tag H1 sul titolo più importante delle tile."
+msgstr "Si el tema no imprime el título de la página, la página se queda sin título principal: pon la etiqueta H1 en el título más importante de las tiles."
+
+#: includes/class-seo-analisi.php
+msgid "Senza, Google sceglie da solo un pezzo del testo da mostrare sotto il titolo. Scrivine una di 120–160 caratteri che inviti a cliccare."
+msgstr "Sin ella, Google elige solo un trozo del texto para mostrar bajo el título. Escribe una de 120–160 caracteres que invite a hacer clic."
+
+#: includes/class-seo-analisi.php
+msgid "Titolo corto: %d caratteri"
+msgstr "Título corto: %d caracteres"
+
+#: includes/class-seo-analisi.php
+msgid "Titolo di %d caratteri"
+msgstr "Título de %d caracteres"
+
+#: includes/class-seo-analisi.php
+msgid "Titolo lungo: %d caratteri, Google lo taglia"
+msgstr "Título largo: %d caracteres, Google lo corta"
+
+#: includes/class-seo-analisi.php
+msgid "Tutte le immagini hanno il testo alternativo"
+msgstr "Todas las imágenes tienen texto alternativo"
+
+#: includes/class-seo-analisi.php
+msgid "Tutto il sito chiede ai motori di non indicizzarlo"
+msgstr "Todo el sitio pide a los buscadores que no lo indexen"
+
+#: includes/class-seo-analisi.php
+msgid "Un link fatto solo di un’icona o di un’immagine senza testo alternativo non dice dove porta, né ai motori né a chi usa lo screen reader."
+msgstr "Un enlace hecho solo de un icono o de una imagen sin texto alternativo no dice adónde lleva, ni a los buscadores ni a quien usa lector de pantalla."
+
+#: includes/class-seo-analisi.php
+msgid "Un solo H1 dice chiaramente di cosa parla la pagina. Gli altri titoli scendono a H2, le loro parti a H3."
+msgstr "Un solo H1 dice claramente de qué trata la página. Los demás títulos bajan a H2, sus partes a H3."
+
+#: includes/class-seo-analisi.php
+msgid "Un solo titolo H1"
+msgstr "Un solo título H1"
+
+#: includes/class-seo-analisi.php
+msgid "Un’altra pagina punta alla stessa parola chiave"
+msgstr "Otra página apunta a la misma palabra clave"
+
+#: includes/class-seo-centro.php
+msgid "Descrizione lunga: %d caratteri"
+msgstr "Descripción larga: %d caracteres"
+
+#: includes/class-seo-centro.php
+msgid "Esclusa dai motori"
+msgstr "Excluida de los buscadores"
+
+#: includes/class-seo-centro.php
+msgid "Il suo tipo di contenuto è escluso dai motori"
+msgstr "Su tipo de contenido está excluido de los buscadores"
+
+#: includes/class-seo-centro.php
+msgid "La ricerca degli indirizzi non risponde: scrivilo a mano o riprova fra poco."
+msgstr "La búsqueda de direcciones no responde: escríbela a mano o inténtalo dentro de poco."
+
+#: includes/class-seo-centro.php
+msgid "Nessuna descrizione"
+msgstr "Sin descripción"
+
+#: includes/class-seo-centro.php
+msgid "Stesso titolo di un'altra pagina"
+msgstr "Mismo título que otra página"
+
+#: includes/class-seo-centro.php
+msgid "Titolo lungo: %d caratteri"
+msgstr "Título largo: %d caracteres"
+
+#: includes/class-seo-centro.php
+msgid "Usa la descrizione del sito"
+msgstr "Usar la descripción del sitio"
+
+#: includes/class-seo-head.php
+msgid "%s: serve un numero"
+msgstr "%s: hace falta un número"
+
+#: includes/class-seo-head.php
+msgid "Chi è"
+msgstr "Quién es"
+
+#: includes/class-seo-head.php
+msgid "Dati del software completi"
+msgstr "Datos del software completos"
+
+#: includes/class-seo-head.php
+msgid "Dati dell’evento completi"
+msgstr "Datos del evento completos"
+
+#: includes/class-seo-head.php
+msgid "Dati strutturati %s con solo nome e descrizione"
+msgstr "Datos estructurados %s solo con nombre y descripción"
+
+#: includes/class-seo-head.php
+msgid "Dove si prenota"
+msgstr "Dónde reservar"
+
+#: includes/class-seo-head.php
+msgid "Evento online senza indirizzo"
+msgstr "Evento en línea sin dirección"
+
+#: includes/class-seo-head.php
+msgid "Evento senza data d’inizio"
+msgstr "Evento sin fecha de inicio"
+
+#: includes/class-seo-head.php
+msgid "Evento senza luogo"
+msgstr "Evento sin lugar"
+
+#: includes/class-seo-head.php
+msgid "Foto, audio e video"
+msgstr "Fotos, audio y vídeo"
+
+#: includes/class-seo-head.php
+msgid "Funziona su"
+msgstr "Funciona en"
+
+#: includes/class-seo-head.php
+msgid "Grafica e siti"
+msgstr "Diseño gráfico y sitios"
+
+#: includes/class-seo-head.php
+msgid "In presenza"
+msgstr "Presencial"
+
+#: includes/class-seo-head.php
+msgid "In presenza e online"
+msgstr "Presencial y en línea"
+
+#: includes/class-seo-head.php
+msgid "In programma"
+msgstr "Programado"
+
+#: includes/class-seo-head.php
+msgid "Indirizzo online"
+msgstr "Dirección en línea"
+
+#: includes/class-seo-head.php
+msgid "Intelligenze artificiali tenute fuori (Impostazioni › SEO)"
+msgstr "Inteligencias artificiales bloqueadas (Ajustes › SEO)"
+
+#: includes/class-seo-head.php
+msgid "Istruzione"
+msgstr "Educación"
+
+#: includes/class-seo-head.php
+msgid "La fine dell’evento non può venire prima dell’inizio"
+msgstr "El final del evento no puede ser anterior al inicio"
+
+#: includes/class-seo-head.php
+msgid "Lavoro e gestione"
+msgstr "Trabajo y gestión"
+
+#: includes/class-seo-head.php
+msgid "Organizzatore"
+msgstr "Organizador"
+
+#: includes/class-seo-head.php
+msgid "Per questo tipo Olobuild scrive nome, descrizione e immagine. Gli altri dati (ingredienti, passi, prezzo) vanno nel JSON-LD personalizzato della scheda Schema."
+msgstr "Para este tipo Olobuild escribe nombre, descripción e imagen. Los demás datos (ingredientes, pasos, precio) van en el JSON-LD personalizado de la pestaña Schema."
+
+#: includes/class-seo-head.php
+msgid "Prezzo del biglietto"
+msgstr "Precio de la entrada"
+
+#: includes/class-seo-head.php
+msgid "Rinviato, data da definire"
+msgstr "Aplazado, fecha por definir"
+
+#: includes/class-seo-head.php
+msgid "Risultati della ricerca"
+msgstr "Resultados de búsqueda"
+
+#: includes/class-seo-head.php
+msgid "Scrivi 0 se l’ingresso è libero."
+msgstr "Escribe 0 si la entrada es libre."
+
+#: includes/class-seo-head.php
+msgid "Scrivi 0 se è gratis."
+msgstr "Escribe 0 si es gratis."
+
+#: includes/class-seo-head.php
+msgid "Scrivi il nome del luogo e l’indirizzo nella scheda Schema: senza, Google non sa dove si tiene."
+msgstr "Escribe el nombre del lugar y la dirección en la pestaña Schema: sin ellos, Google no sabe dónde se celebra."
+
+#: includes/class-seo-head.php
+msgid "Scrivi il prezzo nella scheda Schema, 0 se è gratis: è il dato che motori e IA cercano per primo."
+msgstr "Escribe el precio en la pestaña Schema, 0 si es gratis: es el dato que buscadores e IA buscan primero."
+
+#: includes/class-seo-head.php
+msgid "Senza la data Google non mostra la pagina fra gli eventi. Si scrive nella scheda Schema."
+msgstr "Sin la fecha Google no muestra la página entre los eventos. Se escribe en la pestaña Schema."
+
+#: includes/class-seo-head.php
+msgid "Si segue"
+msgstr "Se sigue"
+
+#: includes/class-seo-head.php
+msgid "Software senza categoria"
+msgstr "Software sin categoría"
+
+#: includes/class-seo-head.php
+msgid "Software senza prezzo"
+msgstr "Software sin precio"
+
+#: includes/class-seo-head.php
+msgid "Spostato a un’altra data"
+msgstr "Cambiado a otra fecha"
+
+#: includes/class-seo-head.php
+msgid "Spostato online"
+msgstr "Pasado a en línea"
+
+#: includes/class-seo-head.php
+msgid "Sviluppo"
+msgstr "Desarrollo"
+
+#: includes/class-seo-head.php
+msgid "Teatro Comunale"
+msgstr "Teatro Municipal"
+
+#: includes/class-seo-head.php
+msgid "Tempo libero"
+msgstr "Ocio"
+
+#: includes/class-seo-head.php
+msgid "Utilità"
+msgstr "Utilidades"
+
+#: includes/class-seo-head.php
+msgid "Versione"
+msgstr "Versión"
+
+#: includes/class-seo-head.php
+msgid "Via Roma 1, Trento"
+msgstr "Calle Mayor 1, Madrid"
+
+#: includes/class-seo-settings.php
+msgid "Analisi della pagina…"
+msgstr "Analizando la página…"
+
+#: includes/class-seo-settings.php
+msgid "Analisi non riuscita"
+msgstr "El análisis ha fallado"
+
+#: includes/class-seo-settings.php
+msgid "Nessun titolo nella pagina."
+msgstr "Ningún título en la página."
+
+#: includes/class-seo-settings.php
+msgid "Si analizza la pagina salvata: dopo aver cambiato il contenuto, aggiorna la pagina."
+msgstr "Se analiza la página guardada: después de cambiar el contenido, actualiza la página."
+
+#: includes/class-seo-settings.php
+msgid "Titoli della pagina"
+msgstr "Títulos de la página"
+
+#: includes/class-seo-settings.php
+msgid "Tutto a posto"
+msgstr "Todo bien"
+
+#: includes/class-seo-settings.php
+msgid "Un B&B"
+msgstr "Un B&B"
+
+#: includes/class-seo-settings.php
+msgid "Un bar o un caffè"
+msgstr "Un bar o una cafetería"
+
+#: includes/class-seo-settings.php
+msgid "Un centro estetico o un parrucchiere"
+msgstr "Un centro de estética o una peluquería"
+
+#: includes/class-seo-settings.php
+msgid "Un forno o una pasticceria"
+msgstr "Una panadería o pastelería"
+
+#: includes/class-seo-settings.php
+msgid "Un gruppo musicale o un coro"
+msgstr "Un grupo musical o un coro"
+
+#: includes/class-seo-settings.php
+msgid "Un hotel"
+msgstr "Un hotel"
+
+#: includes/class-seo-settings.php
+msgid "Un locale di svago"
+msgstr "Un local de ocio"
+
+#: includes/class-seo-settings.php
+msgid "Un museo"
+msgstr "Un museo"
+
+#: includes/class-seo-settings.php
+msgid "Un negozio"
+msgstr "Una tienda"
+
+#: includes/class-seo-settings.php
+msgid "Un ristorante"
+msgstr "Un restaurante"
+
+#: includes/class-seo-settings.php
+msgid "Un teatro"
+msgstr "Un teatro"
+
+#: includes/class-seo-settings.php
+msgid "Un'agenzia di viaggi"
+msgstr "Una agencia de viajes"
+
+#: includes/class-seo-settings.php
+msgid "Un'agenzia immobiliare"
+msgstr "Una agencia inmobiliaria"
+
+#: includes/class-seo-settings.php
+msgid "Un'associazione"
+msgstr "Una asociación"
+
+#: includes/class-seo-settings.php
+msgid "Un'attività con una sede dove la gente viene"
+msgstr "Un negocio con un local al que va la gente"
+
+#: includes/class-seo-settings.php
+msgid "Un'attività locale"
+msgstr "Un negocio local"
+
+#: includes/class-seo-settings.php
+msgid "Un'azienda"
+msgstr "Una empresa"
+
+#: includes/class-seo-settings.php
+msgid "Un'officina"
+msgstr "Un taller"
+
+#: includes/class-seo-settings.php
+msgid "Un'organizzazione"
+msgstr "Una organización"
+
+#: includes/class-seo-settings.php
+msgid "Un'organizzazione senza una sede aperta al pubblico"
+msgstr "Una organización sin sede abierta al público"
+
+#: includes/class-seo-settings.php
+msgid "Una cantina"
+msgstr "Una bodega"
+
+#: includes/class-seo-settings.php
+msgid "Una compagnia di spettacolo"
+msgstr "Una compañía de espectáculos"
+
+#: includes/class-seo-settings.php
+msgid "Una palestra o un centro sportivo"
+msgstr "Un gimnasio o un centro deportivo"
+
+#: includes/class-seo-settings.php
+msgid "Una persona"
+msgstr "Una persona"
+
+#: includes/class-seo-settings.php
+msgid "Una persona o un gruppo"
+msgstr "Una persona o un grupo"
+
+#: includes/class-seo-settings.php
+msgid "Una scuola o un ente di formazione"
+msgstr "Una escuela o un centro de formación"
+
+#: includes/class-seo-settings.php
+msgid "Uno studio medico"
+msgstr "Una consulta médica"
+
+#: includes/class-seo-settings.php
+msgid "Uno studio professionale"
+msgstr "Un despacho profesional"
+
+#: includes/class-seo-settings.php
+msgid "da correggere"
+msgstr "por corregir"
+
+#: includes/class-seo-settings.php
+msgid "da migliorare"
+msgstr "por mejorar"
+
+#: includes/class-seo-settings.php
+msgid "salta un livello"
+msgstr "salta un nivel"
+
+#: includes/class-seo-settings.php
+msgid "superati"
+msgstr "superados"
+
+#: includes/class-site-import-export.php
+msgid "Include template (header/footer compresi), pagine e front page, menu, media, stili e opzioni globali (HUD, cursore, colori)"
+msgstr "Incluye plantillas (cabecera y pie incluidos), páginas y página de inicio, menús, medios, estilos y opciones globales (HUD, cursor, colores)"
+
+#: includes/class-site-import-export.php
+msgid "Un pacchetto \"sito completo\" ricrea anche pagine, front page e menu, e SOSTITUISCE stili e opzioni globali del sito di destinazione."
+msgstr "Un paquete «sitio completo» recrea también páginas, página de inicio y menús, y SUSTITUYE estilos y opciones globales del sitio de destino."
+
+#: includes/class-style-system.php
+msgid "Versione dello stile non trovata."
+msgstr "Versión del estilo no encontrada."
+
+#: includes/class-template-conditions.php
+msgid "Senza titolo #%d"
+msgstr "Sin título #%d"
+
+#: includes/class-template-conditions.php
+msgid "Tipo di scelta non valido."
+msgstr "Tipo de opción no válido."
+
+#: includes/class-white-label.php
+msgid "Logo personalizzato per la barra del builder e il wizard (lascia vuoto per usare il default)."
+msgstr "Logotipo personalizado para la barra del builder y el asistente (déjalo vacío para usar el predeterminado)."
+
+#: includes/class-white-label.php
+msgid "URL logo"
+msgstr "URL del logotipo"
+
+#: includes/tiles/class-asciiviz-tile.php
+msgid "Riproduci / Pausa"
+msgstr "Reproducir / Pausa"
+
+#: includes/tiles/class-asciiviz-tile.php
+msgid "in pausa · premi play"
+msgstr "en pausa · pulsa play"
+
+#: includes/tiles/class-audio-tile.php
+msgid "Avanzamento"
+msgstr "Progreso"
+
+#: includes/tiles/class-audio-tile.php
+msgid "Seleziona un file audio"
+msgstr "Selecciona un archivo de audio"
+
+#: includes/tiles/class-audio-tile.php
+msgid "Volume"
+msgstr "Volumen"
+
+#: includes/tiles/class-authorbox-tile.php
+msgid "Autore non disponibile in questo contesto"
+msgstr "Autor no disponible en este contexto"
+
+#: includes/tiles/class-authorbox-tile.php
+msgid "articoli pubblicati"
+msgstr "artículos publicados"
+
+#: includes/tiles/class-breadcrumbs-tile.php
+msgid "Breadcrumb"
+msgstr "Ruta de navegación"
+
+#: includes/tiles/class-carousel-tile.php
+msgid "Aggiungi immagini al carosello"
+msgstr "Añade imágenes al carrusel"
+
+#: includes/tiles/class-carousel-tile.php
+msgid "Vai a gruppo"
+msgstr "Ir al grupo"
+
+#: includes/tiles/class-code-tile.php
+msgid "Copiato!"
+msgstr "¡Copiado!"
+
+#: includes/tiles/class-countercircle-tile.php
+msgid "Avanzamento: %d%%"
+msgstr "Progreso: %d%%"
+
+#: includes/tiles/class-coverdots-tile.php
+msgid "Sezioni della pagina"
+msgstr "Secciones de la página"
+
+#: includes/tiles/class-desclist-tile.php
+msgid "Nessun elemento definito"
+msgstr "Ningún elemento definido"
+
+#: includes/tiles/class-evonotes-tile.php
+msgid "Apri nota %1$s — %2$s"
+msgstr "Abrir nota %1$s — %2$s"
+
+#: includes/tiles/class-form-tile.php
+msgid "Voglio ricevere la newsletter"
+msgstr "Quiero recibir la newsletter"
+
+#: includes/tiles/class-gallery-tile.php
+msgid "Apri immagine %d"
+msgstr "Abrir imagen %d"
+
+#: includes/tiles/class-hotspot-tile.php
+msgid "Hotspot %d"
+msgstr "Punto %d"
+
+#: includes/tiles/class-hoverlist-tile.php
+msgid "FOTO"
+msgstr "FOTO"
+
+#: includes/tiles/class-instagram-tile.php
+msgid "Inserisci un URL Instagram"
+msgstr "Introduce una URL de Instagram"
+
+#: includes/tiles/class-instagram-tile.php
+msgid "URL profilo Instagram non valido"
+msgstr "URL de perfil de Instagram no válida"
+
+#: includes/tiles/class-instagram-tile.php
+msgid "Visualizza su Instagram"
+msgstr "Ver en Instagram"
+
+#: includes/tiles/class-leaderboard-tile.php
+msgid "Aggiungi righe alla classifica…"
+msgstr "Añade filas a la clasificación…"
+
+#: includes/tiles/class-leaderboard-tile.php
+msgid "Classifica"
+msgstr "Clasificación"
+
+#: includes/tiles/class-linkinbio-tile.php
+msgid "Aggiungi dei link nell'inspector."
+msgstr "Añade algunos enlaces en el inspector."
+
+#: includes/tiles/class-list-tile.php
+msgid "Non incluso"
+msgstr "No incluido"
+
+#: includes/tiles/class-loginform-tile.php
+msgid "Dati registrazione (Olobuild)"
+msgstr "Datos de registro (Olobuild)"
+
+#: includes/tiles/class-loginform-tile.php
+msgid "Errore di comunicazione. Riprova."
+msgstr "Error de comunicación. Inténtalo de nuevo."
+
+#: includes/tiles/class-lottie-tile.php
+msgid "Nessun file Lottie configurato"
+msgstr "Ningún archivo Lottie configurado"
+
+#: includes/tiles/class-lottie-tile.php
+msgid "Riproduci/Pausa animazione"
+msgstr "Reproducir/pausar animación"
+
+#: includes/tiles/class-map-tile.php
+msgid "1 camera"
+msgstr "1 habitación"
+
+#: includes/tiles/class-map-tile.php
+msgid "2 camere"
+msgstr "2 habitaciones"
+
+#: includes/tiles/class-map-tile.php
+msgid "3 camere"
+msgstr "3 habitaciones"
+
+#: includes/tiles/class-map-tile.php
+msgid "4+ camere"
+msgstr "4+ habitaciones"
+
+#: includes/tiles/class-map-tile.php
+msgid "Attiva o disattiva schermo intero"
+msgstr "Activar o desactivar pantalla completa"
+
+#: includes/tiles/class-map-tile.php
+msgid "Mappa luoghi"
+msgstr "Mapa de lugares"
+
+#: includes/tiles/class-map-tile.php
+msgid "Mappa servizi"
+msgstr "Mapa de servicios"
+
+#: includes/tiles/class-map-tile.php
+msgid "Nessuna coordinata GPS impostata per questo servizio."
+msgstr "No hay coordenadas GPS para este servicio."
+
+#: includes/tiles/class-map-tile.php
+msgid "Prezzo / notte"
+msgstr "Precio / noche"
+
+#: includes/tiles/class-map-tile.php
+msgid "Prova a modificare i filtri"
+msgstr "Prueba a cambiar los filtros"
+
+#: includes/tiles/class-map-tile.php
+msgid "Tipo di vista"
+msgstr "Tipo de vista"
+
+#: includes/tiles/class-map-tile.php
+msgid "Vista griglia"
+msgstr "Vista de cuadrícula"
+
+#: includes/tiles/class-map-tile.php
+msgid "Vista lista"
+msgstr "Vista de lista"
+
+#: includes/tiles/class-map-tile.php
+msgid "bagni"
+msgstr "baños"
+
+#: includes/tiles/class-map-tile.php
+msgid "cam."
+msgstr "hab."
+
+#: includes/tiles/class-map-tile.php
+msgid "notte"
+msgstr "noche"
+
+#: includes/tiles/class-marquee-tile.php
+msgid "Aggiungi immagini..."
+msgstr "Añadir imágenes..."
+
+#: includes/tiles/class-megamenu-tile.php
+msgid "Cerca o digita…"
+msgstr "Busca o escribe…"
+
+#: includes/tiles/class-megamenu-tile.php
+msgid "Espandi sottomenu"
+msgstr "Desplegar submenú"
+
+#: includes/tiles/class-megamenu-tile.php
+msgid "Menu vuoto o non trovato."
+msgstr "Menú vacío o no encontrado."
+
+#: includes/tiles/class-megamenu-tile.php
+msgid "Seleziona un menu nell'Inspector."
+msgstr "Selecciona un menú en el inspector."
+
+#: includes/tiles/class-mobilebar-tile.php
+msgid "Menu vuoto"
+msgstr "Menú vacío"
+
+#: includes/tiles/class-mobilebar-tile.php
+msgid "Mobile navigation"
+msgstr "Navegación móvil"
+
+#: includes/tiles/class-mobilebar-tile.php
+msgid "Seleziona un menu nelle impostazioni"
+msgstr "Selecciona un menú en los ajustes"
+
+#: includes/tiles/class-navmenu-tile.php
+msgid "Apri o chiudi le sottovoci"
+msgstr "Abrir o cerrar los subelementos"
+
+#: includes/tiles/class-navmenu-tile.php
+msgid "Scegli un menu nelle impostazioni della tile."
+msgstr "Elige un menú en los ajustes de la tile."
+
+#: includes/tiles/class-newsletter-tile.php
+msgid "Inserisci un indirizzo email"
+msgstr "Introduce una dirección de correo"
+
+#: includes/tiles/class-newsletter-tile.php
+msgid "No, è giusto"
+msgstr "No, está bien"
+
+#: includes/tiles/class-newsletter-tile.php
+msgid "Sì, correggi"
+msgstr "Sí, corrígelo"
+
+#: includes/tiles/class-newsticker-tile.php
+msgid "Notizia %d"
+msgstr "Noticia %d"
+
+#: includes/tiles/class-oloheader-tile.php
+msgid "Apri menu"
+msgstr "Abrir menú"
+
+#: includes/tiles/class-oloheader-tile.php
+msgid "Cerca nel sito"
+msgstr "Buscar en el sitio"
+
+#: includes/tiles/class-oloheader-tile.php
+msgid "Principale"
+msgstr "Principal"
+
+#: includes/tiles/class-overlayslider-tile.php
+msgid "Navigazione slide"
+msgstr "Navegación de diapositivas"
+
+#: includes/tiles/class-pdfviewer-tile.php
+msgid "Seleziona un file PDF dall'inspector"
+msgstr "Selecciona un archivo PDF en el inspector"
+
+#: includes/tiles/class-portfolio-tile.php
+msgid "Nessun elemento nel portfolio"
+msgstr "Ningún elemento en el portafolio"
+
+#: includes/tiles/class-postgrid-tile.php
+msgid "Nessun articolo trovato."
+msgstr "No se han encontrado artículos."
+
+#: includes/tiles/class-postgrid-tile.php
+msgid "Nessun risultato trovato."
+msgstr "No se han encontrado resultados."
+
+#: includes/tiles/class-postmeta-tile.php
+msgid "Senza categoria"
+msgstr "Sin categoría"
+
+#: includes/tiles/class-postmeta-tile.php
+msgid "min di lettura"
+msgstr "min de lectura"
+
+#: includes/tiles/class-presencegrid-tile.php
+msgid "Membri e stato di presenza"
+msgstr "Miembros y estado de presencia"
+
+#: includes/tiles/class-productgrid-tile.php
+msgid "%1$s %2$d di %3$d"
+msgstr "%1$s %2$d de %3$d"
+
+#: includes/tiles/class-productgrid-tile.php
+msgid "Offerta"
+msgstr "Oferta"
+
+#: includes/tiles/class-proslider-tile.php
+msgid "Next"
+msgstr "Siguiente"
+
+#: includes/tiles/class-proslider-tile.php
+msgid "Previous"
+msgstr "Anterior"
+
+#: includes/tiles/class-queryloop-tile.php
+msgid "Ordina:"
+msgstr "Ordenar:"
+
+#: includes/tiles/class-queryloop-tile.php
+msgid "Titolo (Z-A)"
+msgstr "Título (Z-A)"
+
+#: includes/tiles/class-readingtime-tile.php
+msgid "di lettura"
+msgstr "de lectura"
+
+#: includes/tiles/class-scrollscrub-tile.php
+msgid "Aggiungi un elemento"
+msgstr "Añadir un elemento"
+
+#: includes/tiles/class-scrollscrub-tile.php
+msgid "Elemento %d"
+msgstr "Elemento %d"
+
+#: includes/tiles/class-scrollscrub-tile.php
+msgid "Elemento precedente"
+msgstr "Elemento anterior"
+
+#: includes/tiles/class-scrollscrub-tile.php
+msgid "Elemento successivo"
+msgstr "Elemento siguiente"
+
+#: includes/tiles/class-scrollscrub-tile.php
+msgid "Galleria a scorrimento orizzontale"
+msgstr "Galería con desplazamiento horizontal"
+
+#: includes/tiles/class-scrollscrub-tile.php
+msgid "Usa il pannello a destra per aggiungere gli elementi del nastro."
+msgstr "Usa el panel de la derecha para añadir los elementos de la cinta."
+
+#: includes/tiles/class-scrollscrub-tile.php
+msgid "Vai a un elemento"
+msgstr "Ir a un elemento"
+
+#: includes/tiles/class-shortcode-tile.php
+msgid "Inserisci uno shortcode nell'inspector."
+msgstr "Introduce un shortcode en el inspector."
+
+#: includes/tiles/class-shortcode-tile.php
+msgid "Lo shortcode qui non produce nulla: controlla il nome e i parametri."
+msgstr "El shortcode no produce nada aquí: revisa el nombre y los parámetros."
+
+#: includes/tiles/class-shortcode-tile.php
+msgid "[gallery] senza «ids» mostra le immagini allegate a questa pagina, e qui non ce ne sono. Indica le immagini, per esempio [gallery ids=\"12,34,56\"]."
+msgstr "[gallery] sin «ids» muestra las imágenes adjuntas a esta página, y aquí no hay ninguna. Indica las imágenes, por ejemplo [gallery ids=\"12,34,56\"]."
+
+#: includes/tiles/class-sitemap-tile.php
+msgid "Archivi"
+msgstr "Archivos"
+
+#: includes/tiles/class-sitemap-tile.php
+msgid "Autori"
+msgstr "Autores"
+
+#: includes/tiles/class-sitemap-tile.php
+msgid "Nessun contenuto trovato per la sitemap."
+msgstr "No se ha encontrado contenido para el mapa del sitio."
+
+#: includes/tiles/class-slideshow-tile.php
+msgid "Metti in pausa la presentazione"
+msgstr "Pausar la presentación"
+
+#: includes/tiles/class-slideshow-tile.php
+msgid "Naviga tra le slide"
+msgstr "Navegar por las diapositivas"
+
+#: includes/tiles/class-slideshow-tile.php
+msgid "Riproduci la presentazione"
+msgstr "Reproducir la presentación"
+
+#: includes/tiles/class-slideshow-tile.php
+msgid "Vai alla slide"
+msgstr "Ir a la diapositiva"
+
+#: includes/tiles/class-soundcloud-tile.php
+msgid "SoundCloud Player"
+msgstr "Reproductor de SoundCloud"
+
+#: includes/tiles/class-stackscroll-tile.php
+msgid "Aggiungi una card"
+msgstr "Añadir una tarjeta"
+
+#: includes/tiles/class-stackscroll-tile.php
+msgid "Usa il pannello a destra per aggiungere le card della pila."
+msgstr "Usa el panel de la derecha para añadir las tarjetas de la pila."
+
+#: includes/tiles/class-starrating-tile.php
+msgid "Valutazione: %1$s su %2$s"
+msgstr "Valoración: %1$s de %2$s"
+
+#: includes/tiles/class-subnav-tile.php
+msgid "Sotto-navigazione"
+msgstr "Subnavegación"
+
+#: includes/tiles/class-svganimator-tile.php
+msgid "Inserisci un file SVG per attivare l'animazione."
+msgstr "Añade un archivo SVG para activar la animación."
+
+#: includes/tiles/class-svganimator-tile.php
+msgid "SVG non valido o contenente codice non sicuro."
+msgstr "SVG no válido o con código inseguro."
+
+#: includes/tiles/class-table-tile.php
+msgid "Nessun dato nella tabella"
+msgstr "No hay datos en la tabla"
+
+#: includes/tiles/class-tagcloud-tile.php
+msgid "Nessun tag trovato"
+msgstr "No se han encontrado etiquetas"
+
+#: includes/tiles/class-templateembed-tile.php
+msgid "Etichetta (anteprima)"
+msgstr "Etiqueta (vista previa)"
+
+#: includes/tiles/class-templateembed-tile.php
+msgid "ID Template"
+msgstr "ID de plantilla"
+
+#: includes/tiles/class-testimonial-tile.php
+msgid "Testimonianza precedente"
+msgstr "Testimonio anterior"
+
+#: includes/tiles/class-testimonial-tile.php
+msgid "Testimonianza successiva"
+msgstr "Testimonio siguiente"
+
+#: includes/tiles/class-textmask-tile.php
+msgid "SCOPRI"
+msgstr "DESCUBRE"
+
+#: includes/tiles/class-timeline-tile.php
+msgid "Tappa %d"
+msgstr "Etapa %d"
+
+#: includes/tiles/class-toc-tile.php
+msgid "Caricamento indice..."
+msgstr "Cargando índice..."
+
+#: includes/tiles/class-toc-tile.php
+msgid "Nessun heading trovato nella pagina."
+msgstr "No se han encontrado títulos en la página."
+
+#: includes/tiles/class-twitterfeed-tile.php
+msgid "Guarda i post su X"
+msgstr "Ver los posts en X"
+
+#: includes/tiles/class-twitterfeed-tile.php
+msgid "Impossibile caricare il tweet"
+msgstr "No se puede cargar el tuit"
+
+#: includes/tiles/class-twitterfeed-tile.php
+msgid "Profilo su X"
+msgstr "Perfil en X"
+
+#: includes/tiles/class-variablespecimen-tile.php
+msgid "Trascina per modificare gli assi del font"
+msgstr "Arrastra para cambiar los ejes de la fuente"
+
+#: includes/tiles/class-videoplaylist-tile.php
+msgid "Nessun video"
+msgstr "Ningún vídeo"
+
+#: includes/tiles/class-videoplaylist-tile.php
+msgid "Playlist video"
+msgstr "Lista de vídeos"
+
+#: includes/tiles/class-viewer360-tile.php
+msgid "Attiva l’audio"
+msgstr "Activar el sonido"
+
+#: includes/tiles/class-viewer360-tile.php
+msgid "Caricamento 360°..."
+msgstr "Cargando 360°..."
+
+#: includes/tiles/class-viewer360-tile.php
+msgid "Guarda a 360°"
+msgstr "Ver en 360°"
+
+#: includes/tiles/class-viewer360-tile.php
+msgid "Il video non si riesce a caricare"
+msgstr "El vídeo no se puede cargar"
+
+#: includes/tiles/class-viewer360-tile.php
+msgid "Oggetto girevole 360°"
+msgstr "Objeto giratorio 360°"
+
+#: includes/tiles/class-viewer360-tile.php
+msgid "Posizione nel video"
+msgstr "Posición en el vídeo"
+
+#: includes/tiles/class-viewer360-tile.php
+msgid "Ruota a destra"
+msgstr "Girar a la derecha"
+
+#: includes/tiles/class-viewer360-tile.php
+msgid "Ruota a sinistra"
+msgstr "Girar a la izquierda"
+
+#: includes/tiles/class-viewer360-tile.php
+msgid "Togli l’audio"
+msgstr "Silenciar"
+
+#: includes/tiles/class-woo-addtocart-tile.php
+msgid "Aumenta"
+msgstr "Aumentar"
+
+#: includes/tiles/class-woo-addtocart-tile.php
+msgid "Diminuisci"
+msgstr "Disminuir"
+
+#: includes/tiles/class-woo-addtocart-tile.php
+msgid "Nessun prodotto disponibile in questo contesto"
+msgstr "Ningún producto disponible en este contexto"
+
+#: includes/tiles/class-woo-categories-tile.php
+msgid "Nessuna categoria trovata"
+msgstr "No se han encontrado categorías"
+
+#: includes/tiles/class-woo-categories-tile.php
+msgid "WooCommerce non attivo."
+msgstr "WooCommerce no está activo."
+
+#: includes/tiles/class-woo-categories-tile.php
+msgid "prodotti"
+msgstr "productos"
+
+#: includes/tiles/class-woo-checkout-multistep-tile.php
+msgid "Passo %1$d di %2$d: %3$s"
+msgstr "Paso %1$d de %2$d: %3$s"
+
+#: includes/tiles/class-woo-checkout-multistep-tile.php
+msgid "Questo elemento funziona solo nella pagina Checkout."
+msgstr "Este elemento solo funciona en la página de pago."
+
+#: includes/tiles/class-woo-comparison-tile.php
+msgid "Caricamento confronto..."
+msgstr "Cargando comparación..."
+
+#: includes/tiles/class-woo-comparison-tile.php
+msgid "Errore caricamento"
+msgstr "Error de carga"
+
+#: includes/tiles/class-woo-comparison-tile.php
+msgid "Non disponibile"
+msgstr "No disponible"
+
+#: includes/tiles/class-woo-comparison-tile.php
+msgid "SKU"
+msgstr "SKU"
+
+#: includes/tiles/class-woo-comparison-tile.php
+msgid "WooCommerce non attivo"
+msgstr "WooCommerce no está activo"
+
+#: includes/tiles/class-woo-myaccount-tile.php
+msgid "Ciao, %s"
+msgstr "Hola, %s"
+
+#: includes/tiles/class-woo-notices-tile.php
+msgid "Le notifiche WooCommerce appariranno qui quando presenti"
+msgstr "Los avisos de WooCommerce aparecerán aquí cuando los haya"
+
+#: includes/tiles/class-woo-order-tracking-tile.php
+msgid "Inserisci qui il numero del tuo ordine"
+msgstr "Introduce aquí tu número de pedido"
+
+#: includes/tiles/class-woo-order-tracking-tile.php
+msgid "Inserisci un numero d'ordine valido."
+msgstr "Introduce un número de pedido válido."
+
+#: includes/tiles/class-woo-order-tracking-tile.php
+msgid "La pagina era aperta da troppo tempo: ricaricala e invia di nuovo il modulo."
+msgstr "La página estaba abierta desde hace demasiado: recárgala y envía de nuevo el formulario."
+
+#: includes/tiles/class-woo-order-tracking-tile.php
+msgid "Non troviamo un ordine con questo numero e questa email. Controlla i dati, o scrivici se non riesci a trovarlo."
+msgstr "No encontramos un pedido con este número y este correo. Revisa los datos o escríbenos si no lo encuentras."
+
+#: includes/tiles/class-woo-order-tracking-tile.php
+msgid "Traccia un altro ordine"
+msgstr "Seguir otro pedido"
+
+#: includes/tiles/class-woo-product-bundle-tile.php
+msgid "Aggiungi bundle al carrello"
+msgstr "Añadir el pack al carrito"
+
+#: includes/tiles/class-woo-product-bundle-tile.php
+msgid "Aggiunta in corso..."
+msgstr "Añadiendo..."
+
+#: includes/tiles/class-woo-product-bundle-tile.php
+msgid "Nessun prodotto nel bundle. Inserisci gli ID dei prodotti nelle impostazioni."
+msgstr "No hay productos en el pack. Introduce los ID de los productos en los ajustes."
+
+#: includes/tiles/class-woo-product-bundle-tile.php
+msgid "Nessun prodotto valido nel bundle."
+msgstr "No hay productos válidos en el pack."
+
+#: includes/tiles/class-woo-product-bundle-tile.php
+msgid "Prezzo bundle"
+msgstr "Precio del pack"
+
+#: includes/tiles/class-woo-product-bundle-tile.php
+msgid "Prezzo totale"
+msgstr "Precio total"
+
+#: includes/tiles/class-woo-product-bundle-tile.php
+msgid "Risparmi"
+msgstr "Ahorras"
+
+#: includes/tiles/class-woo-product-description-tile.php
+msgid "Nessuna descrizione breve disponibile"
+msgstr "No hay descripción breve disponible"
+
+#: includes/tiles/class-woo-product-description-tile.php
+msgid "Nessuna descrizione disponibile"
+msgstr "No hay descripción disponible"
+
+#: includes/tiles/class-woo-product-gallery-slider-tile.php
+msgid "Immagine precedente"
+msgstr "Imagen anterior"
+
+#: includes/tiles/class-woo-product-gallery-slider-tile.php
+msgid "Immagine successiva"
+msgstr "Imagen siguiente"
+
+#: includes/tiles/class-woo-product-gallery-slider-tile.php
+msgid "Nessuna immagine nella gallery del prodotto"
+msgstr "No hay imágenes en la galería del producto"
+
+#: includes/tiles/class-woo-product-image-tile.php
+msgid "Nessuna immagine prodotto"
+msgstr "Ninguna imagen del producto"
+
+#: includes/tiles/class-woo-product-meta-tile.php
+msgid "Nessuna informazione meta disponibile"
+msgstr "No hay metainformación disponible"
+
+#: includes/tiles/class-woo-product-stock-tile.php
+msgid "Disponibile su ordinazione"
+msgstr "Disponible bajo pedido"
+
+#: includes/tiles/class-woo-product-stock-tile.php
+msgid "Solo %d rimasti"
+msgstr "Solo quedan %d"
+
+#: includes/tiles/class-woo-product-tabs-tile.php
+msgid "Nessuna tab disponibile per questo prodotto"
+msgstr "No hay pestañas para este producto"
+
+#: includes/tiles/class-woo-products-tile.php
+msgid "Pagine dei prodotti"
+msgstr "Páginas de productos"
+
+#: includes/tiles/class-woo-rating-tile.php
+msgid "recensione"
+msgstr "reseña"
+
+#: includes/tiles/class-woo-rating-tile.php
+msgid "recensioni"
+msgstr "reseñas"
+
+#: includes/tiles/class-woo-related-tile.php
+msgid "Nessun prodotto correlato trovato"
+msgstr "No se han encontrado productos relacionados"
+
+#: includes/tiles/class-woo-upsells-tile.php
+msgid "Nessun prodotto suggerito configurato"
+msgstr "No hay productos sugeridos configurados"
+
+#: includes/tiles/class-woo-upsells-tile.php
+msgid "Nessun prodotto suggerito trovato"
+msgstr "No se han encontrado productos sugeridos"
+
+#: includes/tiles/class-woo-wishlist-tile.php
+msgid "Aggiungi alla wishlist"
+msgstr "Añadir a la lista de deseos"
+
+#: includes/tiles/class-woo-wishlist-tile.php
+msgid "Errore caricamento wishlist"
+msgstr "Error al cargar la lista de deseos"
+
+#: includes/tiles/class-woo-wishlist-tile.php
+msgid "Nella wishlist"
+msgstr "En la lista de deseos"
+
+#: includes/tiles/class-woo-wishlist-tile.php
+msgid "Wishlist"
+msgstr "Lista de deseos"
+
+#: includes/tiles/class-wpcomments-tile.php
+msgid "Annulla risposta"
+msgstr "Cancelar respuesta"
+
+#: includes/tiles/class-wpcomments-tile.php
+msgid "Commenti chiusi su questa pagina: sul sito la tile non compare."
+msgstr "Comentarios cerrados en esta página: en el sitio la tile no aparece."
+
+#: includes/tiles/class-wpcomments-tile.php
+msgid "Il commento è in attesa di moderazione."
+msgstr "Tu comentario está pendiente de moderación."
+
+#: includes/tiles/class-wpcomments-tile.php
+msgid "Nessun commento ancora."
+msgstr "Todavía no hay comentarios."
+
+#: includes/tiles/class-wpcomments-tile.php
+msgid "Rispondi a %s"
+msgstr "Responder a %s"
+
+#: includes/traits/trait-olobuild-builder-cockpit.php
+msgid "Aiuto e supporto"
+msgstr "Ayuda y soporte"
+
+#: includes/traits/trait-olobuild-builder-cockpit.php
+msgid "Argomenti e video"
+msgstr "Temas y vídeos"
+
+#: includes/traits/trait-olobuild-builder-cockpit.php
+msgid "I tuoi template"
+msgstr "Tus plantillas"
+
+#: includes/traits/trait-olobuild-builder-cockpit.php
+msgid "Importa / Esporta"
+msgstr "Importar / Exportar"
+
+#: includes/traits/trait-olobuild-builder-cockpit.php
+msgid "Invii form"
+msgstr "Envíos de formularios"
+
+#: includes/traits/trait-olobuild-builder-cockpit.php
+msgid "Pagine, header e footer del sito"
+msgstr "Páginas, cabecera y pie del sitio"
+
+#: includes/traits/trait-olobuild-builder-cockpit.php
+msgid "Ricerca media"
+msgstr "Búsqueda de medios"
+
+#: includes/traits/trait-olobuild-builder-cockpit.php
+msgid "Stringi il menu di WordPress"
+msgstr "Contraer el menú de WordPress"
+
+#: includes/traits/trait-olobuild-builder-cockpit.php
+msgid "Tutte le novità"
+msgstr "Todas las novedades"
+
+#: includes/traits/trait-olobuild-builder-settings.php
+msgid "Avvisami al lancio"
+msgstr "Avísame en el lanzamiento"
+
+#: includes/traits/trait-olobuild-builder-settings.php
+msgid "Azione non valida."
+msgstr "Acción no válida."
+
+#: includes/traits/trait-olobuild-builder-settings.php
+msgid "Coming Soon — Default"
+msgstr "Próximamente — Predeterminado"
+
+#: includes/traits/trait-olobuild-builder-settings.php
+msgid "Configurazione Olobuild"
+msgstr "Configuración de Olobuild"
+
+#: includes/traits/trait-olobuild-builder-settings.php
+msgid "Definita in wp-config.php (OLO_PEXELS_API_KEY)"
+msgstr "Definida en wp-config.php (OLO_PEXELS_API_KEY)"
+
+#: includes/traits/trait-olobuild-builder-settings.php
+msgid "Definita in wp-config.php (OLO_PIXABAY_API_KEY)"
+msgstr "Definida en wp-config.php (OLO_PIXABAY_API_KEY)"
+
+#: includes/traits/trait-olobuild-builder-settings.php
+msgid "Definita in wp-config.php (OLO_UNSPLASH_API_KEY)"
+msgstr "Definida en wp-config.php (OLO_UNSPLASH_API_KEY)"
+
+#: includes/traits/trait-olobuild-builder-settings.php
+msgid "La chiave va da 8 a 128 caratteri: lettere, cifre e trattini."
+msgstr "La clave tiene de 8 a 128 caracteres: letras, cifras y guiones."
+
+#: includes/traits/trait-olobuild-builder-settings.php
+msgid "Manutenzione — Default"
+msgstr "Mantenimiento — Predeterminado"
+
+#: includes/traits/trait-olobuild-builder-settings.php
+msgid "Questa pagina è di una versione precedente di Olobuild: ricaricala e salva di nuovo."
+msgstr "Esta página es de una versión anterior de Olobuild: recárgala y guarda de nuevo."
+
+#: includes/traits/trait-olobuild-builder-settings.php
+msgid "Sito in manutenzione"
+msgstr "Sitio en mantenimiento"
+
+#: includes/traits/trait-olobuild-builder-settings.php
+msgid "Stiamo aggiornando il sito per offrirti una nuova esperienza. Torniamo presto."
+msgstr "Estamos actualizando el sitio para ofrecerte una nueva experiencia. Volvemos pronto."
+
+#: includes/traits/trait-olobuild-builder-settings.php
+msgid "Stiamo per arrivare"
+msgstr "Estamos a punto de llegar"
+
+#: includes/traits/trait-olobuild-builder-settings.php
+msgid "Un'esperienza unica sta per cominciare. Lascia la tua email per essere tra i primi a scoprirla."
+msgstr "Una experiencia única está a punto de empezar. Deja tu correo para estar entre los primeros en descubrirla."
+
+#: includes/traits/trait-olobuild-builder-settings.php
+msgid "Versione dello stile non indicata."
+msgstr "Versión del estilo no indicada."
+
+#: includes/traits/trait-olobuild-builder-settings.php
+msgid "È arrivato il momento!"
+msgstr "¡Ha llegado el momento!"
+
+#: includes/traits/trait-olobuild-rest-config.php
+msgid "Colore non indicato."
+msgstr "Color no indicado."
+
+#: includes/traits/trait-olobuild-rest-config.php
+msgid "Permessi insufficienti per salvare codice personalizzato."
+msgstr "Permisos insuficientes para guardar código personalizado."
+
+#: includes/traits/trait-olobuild-rest-dashboard.php
+msgid "Apri Redirect & 404"
+msgstr "Abrir Redirecciones y 404"
+
+#: includes/traits/trait-olobuild-rest-dashboard.php
+msgid "Correzioni"
+msgstr "Correcciones"
+
+#: includes/traits/trait-olobuild-rest-dashboard.php
+msgid "Rivedi le bozze"
+msgstr "Revisar los borradores"
+
+#: includes/traits/trait-olobuild-rest-dashboard.php
+msgid "Template in bozza"
+msgstr "Plantillas en borrador"
+
+#: includes/traits/trait-olobuild-rest-dashboard.php
+msgid "URL in 404 senza redirect"
+msgstr "URL en 404 sin redirección"
+
+#: includes/traits/trait-olobuild-rest-dashboard.php
+msgid "i più colpiti: %s"
+msgstr "las más afectadas: %s"
+
+#: includes/traits/trait-olobuild-rest-dashboard.php
+msgid "il più fermo: %s"
+msgstr "la más antigua: %s"
+
+#: includes/traits/trait-olobuild-rest-dashboard.php
+msgid "poco fa"
+msgstr "hace un momento"
+
+#: includes/traits/trait-olobuild-rest-dashboard.php
+msgid "registro al tetto (500)"
+msgstr "registro en el límite (500)"
+
+#: includes/traits/trait-olobuild-rest-dashboard.php
+msgid "template salvati e mai pubblicati"
+msgstr "plantillas guardadas y nunca publicadas"
+
+#: olobuild.php
+msgid "L'importazione di temi e template è disabilitata su questo sito."
+msgstr "La importación de temas y plantillas está desactivada en este sitio."
+
+#: src/components/Admin/AITab.vue
+msgid "Temperatura"
+msgstr "Temperatura"
+
+#: src/components/Admin/AnalyticsTab.vue
+msgid "Facebook Pixel"
+msgstr "Píxel de Facebook"
+
+#: src/components/Admin/AnalyticsTab.vue
+msgid "Google Analytics 4"
+msgstr "Google Analytics 4"
+
+#: src/components/Admin/AnalyticsTab.vue
+msgid "Google Tag Manager"
+msgstr "Google Tag Manager"
+
+#: src/components/Admin/AnalyticsTab.vue
+msgid "Hotjar Site ID"
+msgstr "ID de sitio de Hotjar"
+
+#: src/components/Admin/AnalyticsTab.vue
+msgid "Microsoft Clarity"
+msgstr "Microsoft Clarity"
+
+#: src/components/Admin/CookieTab.vue
+msgid "Opt-out"
+msgstr "Opt-out"
+
+#: src/components/Admin/MaintenanceTab.vue
+msgid "Quale template Olobuild mostrare come &quot;Coming Soon&quot;."
+msgstr "Qué plantilla de Olobuild mostrar como &quot;Próximamente&quot;."
+
+#: src/components/Admin/PerformanceTab.vue
+msgid "DNS prefetch"
+msgstr "Prefetch DNS"
+
+#: src/components/Admin/RedirectsTab.vue
+msgid "Prefisso &quot;~&quot; su &quot;Da URL&quot; attiva il match regex."
+msgstr "El prefijo &quot;~&quot; en &quot;Desde URL&quot; activa la coincidencia regex."
+
+#: src/components/Admin/SeoTab.vue
+msgid "%1 passi fatti su %2. Le modifiche valgono dopo «Salva impostazioni»."
+msgstr "%1 pasos hechos de %2. Los cambios valen después de «Guardar ajustes»."
+
+#: src/components/Admin/SeoTab.vue
+msgid "%d indirizzi cercati senza trovare niente."
+msgstr "%d direcciones buscadas sin encontrar nada."
+
+#: src/components/Admin/SeoTab.vue
+msgid "%d pagine da sistemare."
+msgstr "%d páginas por corregir."
+
+#: src/components/Admin/SeoTab.vue
+msgid "%d profili collegati"
+msgstr "%d perfiles vinculados"
+
+#: src/components/Admin/SeoTab.vue
+msgid "%s è attivo: la testata delle pagine la scrive lui e queste impostazioni non agiscono. Per usare la SEO di OLObuild disattivalo."
+msgstr "%s está activo: escribe la cabecera de las páginas y estos ajustes no tienen efecto. Para usar el SEO de OLObuild, desactívalo."
+
+#: src/components/Admin/SeoTab.vue
+msgid "1 pagina da sistemare."
+msgstr "1 página por corregir."
+
+#: src/components/Admin/SeoTab.vue
+msgid "1 profilo collegato"
+msgstr "1 perfil vinculado"
+
+#: src/components/Admin/SeoTab.vue
+msgid "1200 × 630 px. Esce quando una pagina non ha un'immagine sua e l'immagine disegnata è spenta."
+msgstr "1200 × 630 px. Sale cuando una página no tiene imagen propia y la imagen dibujada está apagada."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Aggiungi indirizzo e telefono: sono le prime cose che una persona cerca."
+msgstr "Añade dirección y teléfono: son lo primero que busca una persona."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Altri profili"
+msgstr "Otros perfiles"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Anteprima della home"
+msgstr "Vista previa de la página de inicio"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Apri Bing Webmaster Tools →"
+msgstr "Abrir Bing Webmaster Tools →"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Apri il robots.txt →"
+msgstr "Abrir el robots.txt →"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Apri la Search Console →"
+msgstr "Abrir la Search Console →"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Apri la mappa →"
+msgstr "Abrir el mapa del sitio →"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Apri nella Redazione"
+msgstr "Abrir en la Redacción"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Archivi per data"
+msgstr "Archivos por fecha"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Avanti ›"
+msgstr "Siguiente ›"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Avvisa i motori quando cambi qualcosa"
+msgstr "Avisar a los buscadores cuando cambias algo"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Bing Webmaster Tools"
+msgstr "Bing Webmaster Tools"
+
+#: src/components/Admin/SeoTab.vue
+msgid "CAP"
+msgstr "Código postal"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Cerca una pagina"
+msgstr "Buscar una página"
+
+#: src/components/Admin/SeoTab.vue
+msgid "ChatGPT, Claude, Perplexity e gli altri leggono i siti per rispondere a chi chiede. Qui scegli chi può farlo e gli prepari un riassunto."
+msgstr "ChatGPT, Claude, Perplexity y los demás leen los sitios para responder a quien pregunta. Aquí eliges quién puede hacerlo y les preparas un resumen."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Chi pubblica il sito"
+msgstr "Quién publica el sitio"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Chi può leggere il sito"
+msgstr "Quién puede leer el sitio"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Chi sei"
+msgstr "Quién eres"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Chi sei, dove sei e come ti si trova. Google e le intelligenze artificiali lo leggono in ogni pagina e collegano il sito a te."
+msgstr "Quién eres, dónde estás y cómo encontrarte. Google y las inteligencias artificiales lo leen en cada página y vinculan el sitio contigo."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Chiave IndexNow"
+msgstr "Clave IndexNow"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Codice di Google trovato nel DNS di"
+msgstr "Código de Google encontrado en el DNS de"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Come appare quando lo condividi"
+msgstr "Cómo se ve cuando lo compartes"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Come appare su Google"
+msgstr "Cómo se ve en Google"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Come ti chiamano le persone. Se resta vuoto, il nome del sito."
+msgstr "Cómo te llama la gente. Si queda vacío, el nombre del sitio."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Come ti vedono"
+msgstr "Cómo te ven"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Comincia a scrivere la via: scegli l'indirizzo giusto fra quelli proposti e CAP, città e posizione sulla mappa si compilano da soli."
+msgstr "Empieza a escribir la calle: elige la dirección correcta entre las propuestas y el código postal, la ciudad y la posición en el mapa se rellenan solos."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Con IndexNow, ogni volta che pubblichi o aggiorni una pagina, Bing, Yandex e gli altri motori aderenti lo sanno subito. Google legge la sitemap."
+msgstr "Con IndexNow, cada vez que publicas o actualizas una página, Bing, Yandex y los demás buscadores adheridos lo saben al momento. Google lee el mapa del sitio."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Copia il lunedì sugli altri giorni"
+msgstr "Copiar el lunes a los demás días"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Cosa leggono i motori"
+msgstr "Lo que leen los buscadores"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Così la home compare fra i risultati di Google."
+msgstr "Así la página de inicio aparece en los resultados de Google."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Da salvare"
+msgstr "Por guardar"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Da sistemare"
+msgstr "Por corregir"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Descrizione corta"
+msgstr "Descripción corta"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Descrizione del sito"
+msgstr "Descripción del sitio"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Descrizione lunga"
+msgstr "Descripción larga"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Dimostri a Google e a Bing che il sito è tuo. Da lì vedi con quali ricerche arrivano le persone e cosa non va."
+msgstr "Demuestras a Google y a Bing que el sitio es tuyo. Desde ahí ves con qué búsquedas llega la gente y qué no funciona."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Due frasi su chi sei e cosa offri, fino a 160 caratteri. Vale per la home e per le pagine senza una descrizione loro."
+msgstr "Dos frases sobre quién eres y qué ofreces, hasta 160 caracteres. Vale para la página de inicio y para las páginas sin descripción propia."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Elenco delle pagine non caricato"
+msgstr "Lista de páginas no cargada"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Escludi dai motori"
+msgstr "Excluir de los buscadores"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Esclusa"
+msgstr "Excluida"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Esclusa con tutto il suo tipo di contenuto"
+msgstr "Excluida con todo su tipo de contenido"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Escluse"
+msgstr "Excluidas"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Fascia di prezzo"
+msgstr "Rango de precios"
+
+#: src/components/Admin/SeoTab.vue
+msgid "File della chiave"
+msgstr "Archivo de la clave"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Formato su X"
+msgstr "Formato en X"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Fuori:"
+msgstr "Fuera:"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Genera la chiave IndexNow."
+msgstr "Genera la clave IndexNow."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Google Search Console"
+msgstr "Google Search Console"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Google e Bing verificati."
+msgstr "Google y Bing verificados."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Google verificato. Manca Bing."
+msgstr "Google verificado. Falta Bing."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Grande: l'immagine occupa tutta la larghezza. Piccola: un quadratino accanto al titolo."
+msgstr "Grande: la imagen ocupa todo el ancho. Pequeña: un cuadradito junto al título."
+
+#: src/components/Admin/SeoTab.vue
+msgid "I contatti che vuoi mostrare. Il telefono col prefisso internazionale: +39 …"
+msgstr "Los contactos que quieres mostrar. El teléfono con el prefijo internacional: +34 …"
+
+#: src/components/Admin/SeoTab.vue
+msgid "I redirect scritti a mano e gli indirizzi che qualcuno ha cercato senza trovare niente."
+msgstr "Las redirecciones escritas a mano y las direcciones que alguien buscó sin encontrar nada."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Il codice è nella testata di ogni pagina."
+msgstr "El código está en la cabecera de cada página."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Il file llms.txt: chi sei, i contatti e le pagine del sito con la loro descrizione, scritti in modo che un'IA li legga in un colpo."
+msgstr "El archivo llms.txt: quién eres, los contactos y las páginas del sitio con su descripción, escritos para que una IA los lea de una vez."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Il modo migliore è la proprietà «Dominio» col record TXT nel DNS: qui non serve niente. Se non puoi toccare il DNS, scegli «Prefisso URL» e la verifica «Tag HTML», e incolla qui il codice del meta tag."
+msgstr "Lo mejor es la propiedad «Dominio» con el registro TXT en el DNS: aquí no hace falta nada. Si no puedes tocar el DNS, elige «Prefijo de URL» y la verificación «Etiqueta HTML», y pega aquí el código de la metaetiqueta."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Il redirect automatico è spento."
+msgstr "La redirección automática está apagada."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Il segno fra il titolo della pagina e il nome del sito."
+msgstr "El signo entre el título de la página y el nombre del sitio."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Il sito non è ancora verificato su Google."
+msgstr "El sitio todavía no está verificado en Google."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Il sito si può trovare."
+msgstr "El sitio se puede encontrar."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Il sito si vede sui motori"
+msgstr "El sitio se ve en los buscadores"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Il sito sta in una sottocartella: i robot leggono solo il robots.txt della radice del dominio."
+msgstr "El sitio está en una subcarpeta: los robots solo leen el robots.txt de la raíz del dominio."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Il sito sta in una sottocartella: la scelta vale solo se la scrivi nel robots.txt della radice del dominio."
+msgstr "El sitio está en una subcarpeta: la elección solo vale si la escribes en el robots.txt de la raíz del dominio."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Il sito è nascosto."
+msgstr "El sitio está oculto."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Il sito è nascosto: aprilo quando è pronto."
+msgstr "El sitio está oculto: ábrelo cuando esté listo."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Il titolo e la descrizione che compaiono nei risultati della ricerca, quando una pagina non ne ha di suoi."
+msgstr "El título y la descripción que aparecen en los resultados cuando una página no tiene los suyos."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Il vecchio porterà al nuovo"
+msgstr "La antigua llevará a la nueva"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Immagine di riserva"
+msgstr "Imagen de reserva"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Immagine di riserva scelta."
+msgstr "Imagen de reserva elegida."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Immagine disegnata per ogni pagina."
+msgstr "Imagen dibujada para cada página."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Incolla il codice o tutto il meta tag"
+msgstr "Pega el código o toda la metaetiqueta"
+
+#: src/components/Admin/SeoTab.vue
+msgid "IndexNow attivo."
+msgstr "IndexNow activo."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Indirizzi cambiati e pagine non trovate"
+msgstr "Direcciones cambiadas y páginas no encontradas"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Indirizzi da OpenStreetMap"
+msgstr "Direcciones de OpenStreetMap"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Indirizzi trovati"
+msgstr "Direcciones encontradas"
+
+#: src/components/Admin/SeoTab.vue
+msgid "L'elenco di tutte le pagine da mostrare, aggiornato da solo. Le pagine escluse non ci sono."
+msgstr "La lista de todas las páginas que mostrar, actualizada sola. Las páginas excluidas no están."
+
+#: src/components/Admin/SeoTab.vue
+msgid "L'immagine e il titolo che compaiono quando qualcuno manda un link del sito su WhatsApp, Facebook, LinkedIn o X."
+msgstr "La imagen y el título que aparecen cuando alguien envía un enlace del sitio por WhatsApp, Facebook, LinkedIn o X."
+
+#: src/components/Admin/SeoTab.vue
+msgid "L'indirizzo intero di ogni profilo. Servono a dire che il sito e i profili sono della stessa persona o attività."
+msgstr "La dirección completa de cada perfil. Sirven para decir que el sitio y los perfiles son de la misma persona o negocio."
+
+#: src/components/Admin/SeoTab.vue
+msgid "La SEO in dieci passi"
+msgstr "El SEO en diez pasos"
+
+#: src/components/Admin/SeoTab.vue
+msgid "La mappa del sito che i motori leggono, e le parti che non vale la pena mostrare."
+msgstr "El mapa del sitio que leen los buscadores, y las partes que no vale la pena mostrar."
+
+#: src/components/Admin/SeoTab.vue
+msgid "La ricerca degli indirizzi non risponde."
+msgstr "La búsqueda de direcciones no responde."
+
+#: src/components/Admin/SeoTab.vue
+msgid "La sede sulla mappa"
+msgstr "La sede en el mapa"
+
+#: src/components/Admin/SeoTab.vue
+msgid "La sitemap è spenta."
+msgstr "El mapa del sitio está apagado."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Le intelligenze artificiali"
+msgstr "Las inteligencias artificiales"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Le pagine che WordPress crea da sé per raccogliere i contenuti. Accese, i motori le mostrano."
+msgstr "Las páginas que WordPress crea solo para reunir los contenidos. Encendidas, los buscadores las muestran."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Libreria media non disponibile"
+msgstr "Biblioteca de medios no disponible"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Manca %s."
+msgstr "Falta %s."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Manca la descrizione del sito."
+msgstr "Falta la descripción del sitio."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Mancano %s."
+msgstr "Faltan %s."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Mentre costruisci il sito puoi tenerlo nascosto. Quando è pronto, aprilo."
+msgstr "Mientras construyes el sitio puedes tenerlo oculto. Cuando esté listo, ábrelo."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Nessun logo"
+msgstr "Ningún logotipo"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Nessuna descrizione: Google ne prende un pezzo a caso dalla pagina."
+msgstr "Sin descripción: Google coge un trozo al azar de la página."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Nessuna immagine per i link condivisi."
+msgstr "Ninguna imagen para los enlaces compartidos."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Nessuna pagina."
+msgstr "Ninguna página."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Niente da sistemare: tutte le pagine hanno titolo e descrizione a posto."
+msgstr "Nada que corregir: todas las páginas tienen título y descripción en orden."
+
+#: src/components/Admin/SeoTab.vue
+msgid "OLObuild lo pubblica da sé. Dopo aver salvato, aprilo: deve mostrare la chiave."
+msgstr "OLObuild lo publica solo. Después de guardar, ábrelo: debe mostrar la clave."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Ogni pagina del sito col titolo e la descrizione che escono su Google. Apri una riga per scriverli; per l'analisi del testo apri la pagina nel builder."
+msgstr "Cada página del sitio con el título y la descripción que salen en Google. Abre una fila para escribirlos; para el análisis del texto abre la página en el builder."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Ora esce il logo del tema."
+msgstr "Ahora sale el logotipo del tema."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Ora esce la descrizione del sito, uguale per tutte le pagine così. Scrivine una per questa pagina."
+msgstr "Ahora sale la descripción del sitio, igual para todas las páginas así. Escribe una para esta página."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Ora esce quella presa dal riassunto o dal testo, in grigio qui sopra. Scrivila tu per sceglierla."
+msgstr "Ahora sale la tomada del resumen o del texto, en gris arriba. Escríbela tú para elegirla."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Paese"
+msgstr "País"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Pagina %1 di %2"
+msgstr "Página %1 de %2"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Pagina per pagina"
+msgstr "Página por página"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Per ogni pagina senza un'immagine sua: il titolo, il nome del sito e la foto in evidenza, nel colore e nel carattere del sito."
+msgstr "Para cada página sin imagen propia: el título, el nombre del sitio y la foto destacada, en el color y la fuente del sitio."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Per ora esce il logo: meglio un'immagine vera."
+msgstr "Por ahora sale el logotipo: mejor una imagen de verdad."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Posizione sulla mappa"
+msgstr "Posición en el mapa"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Premi «Genera»: la chiave è solo tua e non va registrata da nessuna parte."
+msgstr "Pulsa «Generar»: la clave es solo tuya y no hay que registrarla en ningún sitio."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Prepara il riassunto per le IA."
+msgstr "Prepara el resumen para las IA."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Profili"
+msgstr "Perfiles"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Profilo X"
+msgstr "Perfil de X"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Prova su Google"
+msgstr "Probar en Google"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Provincia"
+msgstr "Provincia"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Quadrato o orizzontale, largo almeno 112 px, su fondo chiaro."
+msgstr "Cuadrado u horizontal, de al menos 112 px de ancho, sobre fondo claro."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Quando la sede è aperta. Lascia vuoti i giorni di chiusura."
+msgstr "Cuándo está abierta la sede. Deja vacíos los días de cierre."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Quando una pagina cambia indirizzo, chi arriva dal vecchio deve trovarla lo stesso: le persone e i motori."
+msgstr "Cuando una página cambia de dirección, quien llega desde la antigua debe encontrarla igualmente: las personas y los buscadores."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Quanto si spende, da € a €€€€."
+msgstr "Cuánto se gasta, de € a €€€€."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Quello che Google e le intelligenze artificiali leggono di te in ogni pagina del sito."
+msgstr "Lo que Google y las inteligencias artificiales leen de ti en cada página del sitio."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Questo campo può restare vuoto."
+msgstr "Este campo puede quedar vacío."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Questo indirizzo non c'è sulla mappa: incolla le coordinate da Google Maps."
+msgstr "Esta dirección no está en el mapa: pega las coordenadas de Google Maps."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Redirect automatico"
+msgstr "Redirección automática"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Redirect automatico acceso."
+msgstr "Redirección automática encendida."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Redirect e pagine non trovate"
+msgstr "Redirecciones y páginas no encontradas"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Riassunto per le IA"
+msgstr "Resumen para las IA"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Riassunto pronto per le IA."
+msgstr "Resumen listo para las IA."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Riassunto pronto, ma le IA sono tenute fuori."
+msgstr "Resumen listo, pero las IA están bloqueadas."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Righe in più nel robots.txt"
+msgstr "Líneas extra en el robots.txt"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Salva per metterlo nella testata."
+msgstr "Guarda para ponerlo en la cabecera."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Salva per pubblicarlo."
+msgstr "Guarda para publicarlo."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Salva per toglierlo dalla testata."
+msgstr "Guarda para quitarlo de la cabecera."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Scegli il logo"
+msgstr "Elegir el logotipo"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Scegli l'immagine"
+msgstr "Elegir la imagen"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Scegli quello che ti somiglia di più. Per un'attività con una sede compaiono anche orari e mappa."
+msgstr "Elige el que más se te parezca. Para un negocio con sede aparecen también horarios y mapa."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Schema del titolo"
+msgstr "Esquema del título"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Scrivi prima gli orari del lunedì"
+msgstr "Escribe primero los horarios del lunes"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Se cambi l'indirizzo di una pagina pubblicata, il vecchio porta al nuovo da solo."
+msgstr "Si cambias la dirección de una página publicada, la antigua lleva a la nueva sola."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Si compila da sola quando scegli l'indirizzo. Se il punto non è giusto, su Google Maps fai clic destro sul punto e incolla qui i due numeri."
+msgstr "Se rellena sola cuando eliges la dirección. Si el punto no es correcto, en Google Maps haz clic derecho en el punto y pega aquí los dos números."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Sitemap"
+msgstr "Mapa del sitio"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Sitemap attiva."
+msgstr "Mapa del sitio activo."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Solo per rispondere"
+msgstr "Solo para responder"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Solo se sai cosa scrivere: le righe vanno in cima al file che dice ai robot cosa leggere."
+msgstr "Solo si sabes qué escribir: las líneas van al principio del archivo que dice a los robots qué leer."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Spegni un tipo per toglierlo dai motori con tutte le sue schede, per esempio un tipo che serve solo dentro altre pagine."
+msgstr "Apaga un tipo para quitarlo de los buscadores con todas sus fichas, por ejemplo un tipo que solo sirve dentro de otras páginas."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Spento, il sito chiede a Google e agli altri motori di non mostrarlo. È la stessa scelta di Impostazioni › Lettura di WordPress."
+msgstr "Apagado, el sitio pide a Google y a los demás buscadores que no lo muestren. Es la misma opción de Ajustes › Lectura de WordPress."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Telefono ed email"
+msgstr "Teléfono y correo"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Tipo escluso"
+msgstr "Tipo excluido"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Titolo e descrizione pronti."
+msgstr "Título y descripción listos."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Titolo lungo"
+msgstr "Título largo"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Titolo su Google"
+msgstr "Título en Google"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Titolo uguale a un'altra pagina"
+msgstr "Mismo título que otra página"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Trova dall'indirizzo"
+msgstr "Buscar por la dirección"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Tutte le IA possono leggere il sito. Le pagine arrivano intere, anche le tile che le persone vedono scorrendo."
+msgstr "Todas las IA pueden leer el sitio. Las páginas llegan enteras, también las tiles que la gente ve al desplazarse."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Tutte le pagine sono a posto."
+msgstr "Todas las páginas están en orden."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Tutti i passi sono fatti."
+msgstr "Todos los pasos están hechos."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Tutto quello che serve perché Google e le intelligenze artificiali trovino il sito e lo presentino bene. Parti dal primo passo e scendi: ognuno dice se è fatto."
+msgstr "Todo lo necesario para que Google y las inteligencias artificiales encuentren el sitio y lo presenten bien. Empieza por el primer paso y baja: cada uno dice si está hecho."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Un'attività con una sede: compaiono anche orari, posizione sulla mappa e fascia di prezzo."
+msgstr "Un negocio con sede: aparecen también horarios, posición en el mapa y rango de precios."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Uno per riga: la pagina di Wikipedia, Wikidata, un albo professionale, una guida. Più legami, più i motori sono sicuri di chi sei."
+msgstr "Uno por línea: la página de Wikipedia, Wikidata, un colegio profesional, una guía. Cuantos más vínculos, más seguros están los buscadores de quién eres."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Vai"
+msgstr "Ir"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Vale anche per Copilot. In Bing Webmaster Tools scegli la verifica col meta tag; puoi anche importare il sito dalla Search Console."
+msgstr "Vale también para Copilot. En Bing Webmaster Tools elige la verificación con la metaetiqueta; también puedes importar el sitio desde la Search Console."
+
+#: src/components/Admin/SeoTab.vue
+msgid "Verifica dei motori"
+msgstr "Verificación de los buscadores"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Via e numero"
+msgstr "Calle y número"
+
+#: src/components/Admin/SeoTab.vue
+msgid "Visibile ai motori"
+msgstr "Visible para los buscadores"
+
+#: src/components/Admin/SeoTab.vue
+msgid "apre"
+msgstr "abre"
+
+#: src/components/Admin/SeoTab.vue
+msgid "chiave IndexNow non valida"
+msgstr "clave IndexNow no válida"
+
+#: src/components/Admin/SeoTab.vue
+msgid "chiude"
+msgstr "cierra"
+
+#: src/components/Admin/SeoTab.vue
+msgid "del sito"
+msgstr "del sitio"
+
+#: src/components/Admin/SeoTab.vue
+msgid "gli orari"
+msgstr "los horarios"
+
+#: src/components/Admin/SeoTab.vue
+msgid "il logo"
+msgstr "el logotipo"
+
+#: src/components/Admin/SeoTab.vue
+msgid "l'indirizzo"
+msgstr "la dirección"
+
+#: src/components/Admin/SeoTab.vue
+msgid "meglio spento"
+msgstr "mejor apagado"
+
+#: src/components/Admin/SeoTab.vue
+msgid "nome del profilo"
+msgstr "nombre del perfil"
+
+#: src/components/Admin/SeoTab.vue
+msgid "non trovate"
+msgstr "no encontradas"
+
+#: src/components/Admin/SeoTab.vue
+msgid "redirect"
+msgstr "redirecciones"
+
+#: src/components/Admin/SeoTab.vue
+msgid "spegnilo se scrivi da solo"
+msgstr "apágalo si lo escribes tú"
+
+#: src/components/Admin/SeoTab.vue
+msgid "un contatto"
+msgstr "un contacto"
+
+#: src/components/Admin/SeoTab.vue
+msgid "{page} è il titolo della pagina, {sep} il separatore, {site} il nome del sito. La home usa il nome del sito e il motto."
+msgstr "{page} es el título de la página, {sep} el separador, {site} el nombre del sitio. La página de inicio usa el nombre del sitio y el lema."
+
+#: src/components/Admin/SeoTab.vue
+msgid "«Solo per rispondere» lascia entrare le IA quando cercano una risposta e tiene fuori chi copia i siti per addestrare i modelli."
+msgstr "«Solo para responder» deja entrar a las IA cuando buscan una respuesta y deja fuera a quien copia los sitios para entrenar modelos."
+
+#: src/components/Admin/SeoTab.vue
+msgid "‹ Indietro"
+msgstr "‹ Atrás"
+
+#: src/components/Admin/SpaziatureTab.vue
+msgid "Gutter responsive"
+msgstr "Medianil adaptable"
+
+#: src/components/Admin/StockmediaTab.vue
+msgid "Stock"
+msgstr "Stock"
+
+#: src/components/Admin/WhitelabelTab.vue
+msgid "Nascondi &quot;Olobuild&quot; nel codice del sito"
+msgstr "Ocultar &quot;Olobuild&quot; en el código del sitio"
+
+#: src/components/Admin/WhitelabelTab.vue
+msgid "Sostituisce &quot;Olobuild&quot; nel menu di WordPress, nell'elenco dei plugin, nell'editor, nella Guida e nel wizard."
+msgstr "Sustituye &quot;Olobuild&quot; en el menú de WordPress, en la lista de plugins, en el editor, en la Guía y en el asistente."
+
+#: src/components/Admin/WooTemplatesTab.vue
+msgid "Lascia &quot;Default WooCommerce&quot; per usare il rendering nativo di Woo."
+msgstr "Deja &quot;Default WooCommerce&quot; para usar la presentación nativa de Woo."
+
+#: src/components/Admin/composables/useTemplateOptions.js
+msgid "Widget"
+msgstr "Widget"
+
+#: src/components/Admin/composables/useTemplateOptions.js
+msgid "tipo"
+msgstr "tipo"
+
+#: src/components/Builder/DynamicQueryPanel.vue
+msgid "Prezzo (WooCommerce)"
+msgstr "Precio (WooCommerce)"
+
+#: src/components/Builder/DynamicQueryPanel.vue
+msgid "Prezzo pieno (WooCommerce)"
+msgstr "Precio normal (WooCommerce)"
+
+#: src/components/Builder/PageSettingsPanel.vue
+msgid "(Nessuna descrizione: scrivila qui sotto.)"
+msgstr "(Sin descripción: escríbela abajo.)"
+
+#: src/components/Builder/PageSettingsPanel.vue
+msgid "Descrizione quando la condividi"
+msgstr "Descripción cuando la compartes"
+
+#: src/components/Builder/PageSettingsPanel.vue
+msgid "Descrizione su X"
+msgstr "Descripción en X"
+
+#: src/components/Builder/PageSettingsPanel.vue
+msgid "Diventano dati strutturati di tipo FAQ, che motori e assistenti IA leggono. Google mostra le FAQ arricchite nei risultati solo per siti governativi e sanitari."
+msgstr "Se convierten en datos estructurados de tipo FAQ, que leen buscadores y asistentes de IA. Google muestra las FAQ enriquecidas en los resultados solo para sitios gubernamentales y sanitarios."
+
+#: src/components/Builder/PageSettingsPanel.vue
+msgid "Domande e risposte"
+msgstr "Preguntas y respuestas"
+
+#: src/components/Builder/PageSettingsPanel.vue
+msgid "Immagine quando la condividi (1200 × 630)"
+msgstr "Imagen cuando la compartes (1200 × 630)"
+
+#: src/components/Builder/PageSettingsPanel.vue
+msgid "Indirizzo principale (canonical)"
+msgstr "Dirección principal (canonical)"
+
+#: src/components/Builder/PageSettingsPanel.vue
+msgid "Le parole che le persone cercano"
+msgstr "Las palabras que busca la gente"
+
+#: src/components/Builder/PageSettingsPanel.vue
+msgid "Motori"
+msgstr "Buscadores"
+
+#: src/components/Builder/PageSettingsPanel.vue
+msgid "Parola chiave principale"
+msgstr "Palabra clave principal"
+
+#: src/components/Builder/PageSettingsPanel.vue
+msgid "Se vuota, la descrizione"
+msgstr "Si está vacía, la descripción"
+
+#: src/components/Builder/PageSettingsPanel.vue
+msgid "Se vuoto, il titolo su Google"
+msgstr "Si está vacío, el título en Google"
+
+#: src/components/Builder/PageSettingsPanel.vue
+msgid "Su X (se vuoti, come sopra)"
+msgstr "En X (si están vacíos, como arriba)"
+
+#: src/components/Builder/PageSettingsPanel.vue
+msgid "Tipo di dati strutturati (automatico se vuoto)"
+msgstr "Tipo de datos estructurados (automático si está vacío)"
+
+#: src/components/Builder/PageSettingsPanel.vue
+msgid "Titolo quando la condividi"
+msgstr "Título cuando la compartes"
+
+#: src/components/Builder/PageSettingsPanel.vue
+msgid "Titolo su X"
+msgstr "Título en X"
+
+#: src/components/Builder/SeoAnalisi.vue
+msgid "Analisi della pagina"
+msgstr "Análisis de la página"
+
+#: src/components/Builder/SeoAnalisi.vue
+msgid "Analizza di nuovo"
+msgstr "Analizar de nuevo"
+
+#: src/components/Builder/SeoAnalisi.vue
+msgid "Da correggere"
+msgstr "Por corregir"
+
+#: src/components/Builder/SeoAnalisi.vue
+msgid "Da migliorare"
+msgstr "Por mejorar"
+
+#: src/components/Builder/SeoAnalisi.vue
+msgid "Le modifiche contano subito, anche prima di salvare."
+msgstr "Los cambios cuentan enseguida, incluso antes de guardar."
+
+#: src/components/Builder/SeoAnalisi.vue
+msgid "Si legge la pagina come la vedono Google e gli assistenti IA: il testo delle tile, i titoli H1–H6, le immagini e i link. Testata e piè di pagina restano fuori."
+msgstr "La página se lee como la ven Google y los asistentes de IA: el texto de las tiles, los títulos H1–H6, las imágenes y los enlaces. Cabecera y pie quedan fuera."
+
+#: src/components/Builder/SeoAnalisi.vue
+msgid "Superati"
+msgstr "Superados"
+
+#: src/components/Builder/SeoAnalisi.vue
+msgid "Superato"
+msgstr "Superado"
+
+#: src/config/elements/_shared.js
+msgid "selector {\\n  /* il tuo CSS */\\n}"
+msgstr ""
+"selector {\n"
+"  /* tu CSS */\n"
+"}"
+
+#: src/config/elements/animatedheading.js
+msgid "Parole animate"
+msgstr "Palabras animadas"
+
+#: src/config/elements/animatedheading.js
+msgid "risparmiare tempo\\nlavorare meglio\\ncrescere davvero"
+msgstr ""
+"ahorrar tiempo\n"
+"trabajar mejor\n"
+"crecer de verdad"
+
+#: src/config/elements/argomenti.js
+msgid "Aperto"
+msgstr "Abierto"
+
+#: src/config/elements/argomenti.js
+msgid "Chiuso sotto un pulsante"
+msgstr "Cerrado bajo un botón"
+
+#: src/config/elements/argomenti.js
+msgid "Colore voce aperta"
+msgstr "Color del elemento abierto"
+
+#: src/config/elements/argomenti.js
+msgid "Gap voci px"
+msgstr "Espacio entre elementos px"
+
+#: src/config/elements/argomenti.js
+msgid "Gli argomenti di quale tipo. «Quello del contenuto aperto» va bene nel template del tipo: ogni pagina mostra il suo manuale."
+msgstr "Los temas de qué tipo. «El del contenido abierto» va bien en la plantilla del tipo: cada página muestra su manual."
+
+#: src/config/elements/argomenti.js
+msgid "Indice argomenti"
+msgstr "Índice de temas"
+
+#: src/config/elements/argomenti.js
+msgid "Per tenere l'indice fermo a lato mentre la pagina scorre, attiva «Scroll fisso» nella colonna che lo contiene. Se è più alto della finestra, l'indice scorre da sé. Sugli schermi piccoli, dove sta sopra il testo, segue la pagina."
+msgstr "Para mantener el índice fijo al lado mientras la página se desplaza, activa «Desplazamiento fijo» en la columna que lo contiene. Si es más alto que la ventana, el índice se desplaza solo. En pantallas pequeñas, donde está encima del texto, sigue la página."
+
+#: src/config/elements/argomenti.js
+msgid "Quali argomenti"
+msgstr "Qué temas"
+
+#: src/config/elements/argomenti.js
+msgid "Rami aperti"
+msgstr "Ramas abiertas"
+
+#: src/config/elements/argomenti.js
+msgid "Rientro sottoargomenti px"
+msgstr "Sangría de los subtemas px"
+
+#: src/config/elements/argomenti.js
+msgid "Solo i sottoargomenti del contenuto aperto"
+msgstr "Solo los subtemas del contenido abierto"
+
+#: src/config/elements/argomenti.js
+msgid "Solo quelli del suo argomento principale"
+msgstr "Solo los de su tema principal"
+
+#: src/config/elements/argomenti.js
+msgid "Solo quello del contenuto aperto"
+msgstr "Solo el del contenido abierto"
+
+#: src/config/elements/argomenti.js
+msgid "Su schermi piccoli"
+msgstr "En pantallas pequeñas"
+
+#: src/config/elements/audiohero.js
+msgid "Hero — Audio (Soundwave)"
+msgstr "Hero — Audio (Soundwave)"
+
+#: src/config/elements/blendtext.js
+msgid "Blend"
+msgstr "Blend"
+
+#: src/config/elements/categoryrail.js
+msgid "Category Rail (scroll)"
+msgstr "Category Rail (scroll)"
+
+#: src/config/elements/categoryrail.js
+msgid "Velo overlay"
+msgstr "Velo superpuesto"
+
+#: src/config/elements/chathero.js
+msgid "Hero — Chat (Glow + Conversation Cards)"
+msgstr "Hero — Chat (Glow + Conversation Cards)"
+
+#: src/config/elements/desclist.js
+msgid "Le voci si dispongono in righe su più colonne. Quando lo spazio della tile non basta (sul telefono, in una colonna stretta) tornano una sotto l’altra."
+msgstr "Los elementos se colocan en filas en varias columnas. Cuando el espacio de la tile no basta (en el teléfono, en una columna estrecha) vuelven a ponerse uno debajo de otro."
+
+#: src/config/elements/evonotes.js
+msgid "Il pulsante che accende le note resta fisso in basso, su questo lato. A sinistra non si sovrappone a «torna in cima»."
+msgstr "El botón que enciende las notas queda fijo abajo, en este lado. A la izquierda no se superpone a «volver arriba»."
+
+#: src/config/elements/evonotes.js
+msgid "Lato del pulsante"
+msgstr "Lado del botón"
+
+#: src/config/elements/featuredstory.js
+msgid "Firma / meta"
+msgstr "Firma / meta"
+
+#: src/config/elements/featuredstory.js
+msgid "Hero — Featured Story"
+msgstr "Hero — Featured Story"
+
+#: src/config/elements/filmreel.js
+msgid "Caffè Centrale"
+msgstr "Caffè Centrale"
+
+#: src/config/elements/filmreel.js
+msgid "Osteria del Ponte"
+msgstr "Osteria del Ponte"
+
+#: src/config/elements/filmreel.js
+msgid "Residenza Aria"
+msgstr "Residenza Aria"
+
+#: src/config/elements/filmreel.js
+msgid "Studio Ferri"
+msgstr "Studio Ferri"
+
+#: src/config/elements/filmreel.js
+msgid "Turismo · Foto"
+msgstr "Turismo · Fotos"
+
+#: src/config/elements/finder.js
+msgid "Chip"
+msgstr "Chip"
+
+#: src/config/elements/finder.js
+msgid "Vivid Duotone"
+msgstr "Vivid Duotone"
+
+#: src/config/elements/finder.js
+msgid "▌ Retro Terminal"
+msgstr "▌ Retro Terminal"
+
+#: src/config/elements/finder.js
+msgid "◆ Compact"
+msgstr "◆ Compact"
+
+#: src/config/elements/finder.js
+msgid "◆ Editorial Serif"
+msgstr "◆ Editorial Serif"
+
+#: src/config/elements/finder.js
+msgid "◆ Minimal Line"
+msgstr "◆ Minimal Line"
+
+#: src/config/elements/finder.js
+msgid "◆ Pill Solid"
+msgstr "◆ Pill Solid"
+
+#: src/config/elements/finder.js
+msgid "◆ Soft Card"
+msgstr "◆ Soft Card"
+
+#: src/config/elements/finder.js
+msgid "⬛ Brutalist"
+msgstr "⬛ Brutalist"
+
+#: src/config/elements/finder.js
+msgid "🃏 3D Tilt"
+msgstr "🃏 3D Tilt"
+
+#: src/config/elements/floatingpanel.js
+msgid "Chat"
+msgstr "Chat"
+
+#: src/config/elements/form.js
+msgid "Casella della newsletter"
+msgstr "Casilla de la newsletter"
+
+#: src/config/elements/form.js
+msgid "Copia dei dati inviati"
+msgstr "Copia de los datos enviados"
+
+#: src/config/elements/form.js
+msgid "Newsletter (OLOnews)"
+msgstr "Newsletter (OLOnews)"
+
+#: src/config/elements/form.js
+msgid "Richiesta di informazioni\\nPreventivo\\nPrenotazione\\nAltro"
+msgstr ""
+"Solicitud de información\n"
+"Presupuesto\n"
+"Reserva\n"
+"Otro"
+
+#: src/config/elements/form.js
+msgid "Sotto il modulo, una casella facoltativa e mai già spuntata. Chi la spunta riceve da OLOnews l’email per confermare l’iscrizione (doppio consenso), e la prova del consenso registra il testo della casella e la pagina. Serve accendere in OLOnews › Impostazioni › Collegamenti «Moduli degli altri plugin»; lì scegli anche la lista."
+msgstr "Debajo del formulario, una casilla opcional y nunca marcada de antemano. Quien la marca recibe de OLOnews el correo para confirmar la suscripción (doble consentimiento), y la prueba del consentimiento registra el texto de la casilla y la página. Hay que activar en OLOnews › Ajustes › Conexiones «Formularios de otros plugins»; allí eliges también la lista."
+
+#: src/config/elements/form.js
+msgid "Sotto il testo della risposta, quello che la persona ha scritto campo per campo (non i file né le password). Rispondendo, scrive all’email destinatario del modulo."
+msgstr "Debajo del texto de la respuesta, lo que la persona escribió campo por campo (ni archivos ni contraseñas). Al responder, escribe al correo destinatario del formulario."
+
+#: src/config/elements/form.js
+msgid "Titolo della copia"
+msgstr "Título de la copia"
+
+#: src/config/elements/form.js
+msgid "nome=FNAME\\ncognome=LNAME"
+msgstr ""
+"nome=FNAME\n"
+"cognome=LNAME"
+
+#: src/config/elements/form.js
+msgid "nome=firstname\\nmessaggio=message"
+msgstr ""
+"nome=firstname\n"
+"messaggio=message"
+
+#: src/config/elements/glowgallery.js
+msgid "Hero — Glow Gallery"
+msgstr "Hero — Glow Gallery"
+
+#: src/config/elements/glowhero.js
+msgid "Hero — Glow Statement"
+msgstr "Hero — Glow Statement"
+
+#: src/config/elements/grid.js
+msgid "Cultura"
+msgstr "Cultura"
+
+#: src/config/elements/hero-split.js
+msgid "300 — Light"
+msgstr "300 — Light"
+
+#: src/config/elements/hero-split.js
+msgid "400 — Regular"
+msgstr "400 — Regular"
+
+#: src/config/elements/hero-split.js
+msgid "500 — Medium"
+msgstr "500 — Medium"
+
+#: src/config/elements/hero-split.js
+msgid "600 — SemiBold"
+msgstr "600 — SemiBold"
+
+#: src/config/elements/hero-split.js
+msgid "700 — Bold"
+msgstr "700 — Bold"
+
+#: src/config/elements/hero-split.js
+msgid "800 — ExtraBold"
+msgstr "800 — ExtraBold"
+
+#: src/config/elements/hero-split.js
+msgid "900 — Black"
+msgstr "900 — Black"
+
+#: src/config/elements/hero-split.js
+msgid "Editorial Cover (Featured Story)"
+msgstr "Editorial Cover (Featured Story)"
+
+#: src/config/elements/hero-split.js
+msgid "Hero Split"
+msgstr "Hero Split"
+
+#: src/config/elements/hero-split.js
+msgid "Media + Badge (Intro Split)"
+msgstr "Media + Badge (Intro Split)"
+
+#: src/config/elements/hero-split.js
+msgid "Tile"
+msgstr "Tile"
+
+#: src/config/elements/hiddenpop.js
+msgid "Acceso: il popup si apre quando il visitatore scorre fino al punto di attivazione. Spento: si apre solo con la sequenza di tasti qui sotto, ed è davvero nascosto."
+msgstr "Encendido: la ventana se abre cuando el visitante se desplaza hasta el punto de activación. Apagado: se abre solo con la secuencia de teclas de abajo, y está realmente oculta."
+
+#: src/config/elements/hiddenpop.js
+msgid "Si apre scorrendo"
+msgstr "Se abre al desplazarse"
+
+#: src/config/elements/hotspots.js
+msgid "La foto su cui stanno i segnaposto: una stanza, una mappa, un oggetto. Vuota, il pannello resta il riquadro tratteggiato."
+msgstr "La foto sobre la que están los marcadores: una habitación, un mapa, un objeto. Vacía, el panel queda como el recuadro discontinuo."
+
+#: src/config/elements/hotspots.js
+msgid "Testo alternativo foto"
+msgstr "Texto alternativo de la foto"
+
+#: src/config/elements/icontabs.js
+msgid "Brand Sharp (squared)"
+msgstr "Brand Sharp (squared)"
+
+#: src/config/elements/icontabs.js
+msgid "Card Centered (full width)"
+msgstr "Card Centered (full width)"
+
+#: src/config/elements/icontabs.js
+msgid "La sede"
+msgstr "La sede"
+
+#: src/config/elements/icontabs.js
+msgid "Pill Default (default)"
+msgstr "Pill Default (default)"
+
+#: src/config/elements/icontabs.js
+msgid "Underline Bar (no pill)"
+msgstr "Underline Bar (no pill)"
+
+#: src/config/elements/imagehero.js
+msgid "Hero — Image Overlay"
+msgstr "Hero — Image Overlay"
+
+#: src/config/elements/imagehero.js
+msgid "Velo (overlay)"
+msgstr "Velo (superpuesto)"
+
+#: src/config/elements/leaderboard.js
+msgid "Elena Galli"
+msgstr "Elena Galli"
+
+#: src/config/elements/leaderboard.js
+msgid "Luca Moretti"
+msgstr "Luca Moretti"
+
+#: src/config/elements/leaderboard.js
+msgid "Marco Bellini"
+msgstr "Marco Bellini"
+
+#: src/config/elements/leaderboard.js
+msgid "Oro"
+msgstr "Oro"
+
+#: src/config/elements/leaderboard.js
+msgid "Sara Conti"
+msgstr "Sara Conti"
+
+#: src/config/elements/loginform.js
+msgid "Centered Modal"
+msgstr "Centered Modal"
+
+#: src/config/elements/loginform.js
+msgid "Split with Image"
+msgstr "Split with Image"
+
+#: src/config/elements/lookbookmixer.js
+msgid "Lookbook Mixer"
+msgstr "Lookbook Mixer"
+
+#: src/config/elements/lookbookmixer.js
+msgid "Panna cotta"
+msgstr "Panna cotta"
+
+#: src/config/elements/maskedvideohero.js
+msgid "Hero — Masked Video"
+msgstr "Hero — Masked Video"
+
+#: src/config/elements/masthead.js
+msgid "Firma (byline)"
+msgstr "Firma"
+
+#: src/config/elements/masthead.js
+msgid "Hero — Masthead (Dispatch)"
+msgstr "Hero — Masthead (Dispatch)"
+
+#: src/config/elements/matchfixtures.js
+msgid "15:00 · Stadio dei Pini"
+msgstr "15:00 · Estadio de los Pinos"
+
+#: src/config/elements/matchfixtures.js
+msgid "Atletico Rivalta"
+msgstr "Atletico Rivalta"
+
+#: src/config/elements/matchfixtures.js
+msgid "Dom 02.11"
+msgstr "Dom 02.11"
+
+#: src/config/elements/matchfixtures.js
+msgid "Dom 12.10"
+msgstr "Dom 12.10"
+
+#: src/config/elements/matchfixtures.js
+msgid "Dom 26.10"
+msgstr "Dom 26.10"
+
+#: src/config/elements/matchfixtures.js
+msgid "Match Fixtures"
+msgstr "Match Fixtures"
+
+#: src/config/elements/matchfixtures.js
+msgid "Real Montebello"
+msgstr "Real Montebello"
+
+#: src/config/elements/matchfixtures.js
+msgid "Sporting Pievese"
+msgstr "Sporting Pievese"
+
+#: src/config/elements/matchfixtures.js
+msgid "US Valdera"
+msgstr "US Valdera"
+
+#: src/config/elements/megamenu.js
+msgid "Cinema Bar"
+msgstr "Cinema Bar"
+
+#: src/config/elements/megamenu.js
+msgid "Compact Bar"
+msgstr "Compact Bar"
+
+#: src/config/elements/megamenu.js
+msgid "Il pulsante dell'ultima voce anche nella barra del telefono, accanto all'hamburger. Spento, sta solo nel menu: il nome del logo ha più spazio."
+msgstr "El botón del último elemento también en la barra del teléfono, junto a la hamburguesa. Apagado, solo está en el menú: el nombre del logotipo tiene más espacio."
+
+#: src/config/elements/megamenu.js
+msgid "Metti nella testata una tile Selettore lingua e sceglila qui: compare nella barra del menu e nel menu del telefono, e sparisce dal punto in cui l’hai messa."
+msgstr "Pon una tile Selector de idioma en la cabecera y elígela aquí: aparece en la barra del menú y en el menú del teléfono, y desaparece del lugar donde la pusiste."
+
+#: src/config/elements/megamenu.js
+msgid "Mostra il logo testuale a destra dell'immagine, nella barra e nel menu del telefono: uno stemma o un simbolo accanto al nome scritto. Spento, con un'immagine il testo non compare."
+msgstr "Muestra el logotipo de texto a la derecha de la imagen, en la barra y en el menú del teléfono: un escudo o un símbolo junto al nombre escrito. Apagado, con una imagen el texto no aparece."
+
+#: src/config/elements/megamenu.js
+msgid "Nome accanto all'immagine"
+msgstr "Nombre junto a la imagen"
+
+#: src/config/elements/megamenu.js
+msgid "Selettore nella barra"
+msgstr "Selector en la barra"
+
+#: src/config/elements/megamenu.js
+msgid "Tilt Bar"
+msgstr "Tilt Bar"
+
+#: src/config/elements/newsletter.js
+msgid "Campi in più"
+msgstr "Campos adicionales"
+
+#: src/config/elements/newsletter.js
+msgid "I campi personalizzati di OLOnews segnati «Chiesto all’iscritto» (OLOnews › Iscritti › Campi). Compaiono nel modulo sopra l’email e arrivano nella scheda dell’iscritto."
+msgstr "Los campos personalizados de OLOnews marcados «Pedido al suscriptor» (OLOnews › Suscriptores › Campos). Aparecen en el formulario encima del correo y llegan a la ficha del suscriptor."
+
+#: src/config/elements/newsletter.js
+msgid "In riga: campi e pulsante uno accanto all’altro. In colonna: uno sotto l’altro, col pulsante largo quanto il modulo."
+msgstr "En fila: campos y botón uno al lado del otro. En columna: uno debajo de otro, con el botón tan ancho como el formulario."
+
+#: src/config/elements/northquoteslider.js
+msgid "Davide Costa"
+msgstr "Davide Costa"
+
+#: src/config/elements/northquoteslider.js
+msgid "Elena Martini"
+msgstr "Elena Martini"
+
+#: src/config/elements/northquoteslider.js
+msgid "Hotel Belvedere"
+msgstr "Hotel Belvedere"
+
+#: src/config/elements/northquoteslider.js
+msgid "Lombardi & Neri"
+msgstr "Lombardi & Neri"
+
+#: src/config/elements/northquoteslider.js
+msgid "Officine Martini"
+msgstr "Officine Martini"
+
+#: src/config/elements/northquoteslider.js
+msgid "Quote Slider — North"
+msgstr "Quote Slider — North"
+
+#: src/config/elements/northquoteslider.js
+msgid "Sara Lombardi"
+msgstr "Sara Lombardi"
+
+#: src/config/elements/northquoteslider.js
+msgid "Socia, Studio Lombardi & Neri"
+msgstr "Socia, Studio Lombardi & Neri"
+
+#: src/config/elements/northvideohero.js
+msgid "Hero — North Video"
+msgstr "Hero — North Video"
+
+#: src/config/elements/oloheader.js
+msgid "Logo (*-q.png)"
+msgstr "Logo (*-q.png)"
+
+#: src/config/elements/oloheader.js
+msgid "Mega Menu / Site Header"
+msgstr "Mega Menu / Site Header"
+
+#: src/config/elements/oloxquiz.js
+msgid "Bonus XP"
+msgstr "Bonus XP"
+
+#: src/config/elements/oloxscene.js
+msgid "Mad-lib"
+msgstr "Mad-lib"
+
+#: src/config/elements/oloxscene.js
+msgid "OK (verde)"
+msgstr "OK (verde)"
+
+#: src/config/elements/overlayslider.js
+msgid "Magazine Cover (editorial)"
+msgstr "Magazine Cover (editorial)"
+
+#: src/config/elements/pagination.js
+msgid "Circle Numbers"
+msgstr "Circle Numbers"
+
+#: src/config/elements/pagination.js
+msgid "Compact Text"
+msgstr "Compact Text"
+
+#: src/config/elements/pagination.js
+msgid "Neon Numbers"
+msgstr "Neon Numbers"
+
+#: src/config/elements/pagination.js
+msgid "Sticker Pages"
+msgstr "Sticker Pages"
+
+#: src/config/elements/photocover.js
+msgid "Hero — Photo Cover"
+msgstr "Hero — Photo Cover"
+
+#: src/config/elements/photocover.js
+msgid "Velo / overlay"
+msgstr "Velo / superpuesto"
+
+#: src/config/elements/physicsbin.js
+msgid "Playful Toy"
+msgstr "Playful Toy"
+
+#: src/config/elements/physicsbin.js
+msgid "Soft Pastel"
+msgstr "Soft Pastel"
+
+#: src/config/elements/popup.js
+msgid "Editorial Card (magazine)"
+msgstr "Editorial Card (magazine)"
+
+#: src/config/elements/popup.js
+msgid "Newsletter Promo (foto + CTA)"
+msgstr "Newsletter Promo (foto + CTA)"
+
+#: src/config/elements/popup.js
+msgid "Solo tablet"
+msgstr "Solo tableta"
+
+#: src/config/elements/portfolio.js
+msgid "Architect Wireframe"
+msgstr "Architect Wireframe"
+
+#: src/config/elements/portfolio.js
+msgid "Bento Asymmetric"
+msgstr "Bento Asymmetric"
+
+#: src/config/elements/portfolio.js
+msgid "Cinema Showcase"
+msgstr "Cinema Showcase"
+
+#: src/config/elements/portfolio.js
+msgid "Dribbble Cards"
+msgstr "Dribbble Cards"
+
+#: src/config/elements/portfolio.js
+msgid "Editorial Magazine"
+msgstr "Editorial Magazine"
+
+#: src/config/elements/portfolio.js
+msgid "Overlay completo"
+msgstr "Superposición completa"
+
+#: src/config/elements/portfolio.js
+msgid "Photographer Mosaic"
+msgstr "Photographer Mosaic"
+
+#: src/config/elements/portfolio.js
+msgid "Pinterest Masonry"
+msgstr "Pinterest Masonry"
+
+#: src/config/elements/portfolio.js
+msgid "Polaroid Wall"
+msgstr "Polaroid Wall"
+
+#: src/config/elements/portfolio.js
+msgid "Postcard Stack 3D"
+msgstr "Postcard Stack 3D"
+
+#: src/config/elements/portfolio.js
+msgid "Studio Index Split"
+msgstr "Studio Index Split"
+
+#: src/config/elements/portfolio.js
+msgid "Trattoria del Borgo"
+msgstr "Trattoria del Borgo"
+
+#: src/config/elements/portfolio.js
+msgid "🪄 Caption from Corner"
+msgstr "🪄 Caption from Corner"
+
+#: src/config/elements/portfolio.js
+msgid "🪄 Cinemagraph (zoom continuo)"
+msgstr "🪄 Cinemagraph (zoom continuo)"
+
+#: src/config/elements/portfolio.js
+msgid "🪄 Glitch RGB"
+msgstr "🪄 Glitch RGB"
+
+#: src/config/elements/portfolio.js
+msgid "🪄 Tilt 3D Parallax"
+msgstr "🪄 Tilt 3D Parallax"
+
+#: src/config/elements/postgrid.js
+msgid "3D Tilt Cards"
+msgstr "3D Tilt Cards"
+
+#: src/config/elements/postgrid.js
+msgid "Brutalist Blocks"
+msgstr "Brutalist Blocks"
+
+#: src/config/elements/postgrid.js
+msgid "Compact Index"
+msgstr "Compact Index"
+
+#: src/config/elements/postgrid.js
+msgid "Editorial List"
+msgstr "Editorial List"
+
+#: src/config/elements/postgrid.js
+msgid "Glass Cards"
+msgstr "Glass Cards"
+
+#: src/config/elements/postgrid.js
+msgid "Magazine Trio"
+msgstr "Magazine Trio"
+
+#: src/config/elements/postgrid.js
+msgid "Modern Cards"
+msgstr "Modern Cards"
+
+#: src/config/elements/postgrid.js
+msgid "Neon Grid"
+msgstr "Neon Grid"
+
+#: src/config/elements/postgrid.js
+msgid "Newspaper Columns"
+msgstr "Newspaper Columns"
+
+#: src/config/elements/postgrid.js
+msgid "Retro Zine"
+msgstr "Retro Zine"
+
+#: src/config/elements/postgrid.js
+msgid "Sticker Cards"
+msgstr "Sticker Cards"
+
+#: src/config/elements/postmeta.js
+msgid "3D Tilt Chip"
+msgstr "3D Tilt Chip"
+
+#: src/config/elements/postmeta.js
+msgid "Chip 3D"
+msgstr "Chip 3D"
+
+#: src/config/elements/postmeta.js
+msgid "Gradient Glow"
+msgstr "Gradient Glow"
+
+#: src/config/elements/postmeta.js
+msgid "Sticker Scrapbook"
+msgstr "Sticker Scrapbook"
+
+#: src/config/elements/postmeta.js
+msgid "Tag Pills"
+msgstr "Tag Pills"
+
+#: src/config/elements/postmeta.js
+msgid "Underline Animated"
+msgstr "Underline Animated"
+
+#: src/config/elements/postnavigation.js
+msgid "Centered Thumbs"
+msgstr "Centered Thumbs"
+
+#: src/config/elements/postnavigation.js
+msgid "Gradient Flow"
+msgstr "Gradient Flow"
+
+#: src/config/elements/postnavigation.js
+msgid "Magazine Cards"
+msgstr "Magazine Cards"
+
+#: src/config/elements/postnavigation.js
+msgid "Minimal Arrows"
+msgstr "Minimal Arrows"
+
+#: src/config/elements/postnavigation.js
+msgid "Neon Arrows"
+msgstr "Neon Arrows"
+
+#: src/config/elements/postnavigation.js
+msgid "Split Bold"
+msgstr "Split Bold"
+
+#: src/config/elements/pricing.js
+msgid "Fino a 10 utenti\\n100 GB di spazio\\nAssistenza prioritaria in chat\\nReport mensile dei risultati\\nDisdici quando vuoi"
+msgstr ""
+"Hasta 10 usuarios\n"
+"100 GB de espacio\n"
+"Asistencia prioritaria por chat\n"
+"Informe mensual de resultados\n"
+"Cancela cuando quieras"
+
+#: src/config/elements/pricing.js
+msgid "Progetti illimitati\\n10 GB di spazio\\nSupporto prioritario\\nDominio personalizzato"
+msgstr ""
+"Proyectos ilimitados\n"
+"10 GB de espacio\n"
+"Soporte prioritario\n"
+"Dominio personalizado"
+
+#: src/config/elements/producthero.js
+msgid "Hero — Product (SaaS)"
+msgstr "Hero — Product (SaaS)"
+
+#: src/config/elements/progallery.js
+msgid "3D Tilt Puzzle"
+msgstr "3D Tilt Puzzle"
+
+#: src/config/elements/progallery.js
+msgid "A sinistra, in colonna"
+msgstr "A la izquierda, en columna"
+
+#: src/config/elements/progallery.js
+msgid "Bento Pro"
+msgstr "Bento Pro"
+
+#: src/config/elements/progallery.js
+msgid "Brutalist Mosaic"
+msgstr "Brutalist Mosaic"
+
+#: src/config/elements/progallery.js
+msgid "Editorial Mosaic"
+msgstr "Editorial Mosaic"
+
+#: src/config/elements/progallery.js
+msgid "Glass Collage"
+msgstr "Glass Collage"
+
+#: src/config/elements/progallery.js
+msgid "In colonna i gruppi di filtri, la ricerca e l’ordinamento stanno uno sotto l’altro a sinistra della galleria e restano fermi mentre scorri. Sotto i 960 px tornano sopra la galleria."
+msgstr "En columna, los grupos de filtros, la búsqueda y la ordenación están uno debajo de otro a la izquierda de la galería y se quedan quietos al desplazarte. Por debajo de 960 px vuelven encima de la galería."
+
+#: src/config/elements/progallery.js
+msgid "L’angolo del video in cui sta il pulsante di pausa: spostalo dove non copre il numero, la categoria o i testi."
+msgstr "La esquina del vídeo donde está el botón de pausa: muévelo donde no tape el número, la categoría ni los textos."
+
+#: src/config/elements/progallery.js
+msgid "Neon Honeycomb"
+msgstr "Neon Honeycomb"
+
+#: src/config/elements/progallery.js
+msgid "Parallax Drift"
+msgstr "Parallax Drift"
+
+#: src/config/elements/progallery.js
+msgid "Posizione dei filtri"
+msgstr "Posición de los filtros"
+
+#: src/config/elements/progallery.js
+msgid "Posizione della pausa"
+msgstr "Posición de la pausa"
+
+#: src/config/elements/progallery.js
+msgid "Scurisce la foto dietro le parti in alto (numero, categoria, nota) fino al bordo, qualunque sia l’altezza della loro riga. Vuoto: metà del velo, sul primo quarto della foto."
+msgstr "Oscurece la foto detrás de las partes de arriba (número, categoría, nota) hasta el borde, sea cual sea la altura de su fila. Vacío: la mitad del velo, sobre el primer cuarto de la foto."
+
+#: src/config/elements/progallery.js
+msgid "Sopra la galleria"
+msgstr "Encima de la galería"
+
+#: src/config/elements/progallery.js
+msgid "Spotlight Expand"
+msgstr "Spotlight Expand"
+
+#: src/config/elements/progallery.js
+msgid "Sticker Cascade"
+msgstr "Sticker Cascade"
+
+#: src/config/elements/progallery.js
+msgid "Sulle voci che sono prodotti di WooCommerce (dalla Sorgente dinamica coi Prodotti, o con il link a un prodotto) l’icona della card apre una finestra col prodotto: foto, prezzo, varianti, quantità e «Aggiungi al carrello». Il resto della card porta alla scheda del prodotto. Senza testi sulle foto l’icona compare nell’angolo della foto. Nel builder l’icona si vede ma non apre la finestra."
+msgstr "En los elementos que son productos de WooCommerce (desde la Fuente dinámica con los Productos, o con el enlace a un producto) el icono de la tarjeta abre una ventana con el producto: fotos, precio, variantes, cantidad y «Añadir al carrito». El resto de la tarjeta lleva a la ficha del producto. Sin textos sobre las fotos el icono aparece en la esquina de la foto. En el builder el icono se ve pero no abre la ventana."
+
+#: src/config/elements/progallery.js
+msgid "VHS Coverflow"
+msgstr "VHS Coverflow"
+
+#: src/config/elements/progallery.js
+msgid "Velo dietro i testi in alto"
+msgstr "Velo detrás de los textos de arriba"
+
+#: src/config/elements/progallery.js
+msgid "Vista rapida dei prodotti"
+msgstr "Vista rápida de los productos"
+
+#: src/config/elements/progress.js
+msgid "Clienti soddisfatti|98\\nProgetti consegnati nei tempi|95\\nClienti che tornano|87\\nRisposte entro 24 ore|92"
+msgstr ""
+"Clientes satisfechos|98\n"
+"Proyectos entregados a tiempo|95\n"
+"Clientes que vuelven|87\n"
+"Respuestas en 24 horas|92"
+
+#: src/config/elements/progresstracker.js
+msgid "Circle Numbered"
+msgstr "Circle Numbered"
+
+#: src/config/elements/progresstracker.js
+msgid "Magazine Stepped"
+msgstr "Magazine Stepped"
+
+#: src/config/elements/progresstracker.js
+msgid "Sticker Steps"
+msgstr "Sticker Steps"
+
+#: src/config/elements/proslider.js
+msgid "Magazine Cover"
+msgstr "Magazine Cover"
+
+#: src/config/elements/proslider.js
+msgid "Product Showcase"
+msgstr "Product Showcase"
+
+#: src/config/elements/queryloop.js
+msgid "Alternating Slots"
+msgstr "Alternating Slots"
+
+#: src/config/elements/queryloop.js
+msgid "Magazine Hero + Grid"
+msgstr "Magazine Hero + Grid"
+
+#: src/config/elements/queryloop.js
+msgid "Magazine Trio (1 hero + 2 small)"
+msgstr "Magazine Trio (1 hero + 2 small)"
+
+#: src/config/elements/queryloop.js
+msgid "Magazine Trio (1+2)"
+msgstr "Magazine Trio (1+2)"
+
+#: src/config/elements/queryloop.js
+msgid "News Timeline"
+msgstr "News Timeline"
+
+#: src/config/elements/queryloop.js
+msgid "Skeleton loading durante AJAX"
+msgstr "Carga esqueleto durante AJAX"
+
+#: src/config/elements/queryloop.js
+msgid "Stacked Cards (full width)"
+msgstr "Stacked Cards (full width)"
+
+#: src/config/elements/queryloop.js
+msgid "Stacked Cards Blog"
+msgstr "Stacked Cards Blog"
+
+#: src/config/elements/queryloop.js
+msgid "Tabs Categories"
+msgstr "Tabs Categories"
+
+#: src/config/elements/relatedposts.js
+msgid "Neon Tiles"
+msgstr "Neon Tiles"
+
+#: src/config/elements/scaler.js
+msgid "Ingrediente"
+msgstr "Ingrediente"
+
+#: src/config/elements/scaler.js
+msgid "Max"
+msgstr "Máx."
+
+#: src/config/elements/scaler.js
+msgid "Min"
+msgstr "Mín."
+
+#: src/config/elements/scorequiz.js
+msgid "Completo"
+msgstr "Completo"
+
+#: src/config/elements/scorequiz.js
+msgid "Poco"
+msgstr "Poco"
+
+#: src/config/elements/scrollscrub.js
+msgid "Decelera (ease-out)"
+msgstr "Decelerar (ease-out)"
+
+#: src/config/elements/section.js
+msgid "Arriva da"
+msgstr "Llega desde"
+
+#: src/config/elements/section.js
+msgid "Ascensore"
+msgstr "Ascensor"
+
+#: src/config/elements/section.js
+msgid "Canali"
+msgstr "Canales"
+
+#: src/config/elements/section.js
+msgid "Canali: il colore del numero del canale. Ascensore: il colore del metallo delle porte. Diaframma: le lamelle. Strappo: il retro della carta. Rullo: il rullo. Conta quello della prima sezione del gruppo; vuoto: l’accento del tema per il canale, il colore scuro per porte, lamelle e rullo, la carta grezza per lo strappo."
+msgstr "Canales: el color del número del canal. Ascensor: el color del metal de las puertas. Diafragma: las láminas. Desgarro: el reverso del papel. Rodillo: el rodillo. Cuenta el de la primera sección del grupo; vacío: el acento del tema para el canal, el color oscuro para puertas, láminas y rodillo, el papel crudo para el desgarro."
+
+#: src/config/elements/section.js
+msgid "Canali: il nome del canale, sotto il suo numero in alto a destra quando ci arrivi. Ascensore: il nome del piano nella fila dei piani in basso (T, 1, 2, Terrazza…). Vuota: il numero della sezione nel gruppo."
+msgstr "Canales: el nombre del canal, bajo su número arriba a la derecha cuando llegas. Ascensor: el nombre de la planta en la fila de plantas de abajo (B, 1, 2, Terraza…). Vacío: el número de la sección en el grupo."
+
+#: src/config/elements/section.js
+msgid "Con «Video» è la foto che si vede finché il video non parte."
+msgstr "Con «Vídeo» es la foto que se ve hasta que empieza el vídeo."
+
+#: src/config/elements/section.js
+msgid "Cover e Reveal tengono ferma la sezione mentre passa la successiva. Cover orizzontale, Reveal orizzontale, Ruota, Pagina, Canali e Ascensore uniscono le sezioni di seguito con lo stesso effetto in un gruppo alto una schermata: scorrendo, la vista passa dall’una all’altra. Nella Ruota le sezioni stanno sul bordo di una ruota enorme col perno sotto lo schermo, e la ruota gira. Pagina: ogni sezione gira come la pagina di un libro e scopre la successiva. Canali: si cambia canale, con la neve del televisore fra una sezione e l’altra e il numero del canale in alto a destra. Ascensore: le porte si chiudono, la fila dei piani in basso cambia piano e le porte si riaprono sulla sezione dopo. Prismi: la sezione si divide in strisce che girano una dopo l’altra, come i prismi di un cartellone pubblicitario. Diaframma: le lamelle di un obiettivo si chiudono sulla sezione e si riaprono sulla successiva. Mazzo di carte: la sezione vola via come una carta scartata col pollice e scopre quella sotto. Strappo: la sezione si strappa come un manifesto e il lembo si ripiega. Rullo: un rullo inchiostrato passa sulla pagina e la sezione dopo compare dove è passato."
+msgstr "Cover y Reveal mantienen quieta la sección mientras pasa la siguiente. Cover horizontal, Reveal horizontal, Rueda, Página, Canales y Ascensor unen las secciones seguidas con el mismo efecto en un grupo de una pantalla de alto: al desplazarte, la vista pasa de una a otra. En la Rueda las secciones están en el borde de una rueda enorme con el eje bajo la pantalla, y la rueda gira. Página: cada sección se pasa como la página de un libro y descubre la siguiente. Canales: se cambia de canal, con la nieve del televisor entre una sección y otra y el número del canal arriba a la derecha. Ascensor: las puertas se cierran, la fila de plantas de abajo cambia de planta y las puertas se vuelven a abrir en la sección siguiente. Prismas: la sección se divide en franjas que giran una tras otra, como los prismas de una valla publicitaria. Diafragma: las láminas de un objetivo se cierran sobre la sección y se vuelven a abrir en la siguiente. Baraja: la sección sale volando como una carta descartada con el pulgar y descubre la de debajo. Desgarro: la sección se rasga como un cartel y el trozo se dobla. Rodillo: un rodillo entintado pasa por la página y la sección siguiente aparece por donde ha pasado."
+
+#: src/config/elements/section.js
+msgid "Da dove entra questa sezione rispetto alla precedente. Tutte da destra: il binario orizzontale di sempre. Alternando le direzioni il gruppo diventa un percorso: un po’ a destra, un po’ giù, poi a sinistra, come una scala o dei tornanti. «Sopra» fa salire la vista mentre scorri in giù. Nella Ruota Destra e Sinistra scelgono il verso in cui gira. Nella Pagina il lato da cui si gira la pagina prima di questa: Destra come un libro, Sinistra come un libro giapponese, Sotto come un calendario da muro. Nell’Ascensore Sotto vuol dire che questo piano sta sotto il precedente: la freccia scende. Nei Prismi Destra e Sinistra scelgono il verso in cui girano. Nel Mazzo di carte il lato da cui si scarta la sezione prima: Destra la manda a sinistra, Sotto verso l’alto come le storie. Nello Strappo il lato da cui parte lo strappo; nel Rullo quello da cui arriva il rullo."
+msgstr "Desde dónde entra esta sección respecto a la anterior. Todas desde la derecha: el carril horizontal de siempre. Alternando las direcciones el grupo se convierte en un recorrido: un poco a la derecha, un poco abajo, luego a la izquierda, como una escalera o unas curvas cerradas. «Arriba» hace subir la vista mientras te desplazas hacia abajo. En la Rueda, Derecha e Izquierda eligen el sentido en que gira. En la Página, el lado desde el que se pasa la página anterior: Derecha como un libro, Izquierda como un libro japonés, Abajo como un calendario de pared. En el Ascensor, Abajo quiere decir que esta planta está debajo de la anterior: la flecha baja. En los Prismas, Derecha e Izquierda eligen el sentido en que giran. En la Baraja, el lado desde el que se descarta la sección anterior: Derecha la manda a la izquierda, Abajo hacia arriba como las historias. En el Desgarro, el lado desde el que empieza el desgarro; en el Rodillo, aquel desde el que llega el rodillo."
+
+#: src/config/elements/section.js
+msgid "Diaframma"
+msgstr "Diafragma"
+
+#: src/config/elements/section.js
+msgid "Foto delle ante"
+msgstr "Foto de las hojas"
+
+#: src/config/elements/section.js
+msgid "I gradi fra una sezione e l’altra sul bordo della ruota. Pochi gradi: una ruota grande, le sezioni vicine si vedono appena ai lati. Tanti: una ruota piccola che gira molto."
+msgstr "Los grados entre una sección y otra en el borde de la rueda. Pocos grados: una rueda grande, las secciones vecinas apenas se ven a los lados. Muchos: una rueda pequeña que gira mucho."
+
+#: src/config/elements/section.js
+msgid "Le due ante che si chiudono fra una sezione e l’altra, come un sipario. Metallo: nel «Colore» qui sopra. Foto o video: l’immagine si divide a metà fra le due ante e torna intera quando si chiudono. Conta quello della prima sezione del gruppo."
+msgstr "Las dos hojas que se cierran entre una sección y otra, como un telón. Metal: en «Color» arriba. Foto o vídeo: la imagen se divide por la mitad entre las dos hojas y vuelve a estar entera cuando se cierran. Cuenta la de la primera sección del grupo."
+
+#: src/config/elements/section.js
+msgid "Mazzo di carte"
+msgstr "Baraja"
+
+#: src/config/elements/section.js
+msgid "Passaggio fra le sezioni"
+msgstr "Paso entre las secciones"
+
+#: src/config/elements/section.js
+msgid "Prismi"
+msgstr "Prismas"
+
+#: src/config/elements/section.js
+msgid "Rullo"
+msgstr "Rodillo"
+
+#: src/config/elements/section.js
+msgid "Sfondo delle ante"
+msgstr "Fondo de las hojas"
+
+#: src/config/elements/section.js
+msgid "Strappo"
+msgstr "Desgarro"
+
+#: src/config/elements/section.js
+msgid "Un video corto in mp4, senza audio: gira solo mentre le ante sono chiuse o si stanno chiudendo."
+msgstr "Un vídeo corto en mp4, sin audio: solo se reproduce mientras las hojas están cerradas o se están cerrando."
+
+#: src/config/elements/section.js
+msgid "Video delle ante"
+msgstr "Vídeo de las hojas"
+
+#: src/config/elements/section.js
+msgid "es. Piano terra"
+msgstr "p. ej. Planta baja"
+
+#: src/config/elements/sitemap.js
+msgid "Brutalist Map"
+msgstr "Brutalist Map"
+
+#: src/config/elements/sitemap.js
+msgid "Card Grid"
+msgstr "Card Grid"
+
+#: src/config/elements/sitemap.js
+msgid "Classic Columns"
+msgstr "Classic Columns"
+
+#: src/config/elements/sitemap.js
+msgid "Compact Chips"
+msgstr "Compact Chips"
+
+#: src/config/elements/sitemap.js
+msgid "Index A-Z"
+msgstr "Index A-Z"
+
+#: src/config/elements/sitemap.js
+msgid "Mind Map"
+msgstr "Mind Map"
+
+#: src/config/elements/sitemap.js
+msgid "Neon Schematic"
+msgstr "Neon Schematic"
+
+#: src/config/elements/sitemap.js
+msgid "Terminal ASCII"
+msgstr "Terminal ASCII"
+
+#: src/config/elements/smearhero.js
+msgid "Hero — Smear (Canvas)"
+msgstr "Hero — Smear (Canvas)"
+
+#: src/config/elements/stackscroll.js
+msgid "Riempi copre il riquadro e può tagliare i bordi; Intera mostra tutta la figura sul colore della card."
+msgstr "Rellenar cubre el recuadro y puede cortar los bordes; Entera muestra toda la figura sobre el color de la tarjeta."
+
+#: src/config/elements/starrating.js
+msgid "Classic Stars"
+msgstr "Classic Stars"
+
+#: src/config/elements/starrating.js
+msgid "Compact Numeric"
+msgstr "Compact Numeric"
+
+#: src/config/elements/starrating.js
+msgid "Diamonds Luxury"
+msgstr "Diamonds Luxury"
+
+#: src/config/elements/starrating.js
+msgid "Glass Stars"
+msgstr "Glass Stars"
+
+#: src/config/elements/starrating.js
+msgid "Hearts Pink"
+msgstr "Hearts Pink"
+
+#: src/config/elements/starrating.js
+msgid "Retro Arcade"
+msgstr "Retro Arcade"
+
+#: src/config/elements/starrating.js
+msgid "Sticker Stars"
+msgstr "Sticker Stars"
+
+#: src/config/elements/step-timeline.js
+msgid "5 min"
+msgstr "5 min"
+
+#: src/config/elements/step-timeline.js
+msgid "Step Timeline"
+msgstr "Step Timeline"
+
+#: src/config/elements/step-timeline.js
+msgid "online"
+msgstr "en línea"
+
+#: src/config/elements/studiohero.js
+msgid "Hero — Studio (Editorial + OLOmap)"
+msgstr "Hero — Studio (Editorial + OLOmap)"
+
+#: src/config/elements/studiohero.js
+msgid "OLOmap"
+msgstr "OLOmap"
+
+#: src/config/elements/studiohero.js
+msgid "Token"
+msgstr "Token"
+
+#: src/config/elements/switcherpanel.js
+msgid "Editorial Overlay (boutique hotel)"
+msgstr "Editorial Overlay (boutique hotel)"
+
+#: src/config/elements/switcherpanel.js
+msgid "Minimal Text (gallery)"
+msgstr "Minimal Text (gallery)"
+
+#: src/config/elements/switcherpanel.js
+msgid "Split Card (corporate)"
+msgstr "Split Card (corporate)"
+
+#: src/config/elements/tagcloud.js
+msgid "Cloud Weighted"
+msgstr "Cloud Weighted"
+
+#: src/config/elements/tagcloud.js
+msgid "Gradient Tags"
+msgstr "Gradient Tags"
+
+#: src/config/elements/tagcloud.js
+msgid "Magazine Tags"
+msgstr "Magazine Tags"
+
+#: src/config/elements/tagcloud.js
+msgid "Neon Tags"
+msgstr "Neon Tags"
+
+#: src/config/elements/tagcloud.js
+msgid "Pills Uniform"
+msgstr "Pills Uniform"
+
+#: src/config/elements/terminalhero.js
+msgid "Frase"
+msgstr "Frase"
+
+#: src/config/elements/terminalhero.js
+msgid "Typewriter"
+msgstr "Typewriter"
+
+#: src/config/elements/textmask.js
+msgid "SCOPRI\\nIL NOSTRO MONDO"
+msgstr ""
+"DESCUBRE\n"
+"NUESTRO MUNDO"
+
+#: src/config/elements/themedemos.js
+msgid "Atelier"
+msgstr "Atelier"
+
+#: src/config/elements/themedemos.js
+msgid "Bottega"
+msgstr "Bottega"
+
+#: src/config/elements/themedemos.js
+msgid "Lookbook"
+msgstr "Lookbook"
+
+#: src/config/elements/themedemos.js
+msgid "Trattoria"
+msgstr "Trattoria"
+
+#: src/config/elements/themeshowcase.js
+msgid "Anteprima in movimento"
+msgstr "Vista previa en movimiento"
+
+#: src/config/elements/themeshowcase.js
+msgid "Passando sulla scheda parte l'apertura del tema, ripresa col suo gesto: lo scorrimento, i clic o il mouse. Quando finisce si vede scorrere la pagina intera. Compare per i temi che hanno il video."
+msgstr "Al pasar por la ficha arranca la apertura del tema, grabada con su gesto: el desplazamiento, los clics o el ratón. Cuando termina se ve desplazarse la página entera. Aparece en los temas que tienen el vídeo."
+
+#: src/config/elements/themeshowcase.js
+msgid "Sopra le categorie, quattro menu per restringere i temi: l'effetto (si muove scorrendo, segue il mouse, cambia al clic, si muove da solo), il fondo chiaro o scuro, il carattere dei titoli e il colore. Si sommano alle categorie e alla ricerca."
+msgstr "Encima de las categorías, cuatro menús para acotar los temas: el efecto (se mueve al desplazarse, sigue el ratón, cambia al hacer clic, se mueve solo), el fondo claro u oscuro, la fuente de los títulos y el color. Se suman a las categorías y a la búsqueda."
+
+#: src/config/elements/toc.js
+msgid "Floating Card"
+msgstr "Floating Card"
+
+#: src/config/elements/toc.js
+msgid "Neon List"
+msgstr "Neon List"
+
+#: src/config/elements/toc.js
+msgid "Sticky Rail"
+msgstr "Sticky Rail"
+
+#: src/config/elements/viewer360.js
+msgid "Altezza sul telefono"
+msgstr "Altura en el teléfono"
+
+#: src/config/elements/viewer360.js
+msgid "Come sul computer"
+msgstr "Como en el ordenador"
+
+#: src/config/elements/viewer360.js
+msgid "Copertina (foto 360°)"
+msgstr "Portada (foto 360°)"
+
+#: src/config/elements/viewer360.js
+msgid "Facoltativo: lo stesso video a 2560×1280, circa 5 Mbit/s. Su telefoni e tablet si usa questo: molti non riescono a disegnare un video più largo di 4096 px e resterebbe nero."
+msgstr "Opcional: el mismo vídeo a 2560×1280, unos 5 Mbit/s. En teléfonos y tabletas se usa este: muchos no consiguen dibujar un vídeo de más de 4096 px de ancho y se quedaría negro."
+
+#: src/config/elements/viewer360.js
+msgid "Parte da solo, senza audio"
+msgstr "Empieza solo, sin audio"
+
+#: src/config/elements/viewer360.js
+msgid "Parte quando arriva sullo schermo e si ferma quando esce. Chi guarda può attivare l’audio dalla barra. Spento: parte col pulsante, già con l’audio."
+msgstr "Empieza cuando llega a la pantalla y se para cuando sale. Quien mira puede activar el audio desde la barra. Apagado: empieza con el botón, ya con audio."
+
+#: src/config/elements/viewer360.js
+msgid "Pulsante dell’audio"
+msgstr "Botón del audio"
+
+#: src/config/elements/viewer360.js
+msgid "Ricomincia alla fine"
+msgstr "Volver a empezar al final"
+
+#: src/config/elements/viewer360.js
+msgid "Spento: il video resta sempre muto."
+msgstr "Apagado: el vídeo queda siempre en silencio."
+
+#: src/config/elements/viewer360.js
+msgid "Un fotogramma del video, in 2:1: si vede e si gira già prima del play. Senza copertina il riquadro resta scuro finché il video non parte."
+msgstr "Un fotograma del vídeo, en 2:1: se ve y se gira ya antes del play. Sin portada el recuadro queda oscuro hasta que empieza el vídeo."
+
+#: src/config/elements/viewer360.js
+msgid "Un video equirettangolare (2:1) in mp4 H.264. Per il computer bastano 3840×1920 a circa 10 Mbit/s: più grande non si vede meglio e molti schermi non lo reggono."
+msgstr "Un vídeo equirrectangular (2:1) en mp4 H.264. Para el ordenador bastan 3840×1920 a unos 10 Mbit/s: más grande no se ve mejor y muchas pantallas no lo aguantan."
+
+#: src/config/elements/viewer360.js
+msgid "Video leggero per il telefono"
+msgstr "Vídeo ligero para el teléfono"
+
+#: src/config/elements/viewscounter.js
+msgid "Badge Floating"
+msgstr "Badge Floating"
+
+#: src/config/elements/viewscounter.js
+msgid "Compact Icon"
+msgstr "Compact Icon"
+
+#: src/config/elements/viewscounter.js
+msgid "Magazine Pill"
+msgstr "Magazine Pill"
+
+#: src/config/elements/workgrid.js
+msgid "Formato alto (4/5)"
+msgstr "Formato alto (4/5)"
+
+#: src/config/elements/workgrid.js
+msgid "Palazzo Ricci"
+msgstr "Palazzo Ricci"
+
+#: src/config/elements/workgrid.js
+msgid "Torre Levante"
+msgstr "Torre Levante"
+
+#: src/config/elements/workgrid.js
+msgid "Work Grid"
+msgstr "Work Grid"
+
+#: src/config/elements/worklist.js
+msgid "Bottega Marini"
+msgstr "Bottega Marini"
+
+#: src/config/elements/worklist.js
+msgid "Work List"
+msgstr "Work List"
+
+#: src/redazione/EditorTesto.vue
+msgid "Aggiungi un riquadro"
+msgstr "Añadir un recuadro"
+
+#: src/redazione/EditorTesto.vue
+msgid "Didascalia (facoltativa)"
+msgstr "Pie de foto (opcional)"
+
+#: src/redazione/EditorTesto.vue
+msgid "Elimina la tabella"
+msgstr "Eliminar la tabla"
+
+#: src/redazione/EditorTesto.vue
+msgid "Riquadro…"
+msgstr "Recuadro…"
+
+#: src/redazione/EditorTesto.vue
+msgid "Tipo di riquadro"
+msgstr "Tipo de recuadro"
+
+#: src/redazione/EditorTesto.vue
+msgid "Titolo del riquadro"
+msgstr "Título del recuadro"
+
+#: src/redazione/EditorTesto.vue
+msgid "Togli il riquadro"
+msgstr "Quitar el recuadro"
+
+#: src/redazione/Scheda.vue
+msgid "Nessuno: in cima"
+msgstr "Ninguno: arriba del todo"
+
+#: src/redazione/Scheda.vue
+msgid "Sotto quale argomento sta, come un capitolo dentro il suo volume. Fra gli argomenti allo stesso livello vengono prima i numeri d'ordine più bassi; a parità di numero, l'ordine alfabetico."
+msgstr "Bajo qué tema está, como un capítulo dentro de su volumen. Entre los temas del mismo nivel van primero los números de orden más bajos; con el mismo número, el orden alfabético."
+
+#: src/redazione/Scheda.vue
+msgid "Sta sotto"
+msgstr "Está bajo"
+
+#: src/redazione/Social.vue
+msgid "%s (non pubblica)"
+msgstr "%s (no pública)"
+
+#: src/redazione/Social.vue
+msgid "Carico le playlist…"
+msgstr "Cargando listas…"
+
+#: src/redazione/Social.vue
+msgid "Nessuna playlist"
+msgstr "Ninguna lista"
+
+#: src/redazione/Social.vue
+msgid "Per la playlist ricollega il canale in OLOsocial › Account: intanto il video esce fuori dalla playlist."
+msgstr "Para la lista, vuelve a conectar el canal en OLOsocial › Cuentas: mientras tanto el vídeo sale fuera de la lista."
+
+#: src/redazione/Social.vue
+msgid "Playlist"
+msgstr "Lista"
+
+#: src/redazione/Social.vue
+msgid "Playlist non più sul canale"
+msgstr "La lista ya no está en el canal"
+
+#: src/redazione/Social.vue
+msgid "Quando il video esce su YouTube, entra in questa playlist del canale: così finisce da solo nella sezione giusta.\\n\\nLe playlist si creano e si rinominano in YouTube Studio; qui compaiono tutte, anche quelle ancora vuote.\\n\\nNessuna playlist: il video esce sul canale e basta."
+msgstr ""
+"Cuando el vídeo sale en YouTube, entra en esta lista del canal: así acaba solo en la sección correcta.\n"
+"\n"
+"Las listas se crean y se renombran en YouTube Studio; aquí aparecen todas, también las que todavía están vacías.\n"
+"\n"
+"Ninguna lista: el vídeo sale en el canal y ya está."
+
+#: src/redazione/Social.vue
+msgid "Scegli su quali social esce questo contenuto e con quale testo.\\n\\nInsieme al contenuto: il post parte quando pubblichi, o all'ora programmata.\\n\\nCome bozza: OLOsocial prepara il post nel suo calendario; lo pubblichi da qui con «Pubblica adesso sui social».\\n\\nTesto: se lo lasci vuoto, OLOsocial usa il suo modello (o i campi «Testo per i social» del contenuto). Il link al contenuto lo aggiunge OLOsocial.\\n\\nFoto: l'immagine in evidenza, o la «Foto per i social» del contenuto, inquadrata per ogni rete."
+msgstr ""
+"Elige en qué redes sale este contenido y con qué texto.\n"
+"\n"
+"Junto con el contenido: el post sale cuando publicas, o a la hora programada.\n"
+"\n"
+"Como borrador: OLOsocial prepara el post en su calendario; lo publicas desde aquí con «Publicar ahora en las redes».\n"
+"\n"
+"Texto: si lo dejas vacío, OLOsocial usa su plantilla (o los campos «Texto para las redes» del contenido). El enlace al contenido lo añade OLOsocial.\n"
+"\n"
+"Foto: la imagen destacada, o la «Foto para las redes» del contenido, encuadrada para cada red."
