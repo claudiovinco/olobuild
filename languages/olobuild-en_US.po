@@ -57660,7 +57660,7 @@ msgstr "The canonical points to another page as the main one"
 
 #: includes/class-seo-analisi.php
 msgid "Il server non ha l’estensione DOM di PHP: l’analisi non è disponibile."
-msgstr "The server lacks PHP’s DOM extension: analyzis is not available."
+msgstr "The server lacks PHP’s DOM extension: analysis is not available."
 
 #: includes/class-seo-analisi.php
 msgid "Il testo alternativo descrive l’immagine a Google Immagini, alle IA e a chi non vede. Si scrive nella libreria dei media o nel campo dell’immagine della tile."
@@ -58012,7 +58012,7 @@ msgstr "Analyzing the page…"
 
 #: includes/class-seo-settings.php
 msgid "Analisi non riuscita"
-msgstr "Analyzis failed"
+msgstr "Analysis failed"
 
 #: includes/class-seo-settings.php
 msgid "Nessun titolo nella pagina."
@@ -59592,7 +59592,7 @@ msgstr "OLObuild publishes it by itself. After saving, open it: it should show t
 
 #: src/components/Admin/SeoTab.vue
 msgid "Ogni pagina del sito col titolo e la descrizione che escono su Google. Apri una riga per scriverli; per l'analisi del testo apri la pagina nel builder."
-msgstr "Every page of the site with the title and description that appear on Google. Open a row to write them; for the text analyzis open the page in the builder."
+msgstr "Every page of the site with the title and description that appear on Google. Open a row to write them; for the text analysis open the page in the builder."
 
 #: src/components/Admin/SeoTab.vue
 msgid "Ora esce il logo del tema."
@@ -60048,7 +60048,7 @@ msgstr "Title on X"
 
 #: src/components/Builder/SeoAnalisi.vue
 msgid "Analisi della pagina"
-msgstr "Page analyzis"
+msgstr "Page analysis"
 
 #: src/components/Builder/SeoAnalisi.vue
 msgid "Analizza di nuovo"
