@@ -421,6 +421,12 @@ const dynamicFields = [
   { token: '{{post_excerpt}}', label: t('Estratto post') },
   { token: '{{author_name}}',  label: t('Nome autore') },
   { token: '{{page_url}}',     label: t('URL pagina corrente') },
+  // 1.4.1514: con gli Spettacoli, i numeri della stagione («2026», «18 appuntamenti», «dal 18 luglio all’11 dicembre»)
+  ...(window.oloData?.spettacoli ? [
+    { token: '{{stagione_anno}}',         label: t('Anno della stagione') },
+    { token: '{{stagione_appuntamenti}}', label: t('Appuntamenti della stagione') },
+    { token: '{{stagione_periodo}}',      label: t('Periodo della stagione') },
+  ] : []),
 ];
 
 function insertDynamicField(token) {

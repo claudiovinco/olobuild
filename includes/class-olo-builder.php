@@ -1342,6 +1342,8 @@ class Olobuild_Builder {
             'campiAllegati'  => class_exists( 'Olobuild_Tipi_Contenuto' ) ? Olobuild_Tipi_Contenuto::scelte_allegati() : [],
             // 1.4.1509: c'è OLOnews (la tile Modulo mostra la «Casella della newsletter»)
             'olonews'        => defined( 'OLO_NEWS_VERSION' ),
+            // 1.4.1514: il sito ha gli Spettacoli (l'editor di testo propone i campi della stagione)
+            'spettacoli'     => class_exists( 'Olobuild_Spettacoli' ) && Olobuild_Spettacoli::in_uso(),
             // 1.4.1501: i campi in più che un gestore delle newsletter (OLOnews) chiede all'iscritto, per la tile Newsletter
             'campiNewsletter' => array_values( array_map( function ( $c ) {
                 return [ 'value' => (string) $c['chiave'], 'label' => (string) $c['nome'] ];

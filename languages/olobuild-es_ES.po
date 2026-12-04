@@ -62623,3 +62623,23 @@ msgstr "Día del mes"
 #: 1.4.1513
 msgid "Giorno della settimana e ora"
 msgstr "Día de la semana y hora"
+
+#: 1.4.1514
+msgid "Anno della stagione"
+msgstr "Año de la temporada"
+
+#: 1.4.1514
+msgid "Appuntamenti della stagione"
+msgstr "Citas de la temporada"
+
+#: 1.4.1514
+msgid "Periodo della stagione"
+msgstr "Periodo de la temporada"
+
+#: 1.4.1514
+msgid "1 appuntamento"
+msgstr "1 cita"
+
+#: 1.4.1514
+msgid "il %s"
+msgstr "el %s"

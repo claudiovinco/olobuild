@@ -3,6 +3,10 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1514 - 2026-12-04 (Spettacoli: i numeri della stagione nei testi)
+- Editor di testo › Campo dinamico: con gli Spettacoli ci sono «Anno della stagione» (2026), «Appuntamenti della stagione» (18 appuntamenti) e «Periodo della stagione» (dal 18 luglio all'11 dicembre). Si possono scrivere anche a mano in un titolo: {{stagione_anno}}, {{stagione_appuntamenti}}, {{stagione_periodo}}.
+- La stagione è l'anno del prossimo spettacolo; finiti quelli dell'anno resta l'ultimo, finché non ne aggiungi uno nuovo. Contano gli spettacoli pubblicati, e i numeri si aggiornano da soli quando ne aggiungi uno o quando uno va in scena.
+
 ## v1.4.1513 - 2026-12-04 (Pro Slider: la slide del prossimo spettacolo, che cambia da sola)
 - Sorgente dinamica › Spettacoli: nuovo interruttore «Solo quelli in arrivo». Tiene solo gli spettacoli non ancora finiti, dal più vicino: con 1 elemento è il prossimo spettacolo, e quando va in scena il suo posto lo prende da solo quello dopo, anche nelle pagine in cache.
 - Pro Slider › Slide dagli articoli: con gli Spettacoli, il pulsante «Dato» dei testi propone i dati dello spettacolo (luogo, data a parole, giorno del mese, mese, giorno della settimana e ora, prezzo…) e i pulsanti hanno anche «Link dei biglietti». Nell'editor si vedono i valori del primo spettacolo.
