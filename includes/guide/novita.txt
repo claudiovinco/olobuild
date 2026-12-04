@@ -3,6 +3,10 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1515 - 2026-12-04 (Lista: righe compatte; Spettacoli: l'anno)
+- Lista con i numeri: il Padding riga ora si vede e conta. Sotto i 20 px le righe diventano compatte (alto e basso crescono con lo schermo fino a 1,6 volte il valore); da 20 in su il margine resta quello di sempre, da 20 a 32 px, quindi le liste già fatte non cambiano.
+- Spettacoli: nuovo dato «Anno» (2026), da usare nella pagina dello spettacolo come {spettacolo:anno} e nel «Dato» del Pro Slider.
+
 ## v1.4.1514 - 2026-12-04 (Spettacoli: i numeri della stagione nei testi)
 - Editor di testo › Campo dinamico: con gli Spettacoli ci sono «Anno della stagione» (2026), «Appuntamenti della stagione» (18 appuntamenti) e «Periodo della stagione» (dal 18 luglio all'11 dicembre). Si possono scrivere anche a mano in un titolo: {{stagione_anno}}, {{stagione_appuntamenti}}, {{stagione_periodo}}.
 - La stagione è l'anno del prossimo spettacolo; finiti quelli dell'anno resta l'ultimo, finché non ne aggiungi uno nuovo. Contano gli spettacoli pubblicati, e i numeri si aggiornano da soli quando ne aggiungi uno o quando uno va in scena.

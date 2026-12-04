@@ -61682,3 +61682,7 @@ msgstr "1 event"
 #: 1.4.1514
 msgid "il %s"
 msgstr "on %s"
+
+#: 1.4.1515
+msgid "Con i numeri, alto e basso contano sotto i 20 px (righe compatte); da 20 in su il margine cresce da solo con lo schermo, da 20 a 32 px."
+msgstr "With numbers, top and bottom count below 20 px (compact rows); from 20 up the spacing grows by itself with the screen, from 20 to 32 px."

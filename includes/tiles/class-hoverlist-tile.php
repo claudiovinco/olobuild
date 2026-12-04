@@ -179,7 +179,14 @@ class Olobuild_HoverList_Tile extends Olobuild_Tile_Base {
         // cascata, senza !important, e lo sfondo per-voce (regola successiva) resta sovrano.
         if ( $lead === 'number' ) {
             // Riga "sala di regia": griglia 64px 1fr auto (blueprint .srv__row).
-            $row_base = 'display:grid;grid-template-columns:64px 1fr auto;gap:24px;align-items:center;position:relative;padding:clamp(20px,2.6vw,32px) 4px clamp(20px,2.6vw,32px) ' . $indent_base . 'px;';
+            // Il margine alto e basso cresce con lo schermo, da 20 a 32 px. Sotto i 20 px (righe compatte, 1.4.1515) conta
+            // il Padding della riga, alto e basso, da quel valore a 1,6 volte: prima restava sempre 20–32 e il controllo
+            // non agiva (pannello Attività di Aurona, 94 px per riga). Da 20 in su resta com'era: i temi non cambiano.
+            $pad_v = static function ( $px ) {
+                $px = max( 0, (int) $px );
+                return $px < 20 ? 'clamp(' . $px . 'px,2.6vw,' . round( $px * 1.6, 1 ) . 'px)' : 'clamp(20px,2.6vw,32px)';
+            };
+            $row_base = 'display:grid;grid-template-columns:64px 1fr auto;gap:24px;align-items:center;position:relative;padding:' . $pad_v( $row_pad['top'] ) . ' 4px ' . $pad_v( $row_pad['bottom'] ) . ' ' . $indent_base . 'px;';
         } else {
             $row_base = 'display:flex;align-items:center;gap:18px;padding:' . (int) $row_pad['top'] . 'px ' . (int) $row_pad['right'] . 'px ' . (int) $row_pad['bottom'] . 'px ' . $indent_base . 'px;';
         }
