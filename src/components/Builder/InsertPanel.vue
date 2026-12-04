@@ -77,10 +77,10 @@
             <!-- Tab: New Row -->
             <div v-if="activeTab === 'row'">
               <!-- Flex layouts -->
-              <div class="ip-section-label">{{ t('Layout Flex') }}</div>
-              <div class="ip-row-grid">
+              <div v-if="filteredRowLayouts.length" class="ip-section-label">{{ t('Colonne') }}</div>
+              <div v-if="filteredRowLayouts.length" class="ip-row-grid">
                 <button
-                  v-for="layout in rowLayouts"
+                  v-for="layout in filteredRowLayouts"
                   :key="layout.key"
                   class="ip-row-card"
                   @click="insertRow(layout.key)"
@@ -100,7 +100,7 @@
 
               <!-- Grid template categories -->
               <template v-for="cat in filteredGridCategories" :key="cat.key">
-                <div class="ip-section-label">{{ t(cat.label) }} <span class="ip-section-badge">{{ t('CSS Grid') }}</span></div>
+                <div class="ip-section-label">{{ t(cat.label) }}</div>
                 <div class="ip-row-grid">
                   <button
                     v-for="tpl in cat.templates"
@@ -138,7 +138,7 @@ import { ref, computed, nextTick } from 'vue';
 import { useTilesStore, createRow, createColumn, createSection } from '@/stores/tiles';
 import { useBuilderStore } from '@/stores/builder';
 import { useDragDrop } from '@/composables/useDragDrop';
-import { columns as gridColumns, multirow, masonry, sidebar, TEMPLATES_MAP } from '@/config/gridTemplates';
+import { colonneSenzaGemello, multirow, masonry, sidebar, TEMPLATES_MAP } from '@/config/gridTemplates';
 import { requestScrollToTile } from '@/utils/scrollToTileChannel';
 import { t } from '@/i18n';
 import { paletteCategory } from '@/config/paletteCategories';
@@ -192,15 +192,15 @@ const filteredModules = computed(() => filteredModuleCategories.value.flatMap(c 
 
 // Row layouts
 const rowLayouts = [
-  { key: '100', label: 'Full Width', cols: [1] },
-  { key: '50-50', label: '1/2 + 1/2', cols: [1, 1] },
-  { key: '33-33-33', label: '1/3 + 1/3 + 1/3', cols: [1, 1, 1] },
-  { key: '25-25-25-25', label: '1/4 x 4', cols: [1, 1, 1, 1] },
+  { key: '100', label: '1 colonna', cols: [1] },
+  { key: '50-50', label: '2 colonne uguali', cols: [1, 1] },
+  { key: '33-33-33', label: '3 colonne uguali', cols: [1, 1, 1] },
+  { key: '25-25-25-25', label: '4 colonne uguali', cols: [1, 1, 1, 1] },
   { key: '66-33', label: '2/3 + 1/3', cols: [2, 1] },
   { key: '33-66', label: '1/3 + 2/3', cols: [1, 2] },
   { key: '25-50-25', label: '1/4 + 1/2 + 1/4', cols: [1, 2, 1] },
-  { key: '20-20-20-20-20', label: '1/5 x 5', cols: [1, 1, 1, 1, 1] },
-  { key: '16-16-16-16-16-16', label: '1/6 x 6', cols: [1, 1, 1, 1, 1, 1] },
+  { key: '20-20-20-20-20', label: '5 colonne uguali', cols: [1, 1, 1, 1, 1] },
+  { key: '16-16-16-16-16-16', label: '6 colonne uguali', cols: [1, 1, 1, 1, 1, 1] },
 ];
 
 // Module icons (same SVGs from StructureTree + extras)
@@ -595,11 +595,18 @@ function insertRow(layoutKey) {
 
 // Grid template categories
 const gridCategories = [
-  { key: 'columns', label: 'Colonne', templates: gridColumns },
-  { key: 'multirow', label: 'Multi-Riga', templates: multirow },
-  { key: 'masonry', label: 'Masonry', templates: masonry },
-  { key: 'sidebar', label: 'Sidebar', templates: sidebar },
+  { key: 'columns', label: 'Altre colonne', templates: colonneSenzaGemello },
+  { key: 'multirow', label: 'Più righe', templates: multirow },
+  { key: 'masonry', label: 'A mosaico', templates: masonry },
+  { key: 'sidebar', label: 'Con barra laterale', templates: sidebar },
 ];
+
+// la ricerca vale anche per le colonne semplici (prima filtrava solo le griglie)
+const filteredRowLayouts = computed(() => {
+  const q = searchQuery.value.trim().toLowerCase();
+  if (!q) return rowLayouts;
+  return rowLayouts.filter(l => t(l.label).toLowerCase().includes(q) || l.key.includes(q));
+});
 
 const filteredGridCategories = computed(() => {
   const q = searchQuery.value.trim().toLowerCase();

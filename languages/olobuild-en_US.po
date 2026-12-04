@@ -61588,3 +61588,57 @@ msgstr ""
 "Text: if you leave it empty, OLOsocial uses its template (or the content’s “Text for social” fields). OLOsocial adds the link to the content.\n"
 "\n"
 "Photo: the featured image, or the content’s “Photo for social”, framed for each network."
+
+msgid "Aggiungi una tile qui"
+msgstr "Add a tile here"
+
+msgid "Aggiungi una tile dopo"
+msgstr "Add a tile after"
+
+msgid "Aggiungi una sezione qui"
+msgstr "Add a section here"
+
+msgid "Dalla libreria"
+msgstr "From the library"
+
+msgid "Altre colonne"
+msgstr "More columns"
+
+msgid "2 colonne uguali"
+msgstr "2 equal columns"
+
+msgid "3 colonne uguali"
+msgstr "3 equal columns"
+
+msgid "4 colonne uguali"
+msgstr "4 equal columns"
+
+msgid "5 colonne uguali"
+msgstr "5 equal columns"
+
+msgid "6 colonne uguali"
+msgstr "6 equal columns"
+
+msgid "Incolla"
+msgstr "Paste"
+
+msgid "Sposta su"
+msgstr "Move up"
+
+msgid "Sposta giù"
+msgstr "Move down"
+
+msgid "Salva sezione come template"
+msgstr "Save section as template"
+
+msgid "Carica template sezione"
+msgstr "Load section template"
+
+msgid "Salva come globale"
+msgstr "Save as global"
+
+msgid "Sgancia globale"
+msgstr "Detach global"
+
+msgid "Le essenziali (scrivi per cercarle tutte)"
+msgstr "The essentials (type to search them all)"

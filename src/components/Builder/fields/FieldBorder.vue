@@ -38,24 +38,23 @@
       />
     </div>
 
-    <!-- STILE -->
-    <div class="olo-border2-row">
-      <span class="olo-border2-lab">{{ t('Stile') }}</span>
-      <FieldSelect
-        ui="dropdown"
-        class="olo-border2-selwrap"
-        :model-value="val.style"
-        :options="BORDER_STYLE_OPTIONS"
-        @update:model-value="emit({ style: $event })"
-      />
-    </div>
-
-    <!-- COLORE — FieldColor standard del builder: palette globali, pulsante colori
-         globali (globe), picker nativo e slider Alfa. Emette sempre un valore CSS
-         valido (hex / rgba / var(--olo-color-*)) → coerente col render PHP del bordo. -->
-    <div class="olo-border2-row olo-border2-row--top">
-      <span class="olo-border2-lab">{{ t('Colore') }}</span>
-      <div class="olo-border2-colorwrap">
+    <!-- STILE e COLORE affiancati (1.4.1511: prima una riga intera a testa) -->
+    <div class="olo-border2-pair">
+      <div class="olo-border2-cell">
+        <span class="olo-border2-lab">{{ t('Stile') }}</span>
+        <FieldSelect
+          ui="dropdown"
+          class="olo-border2-selwrap"
+          :model-value="val.style"
+          :options="BORDER_STYLE_OPTIONS"
+          @update:model-value="emit({ style: $event })"
+        />
+      </div>
+      <!-- COLORE — FieldColor standard del builder: palette globali, pulsante colori
+           globali (globe), picker nativo e slider Alfa. Emette sempre un valore CSS
+           valido (hex / rgba / var(--olo-color-*)) → coerente col render PHP del bordo. -->
+      <div class="olo-border2-cell">
+        <span class="olo-border2-lab">{{ t('Colore') }}</span>
         <FieldColor :modelValue="val.color || ''" @update:modelValue="emit({ color: $event })" />
       </div>
     </div>
@@ -185,16 +184,20 @@ function emit(patch) {
 /* lo spessore (FieldBox) occupa il resto della riga */
 .olo-border2-width { flex: 1; min-width: 0; }
 
-/* select Stile (FieldSelect dropdown custom) */
-.olo-border2-row .olo-border2-selwrap { flex: 1; min-width: 0; }
-
-/* colore — la riga ospita FieldColor (blocco multi-riga): label allineata in alto */
-.olo-border2-row--top { align-items: flex-start; }
-.olo-border2-row--top .olo-border2-lab { padding-top: 10px; }
-.olo-border2-colorwrap {
-  flex: 1;
+/* stile e colore sulla stessa riga: etichetta piccola sopra, controllo a tutta cella */
+.olo-border2-pair {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+.olo-border2-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   min-width: 0;
 }
+.olo-border2-cell .olo-border2-lab { flex: none; }
 
 /* peek */
 .olo-border2-peek {

@@ -392,8 +392,8 @@ const iframeStyle = computed(() => {
 
 // ── Context menu from iframe ──
 watch(() => builderStore._iframeContextMenu, (ctx) => {
-  if (ctx && ctx.tileId && iframeContextMenuRef.value) {
-    iframeContextMenuRef.value.open({ clientX: ctx.x, clientY: ctx.y, preventDefault() {}, stopPropagation() {} }, ctx.tileId);
+  if (ctx && (ctx.tileId || ctx.pagina) && iframeContextMenuRef.value) {
+    iframeContextMenuRef.value.open({ clientX: ctx.x, clientY: ctx.y, preventDefault() {}, stopPropagation() {} }, ctx.tileId, ctx.pagina);
     builderStore._iframeContextMenu = null;
   }
 });

@@ -16,52 +16,58 @@
       <button @click="close" class="olo-ctx-close" :title="t('Chiudi')">
         <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l8 8M10 2l-8 8"/></svg>
       </button>
+      <template v-if="tileId">
+      <button @click="doAddHere" class="olo-ctx-item olo-ctx-item--primario" role="menuitem">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        {{ addHereLabel }}
+      </button>
+      <div class="olo-ctx-sep"></div>
       <button @click="doCopy" class="olo-ctx-item" role="menuitem">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        Copia
+        {{ t('Copia') }}
       </button>
       <button @click="doPaste" :disabled="!tilesStore.clipboardTile" class="olo-ctx-item" role="menuitem">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 2H9a1 1 0 0 0-1 1v2c0 .6.4 1 1 1h6c.6 0 1-.4 1-1V3c0-.6-.4-1-1-1Z"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/></svg>
-        Incolla
+        {{ t('Incolla') }}
       </button>
       <div class="olo-ctx-sep"></div>
       <button @click="doCopyStyle" class="olo-ctx-item" role="menuitem">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 12.1a1 1 0 0 1-1 .9H4.8a1 1 0 0 1-1-.8L2 3"/><path d="M6.2 15h11.7"/><path d="M13 3v12"/></svg>
-        Copia stile
+        {{ t('Copia stile') }}
       </button>
       <button @click="doPasteStyle" :disabled="!tilesStore.clipboardStyle" class="olo-ctx-item" role="menuitem">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 12.1a1 1 0 0 1-1 .9H4.8a1 1 0 0 1-1-.8L2 3"/><path d="M6.2 15h11.7"/><path d="M13 3v12"/></svg>
-        Incolla stile
+        {{ t('Incolla stile') }}
       </button>
       <div class="olo-ctx-sep"></div>
       <button @click="doDuplicate" class="olo-ctx-item" role="menuitem">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="13" height="13" rx="2"/><rect x="9" y="9" width="13" height="13" rx="2"/></svg>
-        Duplica
+        {{ t('Duplica') }}
       </button>
       <button @click="doMoveUp" class="olo-ctx-item" role="menuitem">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg>
-        Sposta su
+        {{ t('Sposta su') }}
       </button>
       <button @click="doMoveDown" class="olo-ctx-item" role="menuitem">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-        Sposta giù
+        {{ t('Sposta giù') }}
       </button>
       <div class="olo-ctx-sep"></div>
       <button v-if="currentTileIsSection" @click="doSaveAsTemplate" class="olo-ctx-item" role="menuitem">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-        Salva sezione come template
+        {{ t('Salva sezione come template') }}
       </button>
       <button v-if="currentTileIsSection" @click="doLoadTemplate" class="olo-ctx-item" role="menuitem">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 15v4c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Carica template sezione
+        {{ t('Carica template sezione') }}
       </button>
       <button @click="doSaveGlobal" class="olo-ctx-item" role="menuitem">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
-        Salva come globale
+        {{ t('Salva come globale') }}
       </button>
       <button @click="doDetachGlobal" :disabled="!currentTileIsGlobal" class="olo-ctx-item" role="menuitem">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-        Sgancia globale
+        {{ t('Sgancia globale') }}
       </button>
       <!-- Row layout options -->
       <template v-if="hasParentRow">
@@ -100,8 +106,35 @@
       <div class="olo-ctx-sep"></div>
       <button @click="doDelete" class="olo-ctx-item olo-ctx-item--danger">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
-        Elimina
+        {{ t('Elimina') }}
       </button>
+      </template>
+      <template v-else>
+      <div class="olo-ctx-label">{{ etichettaZona }}</div>
+      <!-- intestazione e piè: si modificano nel loro template -->
+      <button v-if="zonaFuori" @click="doOpenZone" class="olo-ctx-item olo-ctx-item--primario" role="menuitem">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        {{ t('Apri il template') }}
+      </button>
+      <template v-if="!zonaFuori || zonaModificabile">
+      <button @click="doPageInsert('row')" class="olo-ctx-item olo-ctx-item--primario" role="menuitem">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/></svg>
+        {{ t('Aggiungi una sezione qui') }}
+      </button>
+      <button @click="doPageInsert('module')" class="olo-ctx-item" role="menuitem">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        {{ t('Aggiungi una tile qui') }}
+      </button>
+      <button @click="doPagePaste" :disabled="!tilesStore.clipboardTile" class="olo-ctx-item" role="menuitem">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 2H9a1 1 0 0 0-1 1v2c0 .6.4 1 1 1h6c.6 0 1-.4 1-1V3c0-.6-.4-1-1-1Z"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/></svg>
+        {{ t('Incolla') }}
+      </button>
+      <button @click="doPageLibrary" class="olo-ctx-item" role="menuitem">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 15v4c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        {{ t('Dalla libreria') }}
+      </button>
+      </template>
+      </template>
     </div>
   </Teleport>
 </template>
@@ -112,7 +145,7 @@ import { ref, computed, nextTick, onMounted, onBeforeUnmount } from 'vue';
 import { useTilesStore } from '@/stores/tiles';
 import { useBuilderStore } from '@/stores/builder';
 import { useTileActions } from '@/composables/useTileActions';
-import { columns as gridColumns, multirow as gridMultirow, masonry as gridMasonry, sidebar as gridSidebar } from '@/config/gridTemplates.js';
+import { colonneSenzaGemello, multirow as gridMultirow, masonry as gridMasonry, sidebar as gridSidebar } from '@/config/gridTemplates.js';
 
 const tilesStore = useTilesStore();
 const builderStore = useBuilderStore();
@@ -123,6 +156,8 @@ const x = ref(0);
 const y = ref(0);
 const tileId = ref(null);
 const menuRef = ref(null);
+// Tasto destro fuori dalle tile: { zone, dopo } (la sezione sopra il punto cliccato), null sopra una tile.
+const pagina = ref(null);
 
 const currentTileIsGlobal = computed(() => {
   if (!tileId.value) return false;
@@ -160,12 +195,12 @@ const currentRowLayout = computed(() => {
 });
 
 const rowLayouts = [
-  { key: '100', label: '1 colonna', cols: [1] },
-  { key: '50-50', label: '1/2 + 1/2', cols: [1, 1] },
-  { key: '33-33-33', label: '1/3 x 3', cols: [1, 1, 1] },
-  { key: '25-25-25-25', label: '1/4 x 4', cols: [1, 1, 1, 1] },
-  { key: '20-20-20-20-20', label: '1/5 x 5', cols: [1, 1, 1, 1, 1] },
-  { key: '16-16-16-16-16-16', label: '1/6 x 6', cols: [1, 1, 1, 1, 1, 1] },
+  { key: '100', label: t('1 colonna'), cols: [1] },
+  { key: '50-50', label: t('2 colonne uguali'), cols: [1, 1] },
+  { key: '33-33-33', label: t('3 colonne uguali'), cols: [1, 1, 1] },
+  { key: '25-25-25-25', label: t('4 colonne uguali'), cols: [1, 1, 1, 1] },
+  { key: '20-20-20-20-20', label: t('5 colonne uguali'), cols: [1, 1, 1, 1, 1] },
+  { key: '16-16-16-16-16-16', label: t('6 colonne uguali'), cols: [1, 1, 1, 1, 1, 1] },
   { key: '66-33', label: '2/3 + 1/3', cols: [2, 1] },
   { key: '33-66', label: '1/3 + 2/3', cols: [1, 2] },
   { key: '25-50-25', label: '1/4 + 1/2 + 1/4', cols: [1, 2, 1] },
@@ -174,7 +209,7 @@ const rowLayouts = [
 
 // All grid templates organized by category
 const gridCategories = [
-  { label: t('Colonne'), items: gridColumns },
+  { label: t('Altre colonne'), items: colonneSenzaGemello },
   { label: t('Più righe'), items: gridMultirow },
   { label: t('A mosaico'), items: gridMasonry },
   { label: t('Con barra laterale'), items: gridSidebar },
@@ -195,9 +230,10 @@ const currentGridTemplate = computed(() => {
   return parentRow.value?.settings?.grid_template || '';
 });
 
-function open(event, id) {
-  tileId.value = id;
-  builderStore.selectTile(id);
+function open(event, id, suPagina = null) {
+  tileId.value = id || null;
+  pagina.value = id ? null : (suPagina || { zone: 'body', dopo: null });
+  if (id) builderStore.selectTile(id);
   const mx = event.clientX;
   const my = event.clientY;
   x.value = Math.min(mx, window.innerWidth - 220);
@@ -220,6 +256,103 @@ function open(event, id) {
 function close() {
   visible.value = false;
   tileId.value = null;
+  pagina.value = null;
+}
+
+// «Aggiungi una tile qui»: dentro una colonna (in fondo), nell'ultima colonna di una riga, nella prima colonna di
+// una sezione; accanto a una tile qualsiasi, subito dopo di lei nella stessa colonna (come il «+» della sua barra).
+const tipoCorrente = computed(() => (tileId.value ? tilesStore.getTileById(tileId.value)?.type || '' : ''));
+const addHereLabel = computed(() => (['column', 'row', 'section', 'inner-columns', 'inner-column'].includes(tipoCorrente.value)
+  ? t('Aggiungi una tile qui')
+  : t('Aggiungi una tile dopo')));
+
+function colonnaDentro(tile) {
+  if (!tile) return null;
+  if (tile.type === 'column' || tile.type === 'inner-column') return tile.id;
+  const figli = Array.isArray(tile.children) ? tile.children : [];
+  if (tile.type === 'row' || tile.type === 'inner-columns') {
+    const col = figli.filter((c) => c.type === 'column' || c.type === 'inner-column');
+    return col.length ? col[col.length - 1].id : null;
+  }
+  if (tile.type === 'section') {
+    for (const r of figli) {
+      const c = colonnaDentro(r);
+      if (c) return c;
+    }
+  }
+  return null;
+}
+
+function doAddHere() {
+  const id = tileId.value;
+  const tile = id ? tilesStore.getTileById(id) : null;
+  close();
+  if (!tile) return;
+  const col = ['column', 'row', 'section', 'inner-columns', 'inner-column'].includes(tile.type) ? colonnaDentro(tile) : null;
+  if (col && window.__oloOpenFinder) {
+    builderStore.insertAfterTileId = null;
+    window.__oloOpenFinder(col);
+    return;
+  }
+  if (tile.type === 'section' && window.__oloOpenInsertPanel) {
+    // sezione senza colonne: una riga nuova subito dopo
+    const zona = tilesStore.getZoneForTile(id) || 'body';
+    const arr = tilesStore.getZoneTiles(zona);
+    window.__oloOpenInsertPanel(arr.findIndex((s) => s.id === id) + 1, 'row', zona);
+    return;
+  }
+  builderStore.insertAfterTileId = id;
+  window.dispatchEvent(new CustomEvent('olo:open-finder-after', { detail: { tileId: id } }));
+}
+
+const zonaFuori = computed(() => pagina.value?.zone === 'header' || pagina.value?.zone === 'footer');
+// intestazione e piè modificabili qui (builder unificato con le loro tile): oltre ad «Apri il template» anche aggiungi e incolla
+const zonaModificabile = computed(() => zonaFuori.value && builderStore.unifiedMode
+  && (tilesStore.getZoneTiles(pagina.value.zone) || []).length > 0);
+const etichettaZona = computed(() => (pagina.value?.zone === 'header' ? t('Intestazione')
+  : (pagina.value?.zone === 'footer' ? t('Piè di pagina') : t('Pagina'))));
+
+function doOpenZone() {
+  const z = pagina.value?.zone;
+  close();
+  if (z) window.__oloApriTemplateZona?.(z);
+}
+
+/** Dove va ciò che si aggiunge dal menu della pagina: subito dopo la sezione sopra il punto cliccato. */
+function indicePagina(p) {
+  const zona = p?.zone || 'body';
+  const arr = tilesStore.getZoneTiles(zona) || [];
+  const i = p?.dopo ? arr.findIndex((s) => s.id === p.dopo) : -1;
+  return { zona, indice: p?.dopo ? (i >= 0 ? i + 1 : arr.length) : 0 };
+}
+
+function doPageInsert(tab) {
+  const p = pagina.value;
+  close();
+  const { zona, indice } = indicePagina(p);
+  window.__oloOpenInsertPanel?.(indice, tab, zona);
+}
+
+function doPagePaste() {
+  const p = pagina.value;
+  close();
+  if (!tilesStore.clipboardTile) return;
+  if (p?.dopo) {
+    incolla(p.dopo);
+    return;
+  }
+  const arr = tilesStore.getZoneTiles(p?.zone || 'body') || [];
+  incolla(arr.length ? arr[arr.length - 1].id : null);
+}
+
+function doPageLibrary() {
+  const p = pagina.value;
+  close();
+  const arr = tilesStore.getZoneTiles(p?.zone || 'body') || [];
+  const dopo = p?.dopo || (arr.length ? arr[arr.length - 1].id : null);
+  document.dispatchEvent(new CustomEvent('olo:load-template', {
+    detail: dopo ? { afterId: dopo, zone: p?.zone || 'body' } : null,
+  }));
 }
 
 // A11y: arrow key navigation for menu items
@@ -462,6 +595,9 @@ defineExpose({ open, close });
 </script>
 
 <style scoped>
+.olo-ctx-item--primario {
+  font-weight: 600;
+}
 .olo-ctx-menu {
   position: fixed;
   z-index: 99999;

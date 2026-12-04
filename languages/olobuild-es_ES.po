@@ -62549,3 +62549,57 @@ msgstr ""
 "Texto: si lo dejas vacío, OLOsocial usa su plantilla (o los campos «Texto para las redes» del contenido). El enlace al contenido lo añade OLOsocial.\n"
 "\n"
 "Foto: la imagen destacada, o la «Foto para las redes» del contenido, encuadrada para cada red."
+
+msgid "Aggiungi una tile qui"
+msgstr "Añadir un tile aquí"
+
+msgid "Aggiungi una tile dopo"
+msgstr "Añadir un tile después"
+
+msgid "Aggiungi una sezione qui"
+msgstr "Añadir una sección aquí"
+
+msgid "Dalla libreria"
+msgstr "Desde la biblioteca"
+
+msgid "Altre colonne"
+msgstr "Otras columnas"
+
+msgid "2 colonne uguali"
+msgstr "2 columnas iguales"
+
+msgid "3 colonne uguali"
+msgstr "3 columnas iguales"
+
+msgid "4 colonne uguali"
+msgstr "4 columnas iguales"
+
+msgid "5 colonne uguali"
+msgstr "5 columnas iguales"
+
+msgid "6 colonne uguali"
+msgstr "6 columnas iguales"
+
+msgid "Incolla"
+msgstr "Pegar"
+
+msgid "Sposta su"
+msgstr "Subir"
+
+msgid "Sposta giù"
+msgstr "Bajar"
+
+msgid "Salva sezione come template"
+msgstr "Guardar la sección como plantilla"
+
+msgid "Carica template sezione"
+msgstr "Cargar plantilla de sección"
+
+msgid "Salva come globale"
+msgstr "Guardar como global"
+
+msgid "Sgancia globale"
+msgstr "Desvincular global"
+
+msgid "Le essenziali (scrivi per cercarle tutte)"
+msgstr "Las esenciales (escribe para buscarlas todas)"
