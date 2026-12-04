@@ -3,6 +3,12 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1513 - 2026-12-04 (Pro Slider: la slide del prossimo spettacolo, che cambia da sola)
+- Sorgente dinamica › Spettacoli: nuovo interruttore «Solo quelli in arrivo». Tiene solo gli spettacoli non ancora finiti, dal più vicino: con 1 elemento è il prossimo spettacolo, e quando va in scena il suo posto lo prende da solo quello dopo, anche nelle pagine in cache.
+- Pro Slider › Slide dagli articoli: con gli Spettacoli, il pulsante «Dato» dei testi propone i dati dello spettacolo (luogo, data a parole, giorno del mese, mese, giorno della settimana e ora, prezzo…) e i pulsanti hanno anche «Link dei biglietti». Nell'editor si vedono i valori del primo spettacolo.
+- Pro Slider: sul sito un livello fatto solo di un dato che resta vuoto non compare, per esempio il pulsante dei biglietti di uno spettacolo a ingresso libero.
+- Spettacoli: tre dati nuovi per un foglio di calendario: «Giorno del mese» (6), «Mese» (dicembre) e «Giorno della settimana e ora» (domenica · ore 14:30).
+
 ## v1.4.1504 - 2026-12-01 (Newsletter: il testo dei campi si legge sempre)
 - Newsletter: sui temi scuri, coi colori di partenza, il testo scritto nei campi era chiaro sul fondo chiaro del campo (l'email e la data quasi invisibili) e la scritta del pulsante era bianca sul primario giallo. Ora, quando i due colori non si leggono, il testo prende da solo il chiaro o lo scuro della Palette.
 

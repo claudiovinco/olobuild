@@ -1720,6 +1720,14 @@ class Olobuild_Rest_Api {
                     $v                     = Olobuild_Dynamic_Content::valore_segnaposto( $segnaposto );
                     $valori[ $segnaposto ] = null === $v ? '' : html_entity_decode( wp_strip_all_tags( $v ), ENT_QUOTES, 'UTF-8' );
                 }
+                // Di uno spettacolo anche i suoi campi (1.4.1513), «spettacolo:luogo» ecc., tranne il testo lungo.
+                if ( class_exists( 'Olobuild_Spettacoli' ) && Olobuild_Spettacoli::TIPO === get_post_type( $post ) ) {
+                    foreach ( Olobuild_Spettacoli::campi_dinamici() as $c ) {
+                        if ( 'html' !== $c['type'] ) {
+                            $valori[ 'spettacolo:' . $c['key'] ] = html_entity_decode( wp_strip_all_tags( (string) Olobuild_Spettacoli::campo( $c['key'], $post->ID ) ), ENT_QUOTES, 'UTF-8' );
+                        }
+                    }
+                }
                 $post = $prima; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- rimesso com'era
                 if ( $prima instanceof WP_Post ) {
                     setup_postdata( $prima );

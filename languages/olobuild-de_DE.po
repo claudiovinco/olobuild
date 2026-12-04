@@ -62726,3 +62726,23 @@ msgstr "Global lösen"
 
 msgid "Le essenziali (scrivi per cercarle tutte)"
 msgstr "Die wichtigsten (tippen, um alle zu suchen)"
+
+#: 1.4.1513
+msgid "Solo quelli in arrivo"
+msgstr "Nur kommende"
+
+#: 1.4.1513
+msgid "Gli spettacoli che non sono ancora finiti, dal più vicino: con 1 elemento è il prossimo spettacolo. Quando va in scena, il suo posto lo prende da solo quello dopo."
+msgstr "Die Aufführungen, die noch nicht vorbei sind, die nächste zuerst: mit 1 Element ist es die nächste Aufführung. Sobald sie stattgefunden hat, rückt die folgende von selbst nach."
+
+#: 1.4.1513
+msgid "Uno spettacolo resta finché dura: fino alla fine della giornata se ha la data di fine, se no tre ore dopo l’inizio (o la sua durata)."
+msgstr "Eine Aufführung bleibt, solange sie dauert: bis zum Ende des Tages, wenn sie ein Enddatum hat, sonst drei Stunden nach Beginn (oder ihre Dauer)."
+
+#: 1.4.1513
+msgid "Giorno del mese"
+msgstr "Tag des Monats"
+
+#: 1.4.1513
+msgid "Giorno della settimana e ora"
+msgstr "Wochentag und Uhrzeit"

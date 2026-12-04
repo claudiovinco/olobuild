@@ -75,6 +75,7 @@
               <!-- (1.4.1445) cerca una pagina o un articolo del sito, o si incolla un indirizzo (prima solo testo libero) -->
               <FieldLink :modelValue="layer.buttonUrl || ''" @update:modelValue="up('buttonUrl', $event)" />
               <button v-if="contenuti.attivi.value" type="button" class="mps-dato" :class="{ 'is-on': layer.buttonUrl === LINK_ARTICOLO }" :aria-pressed="layer.buttonUrl === LINK_ARTICOLO ? 'true' : 'false'" @click="up('buttonUrl', LINK_ARTICOLO)">{{ t('Link dell’articolo') }}</button>
+              <button v-if="contenuti.attivi.value && contenuti.spettacoli.value" type="button" class="mps-dato" :class="{ 'is-on': layer.buttonUrl === LINK_BIGLIETTI }" :aria-pressed="layer.buttonUrl === LINK_BIGLIETTI ? 'true' : 'false'" @click="up('buttonUrl', LINK_BIGLIETTI)">{{ t('Link dei biglietti') }}</button>
             </div>
             <div>
               <label class="mps-label">{{ t('Destinazione') }}</label>
@@ -180,6 +181,7 @@
               <label class="mps-label">{{ t('Indirizzo') }}</label>
               <FieldLink :modelValue="layer.action.url || ''" @update:modelValue="setAction('url', $event)" />
               <button v-if="contenuti.attivi.value" type="button" class="mps-dato" :class="{ 'is-on': layer.action.url === LINK_ARTICOLO }" :aria-pressed="layer.action.url === LINK_ARTICOLO ? 'true' : 'false'" @click="setAction('url', LINK_ARTICOLO)">{{ t('Link dell’articolo') }}</button>
+              <button v-if="contenuti.attivi.value && contenuti.spettacoli.value" type="button" class="mps-dato" :class="{ 'is-on': layer.action.url === LINK_BIGLIETTI }" :aria-pressed="layer.action.url === LINK_BIGLIETTI ? 'true' : 'false'" @click="setAction('url', LINK_BIGLIETTI)">{{ t('Link dei biglietti') }}</button>
             </div>
             <div>
               <label class="mps-label">{{ t('Destinazione') }}</label>
@@ -1500,7 +1502,7 @@ import FieldSelect from '../Builder/fields/FieldSelect.vue';
 import NumberScrubber from '../Builder/fields/NumberScrubber.vue';
 import KeyframeProperties from './KeyframeProperties.vue';
 import InfoTip from '../Builder/InfoTip.vue';
-import { useContenutiSlider, FOTO_ARTICOLO, LINK_ARTICOLO } from './datiArticolo.js';
+import { useContenutiSlider, FOTO_ARTICOLO, LINK_ARTICOLO, LINK_BIGLIETTI } from './datiArticolo.js';
 import FieldSfumature from './FieldSfumature.vue';
 import FieldOmbre from './FieldOmbre.vue';
 import FieldRitaglio from './FieldRitaglio.vue';

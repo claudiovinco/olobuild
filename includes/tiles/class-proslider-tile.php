@@ -493,6 +493,9 @@ class Olobuild_ProSlider_Tile extends Olobuild_Tile_Base {
             setup_postdata( $contenuto );
             $copia       = $this->riempi_segnaposto( $slides[ $modello ], '' );
             $copia['id'] = ( isset( $copia['id'] ) && is_scalar( $copia['id'] ) ? (string) $copia['id'] : 'slide' ) . '-' . $contenuto->ID;
+            if ( empty( $s['_builder_mode'] ) ) {
+                $copia = $this->senza_dati_vuoti( $slides[ $modello ], $copia );
+            }
             $copie[]     = $copia;
         }
         $post = $prima; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- rimesso com'era
@@ -503,6 +506,48 @@ class Olobuild_ProSlider_Tile extends Olobuild_Tile_Base {
         }
         array_splice( $slides, $modello, 1, $copie );
         return $slides;
+    }
+
+    /**
+     * Sul sito un livello fatto solo di un dato del contenuto che resta vuoto non c'è (1.4.1513): il pulsante dei
+     * biglietti di uno spettacolo che non li vende, la riga del sottotitolo che manca, una foto senza indirizzo. Conta
+     * il risultato: «Ore {spettacolo:ora}» senza l'ora lascia «Ore» e il livello resta. Nel builder restano tutti.
+     *
+     * @param array $modello La slide modello, coi segnaposto.
+     * @param array $copia   La stessa slide riempita.
+     * @return array
+     */
+    private function senza_dati_vuoti( $modello, $copia ) {
+        if ( empty( $copia['layers'] ) || ! is_array( $copia['layers'] ) ) {
+            return $copia;
+        }
+        $tenuti = [];
+        foreach ( $copia['layers'] as $i => $l ) {
+            $o = isset( $modello['layers'][ $i ] ) && is_array( $modello['layers'][ $i ] ) ? $modello['layers'][ $i ] : [];
+            if ( ! is_array( $l )
+                || $this->dato_vuoto( $o['content'] ?? '', $l['content'] ?? '', true )
+                || $this->dato_vuoto( $o['buttonUrl'] ?? '', $l['buttonUrl'] ?? '' )
+                || $this->dato_vuoto( $o['imageSrc'] ?? '', $l['imageSrc'] ?? '' )
+                || $this->dato_vuoto( $o['action']['url'] ?? '', $l['action']['url'] ?? '' ) ) {
+                continue;
+            }
+            $tenuti[] = $l;
+        }
+        $copia['layers'] = $tenuti;
+        return $copia;
+    }
+
+    /** Il valore aveva un segnaposto e, riempito, non dice niente? (il testo senza tag) */
+    private function dato_vuoto( $prima, $dopo, $testo = false ) {
+        if ( ! is_string( $prima ) || false === strpos( $prima, '{' )
+            || ! preg_match( '/\{(' . implode( '|', Olobuild_Dynamic_Content::TOKENS ) . ')(?::[^}]+)?\}/', $prima ) ) {
+            return false;
+        }
+        $dopo = is_string( $dopo ) ? $dopo : '';
+        if ( $testo ) {
+            $dopo = html_entity_decode( wp_strip_all_tags( $dopo ), ENT_QUOTES, 'UTF-8' );
+        }
+        return '' === trim( $dopo );
     }
 
     /**

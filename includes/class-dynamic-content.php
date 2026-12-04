@@ -952,6 +952,12 @@ class Olobuild_Dynamic_Content {
             return $query->posts;
         }
 
+        // «Solo quelli in arrivo» (1.4.1513): gli spettacoli non ancora finiti, dal più vicino (ordine e filtri qui sotto
+        // non contano). Con 1 elemento è il prossimo spettacolo, che cambia da solo quando quello prima è andato in scena.
+        if ( ! empty( $query_config['solo_in_arrivo'] ) && class_exists( 'Olobuild_Spettacoli' ) && Olobuild_Spettacoli::TIPO === $args['post_type'] ) {
+            return Olobuild_Spettacoli::in_arrivo( max( 1, $args['posts_per_page'] ) );
+        }
+
         // Ordine per un campo del contenuto («campo:data», 17 nov 2026): gli spettacoli di una stagione per la loro data,
         // non per quella di pubblicazione. Le date dei Tipi di contenuto sono salvate AAAA-MM-GG e si ordinano come testo;
         // un campo «Numero» come numero. Restano fuori i contenuti senza quel campo.

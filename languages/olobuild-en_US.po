@@ -61642,3 +61642,23 @@ msgstr "Detach global"
 
 msgid "Le essenziali (scrivi per cercarle tutte)"
 msgstr "The essentials (type to search them all)"
+
+#: 1.4.1513
+msgid "Solo quelli in arrivo"
+msgstr "Upcoming only"
+
+#: 1.4.1513
+msgid "Gli spettacoli che non sono ancora finiti, dal più vicino: con 1 elemento è il prossimo spettacolo. Quando va in scena, il suo posto lo prende da solo quello dopo."
+msgstr "The shows that are not over yet, nearest first: with 1 item it is the next show. Once it has gone on stage, the one after takes its place by itself."
+
+#: 1.4.1513
+msgid "Uno spettacolo resta finché dura: fino alla fine della giornata se ha la data di fine, se no tre ore dopo l’inizio (o la sua durata)."
+msgstr "A show stays as long as it lasts: until the end of the day if it has an end date, otherwise three hours after it starts (or its duration)."
+
+#: 1.4.1513
+msgid "Giorno del mese"
+msgstr "Day of the month"
+
+#: 1.4.1513
+msgid "Giorno della settimana e ora"
+msgstr "Weekday and time"

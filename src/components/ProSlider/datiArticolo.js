@@ -4,7 +4,7 @@
 // tela mostra al posto delle foto.
 import { inject, computed } from 'vue';
 
-// Fornito da ProSliderEditor: { attivi, modello (indice), esempio ({ segnaposto: valore } del primo contenuto) }
+// Fornito da ProSliderEditor: { attivi, modello (indice), esempio ({ segnaposto: valore } del primo contenuto), tipo }
 export const CHIAVE_CONTENUTI = 'oloContenutiSlider';
 
 // Le parole che un testo può prendere dal contenuto (le etichette passano da t() dove si mostrano)
@@ -15,10 +15,30 @@ export const DATI_TESTO = [
   { token: '{post_category}', label: 'Categoria' },
   { token: '{post_author}', label: 'Autore' },
 ];
+// Con gli spettacoli (1.4.1513) le parole di uno spettacolo: luogo, giorno e mese per un foglio di calendario, il
+// prezzo… (Olobuild_Spettacoli::campo()). Un livello fatto solo di un dato vuoto sul sito non c'è.
+export const DATI_SPETTACOLO = [
+  { token: '{spettacolo:titolo}', label: 'Titolo' },
+  { token: '{spettacolo:sottotitolo}', label: 'Autore, compagnia, interpreti' },
+  { token: '{spettacolo:descrizione}', label: 'Descrizione breve' },
+  { token: '{spettacolo:data_lunga}', label: 'Data a parole' },
+  { token: '{spettacolo:data_breve}', label: 'Data breve' },
+  { token: '{spettacolo:giorno}', label: 'Giorno del mese' },
+  { token: '{spettacolo:mese}', label: 'Mese' },
+  { token: '{spettacolo:giorno_ora}', label: 'Giorno della settimana e ora' },
+  { token: '{spettacolo:quando}', label: 'Date e orari' },
+  { token: '{spettacolo:luogo}', label: 'Luogo' },
+  { token: '{spettacolo:genere}', label: 'Genere' },
+  { token: '{spettacolo:ingresso}', label: 'Prezzo e disponibilità' },
+  { token: '{spettacolo:etichette}', label: 'Etichette' },
+  { token: '{spettacolo:cta_biglietti}', label: 'Testo del pulsante dei biglietti' },
+];
 export const FOTO_ARTICOLO = '{featured_image}';
 export const LINK_ARTICOLO = '{post_url}';
+export const LINK_BIGLIETTI = '{spettacolo:link_biglietti}';
+const TIPO_SPETTACOLI = 'olo_spettacolo';
 
-const SEGNAPOSTO = /\{(post_title|post_excerpt|post_date|post_category|post_author|post_url|featured_image)\}/g;
+const SEGNAPOSTO = /\{(post_title|post_excerpt|post_date|post_category|post_author|post_url|featured_image|spettacolo:[a-z_]+)\}/g;
 
 /** Lo stato delle slide dagli articoli per un componente dell'editor (spento fuori dall'editor). */
 export function useContenutiSlider() {
@@ -27,6 +47,9 @@ export function useContenutiSlider() {
     attivi: computed(() => !!c?.attivi?.value),
     modello: computed(() => (c ? c.modello.value : -1)),
     esempio: computed(() => c?.esempio?.value || null),
+    // le slide vengono dagli spettacoli: i pannelli propongono i loro dati
+    spettacoli: computed(() => c?.tipo?.value === TIPO_SPETTACOLI),
+    datiTesto: computed(() => (c?.tipo?.value === TIPO_SPETTACOLI ? DATI_SPETTACOLO : DATI_TESTO)),
   };
 }
 

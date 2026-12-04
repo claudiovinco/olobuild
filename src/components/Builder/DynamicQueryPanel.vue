@@ -115,8 +115,23 @@
           />
         </div>
 
+        <!-- Spettacoli (1.4.1513): solo quelli non ancora finiti, dal più vicino; ordine e direzione non servono -->
+        <div v-if="inArrivoPossibile" class="dqp-toggle-row">
+          <label class="dqp-toggle-label">
+            <FieldToggle
+              type="button"
+              role="switch"
+              :aria-checked="localQuery.solo_in_arrivo ? 'true' : 'false'"
+              :model-value="!!localQuery.solo_in_arrivo"
+              @update:model-value="updateQuery('solo_in_arrivo', !!$event)"
+            />
+            <span>{{ t('Solo quelli in arrivo') }}</span>
+          </label>
+          <InfoTip :titolo="TITOLO_IN_ARRIVO" :testo="TESTO_IN_ARRIVO" />
+        </div>
+
         <!-- Order by -->
-        <div class="dqp-row">
+        <div v-if="!inArrivoAcceso" class="dqp-row">
           <div class="dqp-field dqp-field--half">
             <label class="dqp-label">{{ t('Ordina per') }}</label>
             <FieldSelect ui="dropdown" :model-value="localQuery.orderby" :options="ordinaOpts" @update:model-value="updateQuery('orderby', $event)" />
@@ -222,6 +237,7 @@ const defaultQuery = {
   taxonomy: '',
   terms: [],
   segui_archivio: false,
+  solo_in_arrivo: false,
 };
 
 const localQuery = ref({ ...defaultQuery, ...props.query });
@@ -370,6 +386,14 @@ const TESTO_ARCHIVIO = [
   t("Nel template di un archivio (una categoria con le sue sottocategorie, un tag, un autore, il blog, la ricerca) le voci sono i contenuti di quella pagina, e la tile Paginazione ne sfoglia le pagine."),
   t("Restano il numero e l'ordine scelti qui; tipo e tassonomia non servono. Nel builder, fuori da un archivio, si vedono gli ultimi contenuti."),
 ];
+const TITOLO_IN_ARRIVO = t('Solo quelli in arrivo');
+const TESTO_IN_ARRIVO = [
+  t('Gli spettacoli che non sono ancora finiti, dal più vicino: con 1 elemento è il prossimo spettacolo. Quando va in scena, il suo posto lo prende da solo quello dopo.'),
+  t('Uno spettacolo resta finché dura: fino alla fine della giornata se ha la data di fine, se no tre ore dopo l’inizio (o la sua durata).'),
+];
+// Il filtro c'è per gli spettacoli (Olobuild_Spettacoli::in_arrivo); acceso, toglie «Ordina per» e «Ordine».
+const inArrivoPossibile = computed(() => !localQuery.value.segui_archivio && localQuery.value.post_type === 'olo_spettacolo');
+const inArrivoAcceso = computed(() => inArrivoPossibile.value && !!localQuery.value.solo_in_arrivo);
 const TESTO_RIGHE = [
   t('Le voci vengono da un campo personalizzato del contenuto che la pagina mostra (un prodotto, un articolo): una voce per riga, con le parti separate da «|». Per esempio «2019 | Pietrasanta | Bianco su bianco».'),
   t('Nella mappatura ogni campo della voce riceve una parte (Parte 1 è il testo prima del primo «|»). Le righe vuote e quelle che iniziano con # non contano.'),
@@ -587,7 +611,7 @@ function aggiornaPrimo() {
   }, 300);
 }
 watch(
-  () => [isEnabled.value, origin.value, localQuery.value.images_key, localQuery.value.righe_key, localQuery.value.post_type, localQuery.value.orderby, localQuery.value.order, localQuery.value.taxonomy, (localQuery.value.terms || []).join(',')],
+  () => [isEnabled.value, origin.value, localQuery.value.images_key, localQuery.value.righe_key, localQuery.value.post_type, localQuery.value.solo_in_arrivo, localQuery.value.orderby, localQuery.value.order, localQuery.value.taxonomy, (localQuery.value.terms || []).join(',')],
   aggiornaPrimo,
   { immediate: true },
 );
