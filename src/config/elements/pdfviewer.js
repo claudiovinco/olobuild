@@ -15,6 +15,9 @@ export default {
   name: t('PDF Viewer'),
   icon: 'dashicons-media-document',
   category: 'media',
+  // Ritirata dalla palette (1.4.1511): PDF Pro fa tutto quello che fa questa (stesse chiavi, stesso visualizzatore)
+  // e in più i punti cliccabili sulle pagine. Resta per le pagine che la usano.
+  hidden: true,
   defaults: {
     typography_preset: '',
     pdf_url: '',

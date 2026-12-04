@@ -91,7 +91,7 @@ class Olobuild_PdfViewer_Tile extends Olobuild_Tile_Base {
 
         // JSON config for data attribute
         $config = [
-            'url'       => $pdf_url,
+            'url'       => esc_url_raw( $s['pdf_url'] ), // come PDF Pro: nel JSON l'«&#038;» di esc_url() restava nell'indirizzo
             'mode'      => $mode,
             'startPage' => max( 1, (int) $s['start_page'] ),
             'zoom'      => sanitize_text_field( $s['initial_zoom'] ),
@@ -135,7 +135,7 @@ class Olobuild_PdfViewer_Tile extends Olobuild_Tile_Base {
         ob_start();
         ?>
         <div class="<?php echo esc_attr( $uid ); ?>"
-             data-olo-pdfviewer='<?php echo wp_json_encode( $config ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON attribute built by wp_json_encode() from esc_url()'d URL, whitelisted enums, sanitize_text_field()'d zoom and (bool)/(int) casts ?>'
+             data-olo-pdfviewer='<?php echo wp_json_encode( $config, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON attribute built by wp_json_encode() with JSON_HEX_TAG|APOS|QUOT|AMP (no quote, angle bracket or ampersand survives literally, come PDF Pro) from esc_url_raw()'d URL, whitelisted enums, sanitize_text_field()'d zoom and (bool)/(int) casts ?>'
              style="<?php echo esc_attr( implode( ';', $style_parts ) ); ?>">
         </div>
         <?php

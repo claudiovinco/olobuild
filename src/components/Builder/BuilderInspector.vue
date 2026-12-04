@@ -1987,6 +1987,10 @@ const _railIcons = {
 function _iconForSectionLabel(label) {
   const l = (label || '').toLowerCase();
   if (/titol|heading|font|tipograf/.test(l)) return _railIcons.heading;
+  // (1.4.1511) bordo e transizioni prima di «effett»/«hover»: «Effetti bordo», «Effetti» e «Transizione hover»
+  // avevano tutte e tre la stessa stella nella colonna
+  if (/bordo|border/.test(l)) return _railIcons.shape;
+  if (/transizion|transition/.test(l)) return _railIcons.zap;
   if (/effett|animaz|spark|highlight/.test(l)) return _railIcons.spark;
   if (/aspetto|dimension|layout|stile/.test(l)) return _railIcons.sliders;
   if (/decoraz|bordo|border|sfondo|color/.test(l)) return _railIcons.shape;

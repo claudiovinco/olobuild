@@ -62672,3 +62672,57 @@ msgstr ""
 "Text: Wenn du ihn leer lässt, verwendet OLOsocial seine Vorlage (oder die Felder „Text für soziale Netzwerke“ des Inhalts). Den Link zum Inhalt fügt OLOsocial hinzu.\n"
 "\n"
 "Foto: das Beitragsbild oder das „Foto für soziale Netzwerke“ des Inhalts, für jedes Netzwerk zugeschnitten."
+
+msgid "Aggiungi una tile qui"
+msgstr "Kachel hier hinzufügen"
+
+msgid "Aggiungi una tile dopo"
+msgstr "Kachel danach hinzufügen"
+
+msgid "Aggiungi una sezione qui"
+msgstr "Abschnitt hier hinzufügen"
+
+msgid "Dalla libreria"
+msgstr "Aus der Bibliothek"
+
+msgid "Altre colonne"
+msgstr "Weitere Spalten"
+
+msgid "2 colonne uguali"
+msgstr "2 gleiche Spalten"
+
+msgid "3 colonne uguali"
+msgstr "3 gleiche Spalten"
+
+msgid "4 colonne uguali"
+msgstr "4 gleiche Spalten"
+
+msgid "5 colonne uguali"
+msgstr "5 gleiche Spalten"
+
+msgid "6 colonne uguali"
+msgstr "6 gleiche Spalten"
+
+msgid "Incolla"
+msgstr "Einfügen"
+
+msgid "Sposta su"
+msgstr "Nach oben"
+
+msgid "Sposta giù"
+msgstr "Nach unten"
+
+msgid "Salva sezione come template"
+msgstr "Abschnitt als Vorlage speichern"
+
+msgid "Carica template sezione"
+msgstr "Abschnittsvorlage laden"
+
+msgid "Salva come globale"
+msgstr "Als global speichern"
+
+msgid "Sgancia globale"
+msgstr "Global lösen"
+
+msgid "Le essenziali (scrivi per cercarle tutte)"
+msgstr "Die wichtigsten (tippen, um alle zu suchen)"

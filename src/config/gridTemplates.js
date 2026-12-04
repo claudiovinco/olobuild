@@ -751,5 +751,11 @@ const ALL_TEMPLATES = [
 const TEMPLATES_MAP = {};
 ALL_TEMPLATES.forEach(t => { TEMPLATES_MAP[t.id] = t; });
 
-export { ALL_TEMPLATES, TEMPLATES_MAP, columns, multirow, masonry, sidebar };
+// (1.4.1511) Le griglie a colonne che hanno un gemello fra i layout a colonne semplici (stesse larghezze, una riga):
+// nei menu di scelta (Nuova riga, tasto destro) si mostra una volta sola. Restano valide per le pagine che le usano
+// e nel selettore della griglia dell'inspector.
+const GEMELLI_COLONNE = ['g-1', 'g-2', 'g-3', 'g-4', 'g-5', 'g-6', 'g-2-1', 'g-1-2', 'g-1-2-1'];
+const colonneSenzaGemello = columns.filter(t => !GEMELLI_COLONNE.includes(t.id));
+
+export { ALL_TEMPLATES, TEMPLATES_MAP, columns, multirow, masonry, sidebar, colonneSenzaGemello };
 export default ALL_TEMPLATES;

@@ -644,6 +644,37 @@ body.olo-preview-mode .olo-iframe-toolbar {
 [data-olo-empty="1"][data-olo-tile-type="inner-columns"] {
   min-height: 64px !important;
 }
+/* (1.4.1511) Il «+» al centro della colonna vuota: si vede cosa fare, e un clic lì apre l'inserimento dentro la
+   colonna (iframe-bridge.js, stessi 20 px dal centro). Il resto della colonna seleziona come prima; il tasto destro
+   apre il menu rapido con «Aggiungi una tile qui». */
+body:not(.olo-preview-mode) [data-olo-empty="1"][data-olo-tile-type="column"],
+body:not(.olo-preview-mode) [data-olo-empty="1"][data-olo-tile-type="inner-column"] {
+  position: relative;
+}
+body:not(.olo-preview-mode) [data-olo-empty="1"][data-olo-tile-type="column"]::after,
+body:not(.olo-preview-mode) [data-olo-empty="1"][data-olo-tile-type="inner-column"]::after {
+  content: "+";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border-radius: 50%;
+  background: rgba(232, 98, 42, 0.12);
+  border: 1px solid rgba(232, 98, 42, 0.45);
+  color: #c2410c;
+  font: 400 20px/26px system-ui, -apple-system, sans-serif;
+  text-align: center;
+  cursor: pointer;
+  pointer-events: none;
+  z-index: 2;
+}
+body:not(.olo-preview-mode) [data-olo-empty="1"][data-olo-tile-type="column"]:hover::after,
+body:not(.olo-preview-mode) [data-olo-empty="1"][data-olo-tile-type="inner-column"]:hover::after {
+  background: rgba(232, 98, 42, 0.9);
+  color: #fff;
+}
 [data-olo-empty="1"][data-olo-tile-type="section"] {
   min-height: 34px !important;
   position: relative;

@@ -429,6 +429,22 @@
       post('olo:empty-action', { action: action });
       return;
     }
+    // Il «+» al centro di una colonna vuota (disegnato dal CSS del canvas): apre l'inserimento dentro la colonna.
+    var colVuota = bersaglio.closest && bersaglio.closest('[data-olo-empty="1"][data-olo-tile-type="column"], [data-olo-empty="1"][data-olo-tile-type="inner-column"]');
+    if (colVuota && !e.ctrlKey && !e.metaKey) {
+      var rc = colVuota.getBoundingClientRect();
+      if (Math.abs(e.clientX - (rc.left + rc.width / 2)) <= 20 && Math.abs(e.clientY - (rc.top + rc.height / 2)) <= 20) {
+        e.preventDefault();
+        e.stopPropagation();
+        var colId = colVuota.getAttribute('data-olo-tile-id');
+        if (colId) {
+          selectTile(colId);
+          post('olo:tile-click', { tileId: colId });
+          post('olo:add-tile-after', { tileId: colId });
+          return;
+        }
+      }
+    }
     var tileId = findTileId(bersaglio);
     if (tileId) {
       var additive = !!(e.ctrlKey || e.metaKey);
@@ -766,10 +782,34 @@
 
   function onContextMenu(e) {
     if (previewMode) return;
+    // mentre si scrive un testo resta il menu del browser (correttore, incolla senza formato)
+    if (e.target && e.target.closest && e.target.closest('[contenteditable="true"], input, textarea, select')) return;
+    // la barra della tile ha il suo ascoltatore (apre il menu della sua tile)
+    if (e.target && e.target.closest && e.target.closest('.olo-iframe-toolbar')) return;
     var tileId = findTileId(sottoLaFascia(e, true));
-    if (!tileId) return;
     e.preventDefault();
+    if (!tileId) {
+      // fuori dalle tile (pagina vuota, spazio fra le sezioni, intestazione e piè fuori da root): il menu della
+      // pagina, mai quello del browser
+      var zona = zoneOf(e.target) || 'body';
+      post('olo:canvas-contextmenu', { x: e.clientX, y: e.clientY, zone: zona, dopo: sezionePrima(e.clientY, zona) });
+      return;
+    }
     apriMenuRapido(tileId, e.clientX, e.clientY);
+  }
+
+  /** La sezione della pagina che sta sopra il punto cliccato (per inserire lì sotto), o null. */
+  function sezionePrima(y, zona) {
+    var zonaEl = zona === 'header' || zona === 'footer' ? document.querySelector(ZONE_SEL[zona]) : null;
+    var grid = zonaEl ? zonaEl.querySelector('.olo-frontend-grid')
+      : (root.querySelector('[data-olo-zone="body"] .olo-frontend-grid') || root.querySelector('.olo-frontend-grid'));
+    if (!grid) return null;
+    var sez = grid.querySelectorAll(':scope > [data-olo-tile-id]');
+    var trovata = null;
+    for (var i = 0; i < sez.length; i++) {
+      if (sez[i].getBoundingClientRect().top < y) trovata = sez[i].getAttribute('data-olo-tile-id');
+    }
+    return trovata;
   }
 
   function apriMenuRapido(tileId, x, y) {
@@ -2009,7 +2049,9 @@
 
   root.addEventListener('click', onClick, true);
   root.addEventListener('dblclick', onDblClick, true);
-  root.addEventListener('contextmenu', onContextMenu, true);
+  // Su document e non su root (1.4.1511): in modalità inline intestazione e piè stanno fuori da root, e lì il tasto
+  // destro apriva il menu del browser.
+  document.addEventListener('contextmenu', onContextMenu, true);
   root.addEventListener('mouseover', onMouseOver, true);
   root.addEventListener('mouseout', onMouseOut, true);
   // Edge-hotzone drag: pointerdown su una tile + movimento > 5px = drag.

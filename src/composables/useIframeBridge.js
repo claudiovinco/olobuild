@@ -388,6 +388,25 @@ export function useIframeBridge(iframeRef) {
 
   // ── Message handler ──
 
+  // «Apri il template» di intestazione o piè: l'id lo decide il builder (il template che qui si modifica), mai
+  // l'iframe. Stessa scheda: con modifiche non salvate il browser chiede conferma (beforeunload in App.vue).
+  function apriTemplateZona(zona) {
+    const zt = zona === 'footer' ? builderStore.footerTemplate
+      : (zona === 'header' ? builderStore.headerTemplate : null);
+    const zid = parseInt(zt && zt.id, 10) || 0;
+    if (builderStore.unifiedMode && zid > 0) {
+      // Il builder del template di zona offrirà «Torna a «…»» (utils/ritornoZona.js).
+      ricordaRitorno({
+        verso: zid,
+        url: window.location.href,
+        titolo: (builderStore.currentTemplate && builderStore.currentTemplate.title) || '',
+        zona,
+      });
+      window.location.href = 'admin.php?page=olobuilder-templates&template_id=' + zid;
+    }
+  }
+  window.__oloApriTemplateZona = apriTemplateZona;
+
   function onMessage(event) {
     // Solo dall'anteprima: finestra dell'iframe E origine ammessa. Un'altra
     // finestra (window.open, opener) o un sito esterno caricato nell'iframe non
@@ -405,25 +424,10 @@ export function useIframeBridge(iframeRef) {
         sendZoneInfo();
         break;
 
-      case 'olo:open-zone-template': {
-        // «Apri il template» del chip di zona. L'id lo decide il builder (il template
-        // che qui si modifica), mai l'iframe. Stessa scheda: con modifiche non
-        // salvate il browser chiede conferma (beforeunload in App.vue).
-        const zt = d.zone === 'footer' ? builderStore.footerTemplate
-          : (d.zone === 'header' ? builderStore.headerTemplate : null);
-        const zid = parseInt(zt && zt.id, 10) || 0;
-        if (builderStore.unifiedMode && zid > 0) {
-          // Il builder del template di zona offrirà «Torna a «…»» (utils/ritornoZona.js).
-          ricordaRitorno({
-            verso: zid,
-            url: window.location.href,
-            titolo: (builderStore.currentTemplate && builderStore.currentTemplate.title) || '',
-            zona: d.zone,
-          });
-          window.location.href = 'admin.php?page=olobuilder-templates&template_id=' + zid;
-        }
+      case 'olo:open-zone-template':
+        // «Apri il template» del chip di zona (e del menu del tasto destro su intestazione e piè).
+        apriTemplateZona(d.zone);
         break;
-      }
 
       case 'olo:chiudi-menu':
         builderStore._chiudiMenuRapido = Date.now();
@@ -442,6 +446,22 @@ export function useIframeBridge(iframeRef) {
         builderStore._chiudiMenuRapido = Date.now();
         builderStore.deselectTile();
         break;
+
+      case 'olo:canvas-contextmenu': {
+        // Tasto destro fuori dalle tile: il menu della pagina (aggiungi, incolla, libreria) al posto di quello del browser.
+        const iframe = iframeRef.value;
+        if (iframe) {
+          const rect = iframe.getBoundingClientRect();
+          const zoom = (builderStore.canvasZoom || 100) / 100;
+          builderStore._iframeContextMenu = {
+            tileId: null,
+            pagina: { zone: d.zone || 'body', dopo: d.dopo || null },
+            x: d.x * zoom + rect.left,
+            y: d.y * zoom + rect.top,
+          };
+        }
+        break;
+      }
 
       case 'olo:tile-contextmenu':
         if (d.tileId) {

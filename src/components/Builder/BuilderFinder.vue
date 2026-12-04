@@ -43,7 +43,7 @@
             </div>
 
             <div
-              v-if="allResults.length === 0 && query.length === 0"
+              v-if="allResults.length === 0 && query.length === 0 && !targetColumnId"
               class="mb-px-4 mb-py-6 mb-text-center mb-text-sm" style="color: #999"
             >
               {{ t('Scrivi il nome di una tile da aggiungere o già nel canvas') }}
@@ -52,7 +52,7 @@
             <!-- Sezione: Aggiungi elemento -->
             <template v-if="addResults.length > 0">
               <div class="finder-section-label mb-px-4 mb-py-1.5 mb-text-[10px] mb-font-semibold mb-uppercase mb-tracking-wider mb-border-b">
-                {{ t('Aggiungi una tile') }}
+                {{ query.length === 0 ? t('Le essenziali (scrivi per cercarle tutte)') : t('Aggiungi una tile') }}
               </div>
               <button
                 v-for="(item, idx) in addResults"
@@ -153,12 +153,15 @@ const availableElements = computed(() => {
       name: getElementDef(el.type)?.name || t(el.name || el.type),
       nomePhp: el.name || '',
       categoryLabel: t(paletteCategory(el.category).label),
+      categoria: el.category,
     }));
 });
 
 const addResults = computed(() => {
   const q = query.value.trim().toLowerCase();
-  if (!q) return [];
+  // Senza parole, inserendo in una colonna (il «+», «Aggiungi una tile qui»): le tile essenziali subito sotto il
+  // dito, nell'ordine della barra; prima la finestra restava vuota finché non si scriveva (1.4.1511).
+  if (!q) return targetColumnId.value ? availableElements.value.filter((el) => el.categoria === 'essential') : [];
 
   // Il nome cercato prima (18 nov 2026): si prendevano le prime otto tile nell'ordine della barra, così «Video»
   // proponeva «Video Playlist» e «Testo» lo Specimen variabile, e la tile col nome esatto poteva restare fuori.

@@ -9,74 +9,45 @@
     hanno controlli dedicati nel loro config → qui restano solo Altezza minima e Overflow.
   -->
   <div class="olo-laystack">
-    <!-- Larghezza piena (toggle + descrizione) -->
+    <!-- Larghezza piena: la spiegazione sta nella (i), mai in linea (1.4.1511) -->
     <div v-if="!isStructural" class="olo-ls-fullrow">
-      <div class="olo-ls-fulltext">
-        <span class="olo-ls-name">{{ t('Larghezza piena') }}</span>
-        <span class="olo-ls-desc">{{ t('Occupa tutta la larghezza disponibile') }}</span>
-      </div>
+      <span class="olo-ls-name">{{ t('Larghezza piena') }} <InfoTip :titolo="t('Larghezza piena')" :testo="t('Occupa tutta la larghezza disponibile')" /></span>
       <FieldToggle :modelValue="fullWidth" @update:modelValue="onFull($event)" />
     </div>
 
-    <!-- Larghezza / Larghezza massima (solo non strutturali) -->
-    <template v-if="!isStructural">
-      <div class="olo-ls-field">
-        <span class="olo-ls-lab">
-          {{ t('Larghezza') }}
-          <span v-if="bp !== 'desktop'" class="olo-ls-bp">{{ bpLabel }}</span>
-        </span>
-        <FieldDimension class="olo-ls-ctl" compact :modelValue="dim('tile_width')" :placeholder="t('auto')"
-          :aria-label="t('Larghezza')" @update:modelValue="onDim('tile_width', $event)" />
-      </div>
-
-      <div class="olo-ls-field">
-        <span class="olo-ls-lab">
-          {{ t('Larghezza massima') }}
-          <span v-if="bp !== 'desktop'" class="olo-ls-bp">{{ bpLabel }}</span>
-        </span>
-        <FieldDimension class="olo-ls-ctl" compact :modelValue="dim('tile_max_width')" :placeholder="t('nessuna')"
-          :aria-label="t('Larghezza massima')" @update:modelValue="onDim('tile_max_width', $event)" />
-      </div>
-    </template>
-
-    <!-- Altezza minima (tutti) -->
-    <div class="olo-ls-field">
-      <span class="olo-ls-lab">
-        {{ t('Altezza minima') }}
-        <span v-if="bp !== 'desktop'" class="olo-ls-bp">{{ bpLabel }}</span>
-      </span>
-      <FieldDimension class="olo-ls-ctl" compact :modelValue="dim('tile_min_height')" :placeholder="t('auto')"
-        :units="['px', 'vh', '%', 'em', 'rem']" :aria-label="t('Altezza minima')"
-        @update:modelValue="onDim('tile_min_height', $event)" />
-    </div>
-
-    <!-- Overflow (tutti) -->
-    <div class="olo-ls-field">
-      <span class="olo-ls-lab">{{ t('Overflow') }}</span>
-      <div class="olo-ls-selwrap">
-        <span class="olo-ls-selic" v-html="OVERFLOW_ICON[overflow] || OVERFLOW_ICON.visible"></span>
-        <FieldSelect
-          ui="dropdown"
-          class="olo-ls-sel"
-          :model-value="overflow"
-          :options="OVERFLOW_OPTIONS"
-          @update:model-value="onOverflow($event)"
-        />
-      </div>
-    </div>
-
-    <!-- Anteprima vincoli (solo non strutturali) -->
-    <div v-if="!isStructural" class="olo-ls-preview">
-      <div class="olo-ls-pv-head">
-        <span class="olo-ls-pv-title">{{ t('Anteprima vincoli') }}</span>
-        <span v-if="fullWidth" class="olo-ls-pv-badge">{{ t('Larghezza piena') }}</span>
-      </div>
-      <div class="olo-ls-pv-track">
-        <div class="olo-ls-pv-box" :style="pvBoxStyle">
-          <span class="olo-ls-pv-label">{{ constraintLabel }}</span>
+    <!-- Le misure in griglia, due per riga (1.4.1511: prima una per riga più un riquadro d'anteprima di 120 px) -->
+    <div class="olo-ls-grid">
+      <template v-if="!isStructural">
+        <label class="olo-ls-cell">
+          <span class="olo-ls-lab">{{ t('Larghezza') }}<span v-if="bp !== 'desktop'" class="olo-ls-bp">{{ bpLabel }}</span></span>
+          <FieldDimension compact :modelValue="dim('tile_width')" :placeholder="fullWidth ? '100%' : t('auto')"
+            :aria-label="t('Larghezza')" @update:modelValue="onDim('tile_width', $event)" />
+        </label>
+        <label class="olo-ls-cell">
+          <span class="olo-ls-lab">{{ t('Larghezza massima') }}<span v-if="bp !== 'desktop'" class="olo-ls-bp">{{ bpLabel }}</span></span>
+          <FieldDimension compact :modelValue="dim('tile_max_width')" :placeholder="t('nessuna')"
+            :aria-label="t('Larghezza massima')" @update:modelValue="onDim('tile_max_width', $event)" />
+        </label>
+      </template>
+      <label class="olo-ls-cell">
+        <span class="olo-ls-lab">{{ t('Altezza minima') }}<span v-if="bp !== 'desktop'" class="olo-ls-bp">{{ bpLabel }}</span></span>
+        <FieldDimension compact :modelValue="dim('tile_min_height')" :placeholder="t('auto')"
+          :units="['px', 'vh', '%', 'em', 'rem']" :aria-label="t('Altezza minima')"
+          @update:modelValue="onDim('tile_min_height', $event)" />
+      </label>
+      <div class="olo-ls-cell">
+        <span class="olo-ls-lab">{{ t('Overflow') }}</span>
+        <div class="olo-ls-selwrap">
+          <span class="olo-ls-selic" v-html="OVERFLOW_ICON[overflow] || OVERFLOW_ICON.visible"></span>
+          <FieldSelect
+            ui="dropdown"
+            class="olo-ls-sel"
+            :model-value="overflow"
+            :options="OVERFLOW_OPTIONS"
+            @update:model-value="onOverflow($event)"
+          />
         </div>
       </div>
-      <div class="olo-ls-pv-foot">{{ footLabel }}</div>
     </div>
   </div>
 </template>
@@ -86,6 +57,7 @@ import { ref, computed, watch } from 'vue';
 import FieldToggle from '../fields/FieldToggle.vue';
 import FieldDimension from '../fields/FieldDimension.vue';
 import FieldSelect from '../fields/FieldSelect.vue';
+import InfoTip from '../InfoTip.vue';
 
 // Label RAW: FieldSelect applica t() internamente. Value INVARIATI.
 const OVERFLOW_OPTIONS = [
@@ -151,28 +123,6 @@ function onOverflow(v) {
   emit('update', { type: 'main', key: 'overflow', value: v });
 }
 
-// ── Anteprima vincoli ──
-const constraintLabel = computed(() => {
-  const maxw = dim('tile_max_width');
-  if (maxw) return t('max') + ' ' + maxw;
-  const w = dim('tile_width');
-  if (w) return w;
-  return fullWidth.value ? '100%' : t('auto');
-});
-const footLabel = computed(() => {
-  const h = dim('tile_min_height');
-  const center = fullWidth.value || dim('tile_max_width') ? t('contenuto centrato') : t('contenuto a sinistra');
-  return center + ' · ' + t('altezza') + ' ' + (h ? '≥ ' + h : t('auto'));
-});
-// Larghezza visiva del box interno: vincolato (max-width) → 58%, larghezza fissa → ~70%, pieno → 100%.
-const pvBoxStyle = computed(() => {
-  const maxw = dim('tile_max_width');
-  const w = dim('tile_width');
-  let width = '100%';
-  if (maxw) width = '58%';
-  else if (w) width = w.endsWith('%') ? w : '70%';
-  return { width };
-});
 </script>
 
 <style scoped>
@@ -189,30 +139,25 @@ const pvBoxStyle = computed(() => {
   justify-content: space-between;
   gap: 12px;
 }
-.olo-ls-fulltext {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
 .olo-ls-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 12px;
   font-weight: 500;
   color: #6b7280;
 }
-.olo-ls-desc {
-  font-size: 11px;
-  color: #b0b6bf;
-  line-height: 1.3;
-}
 
-/* campo dimensionale / overflow — etichetta a sinistra, controllo a destra:
-   la stessa riga compatta del resto dell'inspector (.olo-field-inline). */
-.olo-ls-field {
+/* misure due per riga: etichetta piccola sopra, controllo a tutta cella */
+.olo-ls-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 10px;
+}
+.olo-ls-cell {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  flex-direction: column;
+  gap: 4px;
   min-width: 0;
 }
 .olo-ls-lab {
@@ -220,11 +165,13 @@ const pvBoxStyle = computed(() => {
   align-items: center;
   gap: 6px;
   min-width: 0;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
   color: #6b7280;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.olo-ls-ctl { flex: 0 0 124px; }
 .olo-ls-bp {
   font-size: 10px;
   font-weight: 700;
@@ -238,7 +185,6 @@ const pvBoxStyle = computed(() => {
   position: relative;
   display: flex;
   align-items: center;
-  flex: 0 0 148px;
   height: 30px;
   border: 1px solid #e5e7eb;
   border-radius: 7px;
@@ -274,67 +220,4 @@ const pvBoxStyle = computed(() => {
   font-size: 12px;
 }
 
-/* Anteprima vincoli */
-.olo-ls-preview {
-  margin-top: 2px;
-  border: 1px solid #eef0f3;
-  border-radius: 10px;
-  background: #f9fafb;
-  padding: 10px;
-}
-.olo-ls-pv-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 8px;
-}
-.olo-ls-pv-title {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #9ca3af;
-}
-.olo-ls-pv-badge {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: var(--olo-ui-accent, #e8622a);
-  border: 1px solid color-mix(in srgb, var(--olo-ui-accent, #e8622a) 40%, #fff);
-  background: color-mix(in srgb, var(--olo-ui-accent, #e8622a) 8%, #fff);
-  border-radius: 999px;
-  padding: 3px 9px;
-}
-.olo-ls-pv-track {
-  display: flex;
-  justify-content: center;
-  border-radius: 8px;
-  background-image: repeating-linear-gradient(45deg, #eef0f3 0 6px, transparent 6px 12px);
-  border: 1px solid #eef0f3;
-  padding: 9px 8px;
-}
-.olo-ls-pv-box {
-  min-width: 90px;
-  height: 34px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1.5px dashed var(--olo-ui-accent, #e8622a);
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--olo-ui-accent, #e8622a) 5%, #fff);
-  transition: width 0.2s ease;
-}
-.olo-ls-pv-label {
-  font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--olo-ui-accent, #e8622a);
-}
-.olo-ls-pv-foot {
-  margin-top: 7px;
-  text-align: center;
-  font-size: 11px;
-  color: #9ca3af;
-}
 </style>
