@@ -62766,3 +62766,7 @@ msgstr "1 Termin"
 #: 1.4.1514
 msgid "il %s"
 msgstr "am %s"
+
+#: 1.4.1515
+msgid "Con i numeri, alto e basso contano sotto i 20 px (righe compatte); da 20 in su il margine cresce da solo con lo schermo, da 20 a 32 px."
+msgstr "Mit Nummern zählen oben und unten unter 20 px (kompakte Zeilen); ab 20 wächst der Abstand von selbst mit dem Bildschirm, von 20 bis 32 px."

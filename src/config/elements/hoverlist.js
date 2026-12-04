@@ -181,11 +181,11 @@ export default {
     { type: 'typography', label: t('Descrizione'), responsiveKeys: [], keys: { size: 'desc_size' }, sizeMin: 10, sizeMax: 24, condition: { field: 'lead_mode', value: 'number' } },
 
     { type: 'separator', label: t('Righe') },
-    // Nel layout numerato l'altezza della riga segue la scala fluida del blueprint
-    // (clamp 20-32px): il controllo resta nascosto lì invece di fingere di agire.
+    // Nel layout numerato l'altezza della riga segue la scala fluida del blueprint (clamp 20-32px); dalla 1.4.1515
+    // sotto i 20 px conta il valore scelto (righe compatte), quindi il controllo si vede anche lì, con la spiegazione.
     { key: 'row_padding', label: t('Padding riga'), type: 'spacing', min: 0, max: 80,
       legacyKeys: { y: 'row_padding_y' },
-      condition: { field: 'lead_mode', value: 'swatch' } },
+      description: t('Con i numeri, alto e basso contano sotto i 20 px (righe compatte); da 20 in su il margine cresce da solo con lo schermo, da 20 a 32 px.') },
     withHover({ key: 'row_indent', label: t('Rientro riga'), type: 'range', unit: 'px', min: 0, max: 60, step: 2,
       placeholder: t('auto') },
       { hoverKey: 'hover_indent', hoverDurationKey: 'hover_indent_duration', defaultDuration: 250 }),

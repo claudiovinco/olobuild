@@ -558,6 +558,8 @@ class Olobuild_Spettacoli {
             [ 'key' => 'giorno',         'label' => 'Giorno del mese',               'type' => 'text' ],
             [ 'key' => 'mese',           'label' => 'Mese',                          'type' => 'text' ],
             [ 'key' => 'giorno_ora',     'label' => 'Giorno della settimana e ora',  'type' => 'text' ],
+            // L'anno dello spettacolo (1.4.1515): «La stagione {spettacolo:anno}» nella sua pagina.
+            [ 'key' => 'anno',           'label' => 'Anno',                          'type' => 'text' ],
             [ 'key' => 'ora',            'label' => 'Ora',                           'type' => 'text' ],
             [ 'key' => 'orari',          'label' => 'Orari',                         'type' => 'text' ],
             [ 'key' => 'luogo',          'label' => 'Luogo',                         'type' => 'text' ],
@@ -740,6 +742,8 @@ class Olobuild_Spettacoli {
                 return null !== $ts ? self::a_parole( 'j M', $ts ) : '';
             case 'giorno':
                 return null !== $ts ? wp_date( 'j', $ts ) : '';
+            case 'anno':
+                return null !== $ts ? wp_date( 'Y', $ts ) : '';
             case 'mese':
                 return null !== $ts ? self::a_parole( 'F', $ts ) : '';
             case 'giorno_ora':

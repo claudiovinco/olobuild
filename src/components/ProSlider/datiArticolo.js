@@ -26,6 +26,7 @@ export const DATI_SPETTACOLO = [
   { token: '{spettacolo:giorno}', label: 'Giorno del mese' },
   { token: '{spettacolo:mese}', label: 'Mese' },
   { token: '{spettacolo:giorno_ora}', label: 'Giorno della settimana e ora' },
+  { token: '{spettacolo:anno}', label: 'Anno' },
   { token: '{spettacolo:quando}', label: 'Date e orari' },
   { token: '{spettacolo:luogo}', label: 'Luogo' },
   { token: '{spettacolo:genere}', label: 'Genere' },
