@@ -518,7 +518,7 @@ const { segnapostoEsempio } = useDynamicContent();
 watch(() => (contenutiAttivi.value ? JSON.stringify(data.contenuti) : ''), async (q) => {
   esempioArticolo.value = q ? await segnapostoEsempio(data.contenuti) : null;
 }, { immediate: true });
-provide(CHIAVE_CONTENUTI, { attivi: contenutiAttivi, modello: slideModello, esempio: esempioArticolo });
+provide(CHIAVE_CONTENUTI, { attivi: contenutiAttivi, modello: slideModello, esempio: esempioArticolo, tipo: computed(() => String(data.contenuti?.post_type || 'post')) });
 const selectedLayerId = ref(null);
 const editingLayerId = ref(null);
 // Il percorso del livello scelto (1.4.1473): disegno coi clic sulla tela e prova

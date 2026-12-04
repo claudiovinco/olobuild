@@ -62690,3 +62690,23 @@ msgstr "Détacher le global"
 
 msgid "Le essenziali (scrivi per cercarle tutte)"
 msgstr "Les essentielles (tapez pour toutes les chercher)"
+
+#: 1.4.1513
+msgid "Solo quelli in arrivo"
+msgstr "Seulement à venir"
+
+#: 1.4.1513
+msgid "Gli spettacoli che non sono ancora finiti, dal più vicino: con 1 elemento è il prossimo spettacolo. Quando va in scena, il suo posto lo prende da solo quello dopo."
+msgstr "Les spectacles qui ne sont pas encore terminés, du plus proche : avec 1 élément, c’est le prochain spectacle. Une fois joué, le suivant prend sa place tout seul."
+
+#: 1.4.1513
+msgid "Uno spettacolo resta finché dura: fino alla fine della giornata se ha la data di fine, se no tre ore dopo l’inizio (o la sua durata)."
+msgstr "Un spectacle reste tant qu’il dure : jusqu’à la fin de la journée s’il a une date de fin, sinon trois heures après le début (ou sa durée)."
+
+#: 1.4.1513
+msgid "Giorno del mese"
+msgstr "Jour du mois"
+
+#: 1.4.1513
+msgid "Giorno della settimana e ora"
+msgstr "Jour de la semaine et heure"

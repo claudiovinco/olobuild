@@ -431,6 +431,56 @@ class Olobuild_Spettacoli {
         return $voci;
     }
 
+    /**
+     * Gli spettacoli pubblicati non ancora finiti, dal più vicino (1.4.1513: «Solo quelli in arrivo» della Sorgente
+     * dinamica, per esempio la slide del prossimo spettacolo nel Pro Slider). La fine si conta come nel Cartellone:
+     * l'ultimo giorno della tenitura a fine giornata, o l'inizio più la durata (3 ore se non c'è). La pagina in cache
+     * scade quando il primo di quelli trovati finisce, perché lì l'elenco cambia; uno spettacolo salvato la svuota già.
+     *
+     * @param int $quanti Quanti al massimo.
+     * @return WP_Post[]
+     */
+    public static function in_arrivo( $quanti ) {
+        $quanti = max( 1, (int) $quanti );
+        // In SQL una prima scrematura larga (da ieri: uno spettacolo di ieri sera può finire dopo mezzanotte), poi l'ora vera.
+        $q = new WP_Query( [
+            'post_type'      => self::TIPO,
+            'post_status'    => 'publish',
+            'posts_per_page' => 200,
+            'no_found_rows'  => true,
+            'meta_query'     => [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- solo gli spettacoli di oggi in poi, volume limitato
+                'relation' => 'OR',
+                [ 'key' => self::META . 'data', 'value' => wp_date( 'Y-m-d', time() - DAY_IN_SECONDS ), 'compare' => '>=' ],
+                [ 'key' => self::META . 'data_fine', 'value' => wp_date( 'Y-m-d' ), 'compare' => '>=' ],
+            ],
+        ] );
+        $adesso = time();
+        $lista  = [];
+        foreach ( $q->posts as $p ) {
+            $m  = self::valori( $p->ID );
+            $ts = self::istante( $m['data'], $m['ora'] );
+            if ( null === $ts ) {
+                continue;
+            }
+            $fine_d = self::istante( $m['data_fine'], '23:59' );
+            $durata = class_exists( 'Olobuild_Cartellone_Tile' ) ? Olobuild_Cartellone_Tile::minuti( $m['durata'] ) : 0;
+            $fine   = ( null !== $fine_d && $fine_d > $ts ) ? $fine_d : $ts + 60 * ( $durata > 0 ? $durata : 180 );
+            if ( $fine >= $adesso ) {
+                $lista[] = [ 'p' => $p, 'ts' => $ts, 'fine' => $fine ];
+            }
+        }
+        usort( $lista, static function ( $a, $b ) {
+            return [ $a['ts'], $a['p']->ID ] <=> [ $b['ts'], $b['p']->ID ];
+        } );
+        $lista = array_slice( $lista, 0, $quanti );
+        if ( $lista && class_exists( 'Olobuild_FullPage_Cache' ) ) {
+            Olobuild_FullPage_Cache::scade_alle( min( array_column( $lista, 'fine' ) ), 'spettacoli in arrivo' );
+        }
+        $q->posts = array_column( $lista, 'p' );
+        update_post_thumbnail_cache( $q ); // le foto in evidenza dei soli trovati, in una lettura
+        return $q->posts;
+    }
+
     /* ── Campi dinamici (sorgente «Spettacolo»: fulmine e segnaposto {spettacolo:campo}) ── */
 
     /** I campi offerti dal fulmine. Nomi in italiano come le altre sorgenti: li traduce l'inspector. */
@@ -444,6 +494,10 @@ class Olobuild_Spettacoli {
             [ 'key' => 'quando',         'label' => 'Date e orari',                  'type' => 'text' ],
             [ 'key' => 'data_lunga',     'label' => 'Data a parole',                 'type' => 'text' ],
             [ 'key' => 'data_breve',     'label' => 'Data breve',                    'type' => 'text' ],
+            // Le parti della data, per un foglio di calendario (1.4.1513): «6», «dicembre», «domenica · ore 14:30».
+            [ 'key' => 'giorno',         'label' => 'Giorno del mese',               'type' => 'text' ],
+            [ 'key' => 'mese',           'label' => 'Mese',                          'type' => 'text' ],
+            [ 'key' => 'giorno_ora',     'label' => 'Giorno della settimana e ora',  'type' => 'text' ],
             [ 'key' => 'ora',            'label' => 'Ora',                           'type' => 'text' ],
             [ 'key' => 'orari',          'label' => 'Orari',                         'type' => 'text' ],
             [ 'key' => 'luogo',          'label' => 'Luogo',                         'type' => 'text' ],
@@ -624,6 +678,17 @@ class Olobuild_Spettacoli {
                 return null !== $ts ? self::a_parole( 'l j F Y', $ts ) : '';
             case 'data_breve':
                 return null !== $ts ? self::a_parole( 'j M', $ts ) : '';
+            case 'giorno':
+                return null !== $ts ? wp_date( 'j', $ts ) : '';
+            case 'mese':
+                return null !== $ts ? self::a_parole( 'F', $ts ) : '';
+            case 'giorno_ora':
+                if ( null === $ts ) {
+                    return '';
+                }
+                $ora = trim( (string) ( $v['ora'] ?? '' ) );
+                /* translators: %s: time */
+                return self::unisci( [ self::a_parole( 'l', $ts ), '' !== $ora ? sprintf( __( 'ore %s', 'olobuilder' ), $ora ) : '' ] );
             case 'stato':
                 return $stati[ $stato ] ?? '';
             case 'ingresso':

@@ -62603,3 +62603,23 @@ msgstr "Desvincular global"
 
 msgid "Le essenziali (scrivi per cercarle tutte)"
 msgstr "Las esenciales (escribe para buscarlas todas)"
+
+#: 1.4.1513
+msgid "Solo quelli in arrivo"
+msgstr "Solo los próximos"
+
+#: 1.4.1513
+msgid "Gli spettacoli che non sono ancora finiti, dal più vicino: con 1 elemento è il prossimo spettacolo. Quando va in scena, il suo posto lo prende da solo quello dopo."
+msgstr "Los espectáculos que aún no han terminado, del más cercano: con 1 elemento es el próximo espectáculo. Cuando sube al escenario, su lugar lo ocupa solo el siguiente."
+
+#: 1.4.1513
+msgid "Uno spettacolo resta finché dura: fino alla fine della giornata se ha la data di fine, se no tre ore dopo l’inizio (o la sua durata)."
+msgstr "Un espectáculo se queda mientras dura: hasta el final del día si tiene fecha de fin, si no tres horas después del inicio (o su duración)."
+
+#: 1.4.1513
+msgid "Giorno del mese"
+msgstr "Día del mes"
+
+#: 1.4.1513
+msgid "Giorno della settimana e ora"
+msgstr "Día de la semana y hora"
