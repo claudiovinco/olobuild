@@ -62710,3 +62710,23 @@ msgstr "Jour du mois"
 #: 1.4.1513
 msgid "Giorno della settimana e ora"
 msgstr "Jour de la semaine et heure"
+
+#: 1.4.1514
+msgid "Anno della stagione"
+msgstr "Année de la saison"
+
+#: 1.4.1514
+msgid "Appuntamenti della stagione"
+msgstr "Rendez-vous de la saison"
+
+#: 1.4.1514
+msgid "Periodo della stagione"
+msgstr "Période de la saison"
+
+#: 1.4.1514
+msgid "1 appuntamento"
+msgstr "1 rendez-vous"
+
+#: 1.4.1514
+msgid "il %s"
+msgstr "le %s"

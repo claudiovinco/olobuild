@@ -481,6 +481,66 @@ class Olobuild_Spettacoli {
         return $q->posts;
     }
 
+    /** @var array|null I numeri della stagione per questa richiesta (stagione()). */
+    private static $stagione = null;
+
+    /**
+     * I numeri della stagione, per i campi dinamici {{stagione_anno}}, {{stagione_appuntamenti}} e {{stagione_periodo}}
+     * dell'editor di testo (1.4.1514): «2026», «18 appuntamenti», «dal 18 luglio all’11 dicembre». La stagione è l'anno
+     * del prossimo spettacolo; finiti quelli dell'anno, resta l'anno dell'ultimo andato in scena finché non se ne
+     * aggiunge uno nuovo. Contano gli spettacoli pubblicati con la data in quell'anno. La pagina in cache scade col
+     * prossimo spettacolo (in_arrivo()), e uno spettacolo salvato la svuota.
+     *
+     * @param string $campo anno | appuntamenti | periodo
+     * @return string '' senza spettacoli.
+     */
+    public static function stagione( $campo ) {
+        if ( null === self::$stagione ) {
+            self::$stagione = [ 'anno' => '', 'appuntamenti' => '', 'periodo' => '' ];
+            $date  = [];
+            $prossimo = self::in_arrivo( 1 );
+            foreach ( self::voci() as $v ) {
+                if ( self::data_valida( $v['data'] ) ) {
+                    $date[] = [ $v['data'], self::data_valida( $v['data_fine'] ) && $v['data_fine'] > $v['data'] ? $v['data_fine'] : $v['data'] ];
+                }
+            }
+            if ( $date ) {
+                if ( $prossimo ) {
+                    $anno = substr( (string) get_post_meta( $prossimo[0]->ID, self::META . 'data', true ), 0, 4 );
+                } else {
+                    $oggi  = wp_date( 'Y-m-d' );
+                    $prima = array_filter( array_column( $date, 0 ), static function ( $d ) use ( $oggi ) {
+                        return $d <= $oggi;
+                    } );
+                    $anno  = substr( $prima ? max( $prima ) : min( array_column( $date, 0 ) ), 0, 4 );
+                }
+                $dell_anno = array_values( array_filter( $date, static function ( $d ) use ( $anno ) {
+                    return 0 === strpos( $d[0], $anno . '-' );
+                } ) );
+                $n = count( $dell_anno );
+                if ( $n ) {
+                    $da = self::istante( min( array_column( $dell_anno, 0 ) ), '12:00' );
+                    $a  = self::istante( max( array_column( $dell_anno, 1 ) ), '12:00' );
+                    // giorno e mese restano sulla stessa riga («all’11 / dicembre» andava a capo)
+                    $unito = static function ( $t ) {
+                        return str_replace( ' ', "\u{00A0}", $t );
+                    };
+                    self::$stagione = [
+                        'anno'         => $anno,
+                        /* translators: %d: number of shows (2 or more) */
+                        'appuntamenti' => 1 === $n ? __( '1 appuntamento', 'olobuilder' ) : sprintf( __( '%d appuntamenti', 'olobuilder' ), $n ),
+                        'periodo'      => wp_date( 'Y-m-d', $da ) === wp_date( 'Y-m-d', $a )
+                            /* translators: %s: day and month */
+                            ? sprintf( __( 'il %s', 'olobuilder' ), $unito( self::a_parole( 'j F', $da ) ) )
+                            /* translators: 1: first day, 2: last day */
+                            : self::elidi( sprintf( __( 'dal %1$s al %2$s', 'olobuilder' ), $unito( self::a_parole( wp_date( 'm', $da ) === wp_date( 'm', $a ) ? 'j' : 'j F', $da ) ), $unito( self::a_parole( 'j F', $a ) ) ) ),
+                    ];
+                }
+            }
+        }
+        return (string) ( self::$stagione[ $campo ] ?? '' );
+    }
+
     /* ── Campi dinamici (sorgente «Spettacolo»: fulmine e segnaposto {spettacolo:campo}) ── */
 
     /** I campi offerti dal fulmine. Nomi in italiano come le altre sorgenti: li traduce l'inspector. */

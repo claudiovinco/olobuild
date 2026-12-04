@@ -49,6 +49,13 @@ class Olobuild_Tile_Utils {
             $replacements['{{page_url}}']     = '';
         }
 
+        // I numeri della stagione degli Spettacoli (1.4.1514), letti solo se il testo li usa.
+        if ( false !== strpos( $text, '{{stagione_' ) ) {
+            foreach ( [ 'anno', 'appuntamenti', 'periodo' ] as $k ) {
+                $replacements[ '{{stagione_' . $k . '}}' ] = class_exists( 'Olobuild_Spettacoli' ) ? esc_html( Olobuild_Spettacoli::stagione( $k ) ) : '';
+            }
+        }
+
         return strtr( $text, $replacements );
     }
 

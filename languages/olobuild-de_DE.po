@@ -62746,3 +62746,23 @@ msgstr "Tag des Monats"
 #: 1.4.1513
 msgid "Giorno della settimana e ora"
 msgstr "Wochentag und Uhrzeit"
+
+#: 1.4.1514
+msgid "Anno della stagione"
+msgstr "Jahr der Saison"
+
+#: 1.4.1514
+msgid "Appuntamenti della stagione"
+msgstr "Termine der Saison"
+
+#: 1.4.1514
+msgid "Periodo della stagione"
+msgstr "Zeitraum der Saison"
+
+#: 1.4.1514
+msgid "1 appuntamento"
+msgstr "1 Termin"
+
+#: 1.4.1514
+msgid "il %s"
+msgstr "am %s"
