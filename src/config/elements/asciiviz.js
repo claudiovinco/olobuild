@@ -69,7 +69,7 @@ export default {
     track_label: t('Ora in onda'),
     track_name: t('La playlist del mattino'),
     listeners_count: 312,
-    bg_color: 'var(--olo-color-light, #ffffff)',
+    bg_color: 'var(--olo-color-background, #ffffff)', // segue il tema come il testo (5/12/2026)
     glow: 0,
     cols: 128,
     rows: 6,

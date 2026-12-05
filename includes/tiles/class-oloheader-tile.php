@@ -289,7 +289,7 @@ class Olobuild_OloHeader_Tile extends Olobuild_Tile_Base {
         <style>
         /* === OLOtheme Site Header (oloheader) — scope .<?php echo $uid; ?> === */
         .<?php echo $uid; ?>{
-          --sh-ink:#1F2330; --sh-ink-2:<?php echo $text; ?>; --sh-ink-3:#8B91A1;
+          --sh-ink:var(--olo-color-text, #1F2330); --sh-ink-2:<?php echo $text; ?>; --sh-ink-3:var(--olo-color-text-muted, #8B91A1);
           --sh-line:#E2E5EC; --sh-line-2:#F0F2F6;
           --sh-paper:#FAFAF7; --sh-paper-2:<?php echo $bg; ?>;
           --sh-navy:#1B2A4E; --sh-navy-2:#0F1A33;

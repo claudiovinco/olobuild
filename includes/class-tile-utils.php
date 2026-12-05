@@ -454,6 +454,58 @@ class Olobuild_Tile_Utils {
      * della Palette, quello che si legge meglio. Prima restava il testo di sempre: chiaro su un
      * hover giallo, bianco su un hover quasi bianco (1,05:1).
      */
+    /**
+     * Il prodotto da mostrare nel builder quando la pagina non è la scheda di un prodotto (5/12/2026): l'ultimo
+     * pubblicato (in offerta, se chiesto e se ce n'è uno). Le tile della scheda prodotto appena trascinate in una
+     * pagina mostravano solo «Nessun prodotto disponibile in questo contesto»; ora mostrano com'è fatta la tile. Solo
+     * nel canvas: il visitatore continua a non vedere niente.
+     */
+    /**
+     * Il menu da mostrare nel builder quando la tile non ne ha ancora uno (5/12/2026): quello assegnato a una posizione
+     * del tema, se no il primo menu del sito; 0 se il sito non ne ha. Menu Nav e Mega Menu appena trascinati
+     * mostravano solo «Scegli un menu»; ora mostrano com'è fatta la tile. Il menu scelto resta da scegliere: sul sito,
+     * finché non lo si sceglie, vale quello di prima.
+     */
+    public static function menu_di_prova() {
+        static $id = null;
+        if ( null !== $id ) {
+            return $id;
+        }
+        $id = 0;
+        foreach ( (array) get_nav_menu_locations() as $menu ) {
+            if ( $menu && wp_get_nav_menu_object( $menu ) ) {
+                $id = (int) $menu;
+                return $id;
+            }
+        }
+        $menus = wp_get_nav_menus( [ 'orderby' => 'name' ] );
+        if ( $menus ) {
+            $id = (int) $menus[0]->term_id;
+        }
+        return $id;
+    }
+
+    public static function prodotto_di_prova( $in_offerta = false ) {
+        static $cache = [];
+        if ( ! function_exists( 'wc_get_products' ) ) {
+            return null;
+        }
+        $k = $in_offerta ? 'offerta' : 'ultimo';
+        if ( array_key_exists( $k, $cache ) ) {
+            return $cache[ $k ];
+        }
+        $args = [ 'limit' => 1, 'status' => 'publish', 'orderby' => 'date', 'order' => 'DESC' ];
+        if ( $in_offerta && function_exists( 'wc_get_product_ids_on_sale' ) ) {
+            $ids = array_map( 'absint', (array) wc_get_product_ids_on_sale() );
+            if ( $ids ) {
+                $args['include'] = $ids;
+            }
+        }
+        $trovati      = wc_get_products( $args );
+        $cache[ $k ] = $trovati ? $trovati[0] : null;
+        return $cache[ $k ];
+    }
+
     public static function testo_su_fondo( $fondo, $testo ) {
         $lf = self::luminanza( $fondo );
         if ( null === $lf ) {

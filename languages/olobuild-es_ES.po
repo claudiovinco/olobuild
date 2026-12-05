@@ -62647,3 +62647,21 @@ msgstr "el %s"
 #: 1.4.1515
 msgid "Con i numeri, alto e basso contano sotto i 20 px (righe compatte); da 20 in su il margine cresce da solo con lo schermo, da 20 a 32 px."
 msgstr "Con números, arriba y abajo cuentan por debajo de 20 px (filas compactas); desde 20 el margen crece solo con la pantalla, de 20 a 32 px."
+
+msgid "A scorrimento"
+msgstr "Desplazable"
+
+msgid "Nel mosaico le card con «Cella alta» o «Cella larga» occupano due righe o due colonne; l’altezza diventa quella di una riga. A scorrimento le card stanno in fila e si scorrono con le frecce, i puntini o il dito (prima era la tile Overlay Slider)."
+msgstr "En el mosaico, las tarjetas con «Celda alta» o «Celda ancha» ocupan dos filas o dos columnas; la altura pasa a ser la de una fila. En desplazamiento, las tarjetas están en fila y se desplazan con las flechas, los puntos o el dedo (antes era el tile Overlay Slider)."
+
+msgid "Card precedenti"
+msgstr "Tarjetas anteriores"
+
+msgid "Card successive"
+msgstr "Tarjetas siguientes"
+
+msgid "Scegli le card"
+msgstr "Elegir las tarjetas"
+
+msgid "Spring, un cortometraggio di Blender Studio: al suo posto metti il tuo video."
+msgstr "Spring, un cortometraje de Blender Studio: pon tu vídeo en su lugar."

@@ -147,6 +147,10 @@ class Olobuild_MatchFixtures_Tile extends Olobuild_Tile_Base {
                 // del tema, non il verde e il bordeaux fissi del blueprint.
                 $hbg = $this->safe_color_css( $it['home_crest_bg'] ?? '' ) ?: 'var(--olo-color-primary, #e1474f)';
                 $abg = $this->safe_color_css( $it['away_crest_bg'] ?? '' ) ?: 'var(--olo-color-secondary, #16263d)';
+                // Le sigle si leggono sul loro stemma: se il colore delle sigle non basta, il chiaro o lo scuro della Palette.
+                $crest_txt = $this->safe_color_css( $s['crest_text_color'] ?? '' ) ?: 'var(--olo-color-light, #ffffff)';
+                $htx       = Olobuild_Tile_Utils::testo_su_fondo( $hbg, $crest_txt );
+                $atx       = Olobuild_Tile_Utils::testo_su_fondo( $abg, $crest_txt );
             ?>
                 <article class="omf-fix">
                     <div class="omf-top">
@@ -154,9 +158,9 @@ class Olobuild_MatchFixtures_Tile extends Olobuild_Tile_Base {
                         <div class="omf-league"><span class="omf-badge"><?php echo ( '' !== trim( (string) ( $it['league_icon'] ?? '' ) ) ) ? $this->render_icon_html( $it['league_icon'], 0.7 ) : $shield; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- render_icon_html() (esc_attr()'d name, sanitized custom SVG or bundled Lucide SVG) or the static SVG defined above ?></span><span><?php echo esc_html( $it['league'] ?? '' ); ?><?php if ( ! empty( $it['matchday'] ) ) : ?><br><?php echo esc_html( $it['matchday'] ); ?><?php endif; ?></span></div>
                     </div>
                     <div class="omf-teams">
-                        <div class="omf-side"><span class="omf-crest" style="background:<?php echo $hbg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- validated via the safe_color_css() whitelist above ?>"><?php echo esc_html( $it['home_crest'] ?? '' ); ?></span><span class="omf-nm"><?php echo esc_html( $it['home_name'] ?? '' ); ?></span></div>
+                        <div class="omf-side"><span class="omf-crest" style="background:<?php echo $hbg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- validated via the safe_color_css() whitelist above ?>;<?php echo $htx ? 'color:' . esc_attr( $htx ) : ''; ?>"><?php echo esc_html( $it['home_crest'] ?? '' ); ?></span><span class="omf-nm"><?php echo esc_html( $it['home_name'] ?? '' ); ?></span></div>
                         <div class="omf-score<?php echo $score === '' ? ' omf-vs' : ''; ?>"><?php echo $score === '' ? 'vs' : esc_html( $score ); ?></div>
-                        <div class="omf-side"><span class="omf-crest" style="background:<?php echo $abg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- validated via the safe_color_css() whitelist above ?>"><?php echo esc_html( $it['away_crest'] ?? '' ); ?></span><span class="omf-nm"><?php echo esc_html( $it['away_name'] ?? '' ); ?></span></div>
+                        <div class="omf-side"><span class="omf-crest" style="background:<?php echo $abg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- validated via the safe_color_css() whitelist above ?>;<?php echo $atx ? 'color:' . esc_attr( $atx ) : ''; ?>"><?php echo esc_html( $it['away_crest'] ?? '' ); ?></span><span class="omf-nm"><?php echo esc_html( $it['away_name'] ?? '' ); ?></span></div>
                     </div>
                     <?php if ( ! empty( $it['venue'] ) ) : ?><div class="omf-venue"><?php echo $pin; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static hardcoded SVG markup defined above ?><?php echo esc_html( $it['venue'] ); ?></div><?php endif; ?>
                 </article>

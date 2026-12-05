@@ -146,7 +146,7 @@ export default {
   partenza: {
     brand_logo: logoDelSito() || LOGO('olotheme-orizz.png'), // il logo del sito, se c'è
     bar_sticky: false,
-    bar_bg: 'var(--olo-color-light, #ffffff)',
+    bar_bg: 'var(--olo-color-background, #ffffff)', // segue il tema come il testo (5/12/2026)
     bar_text: 'var(--olo-color-text, #5A6076)',
     bar_text_hover: 'var(--olo-color-primary, #1F2330)',
     accent_color: 'var(--olo-color-primary)',
@@ -164,7 +164,7 @@ export default {
     rail_cta1_url: '/servizi/',
     rail_cta2_label: t('Richiedi un preventivo'),
     rail_cta2_url: '/preventivo/',
-    rail_bg: 'color-mix(in srgb, var(--olo-color-primary) 7%, var(--olo-color-light, #ffffff))',
+    rail_bg: 'color-mix(in srgb, var(--olo-color-primary) 7%, var(--olo-color-background, #ffffff))',
     mega_products: [
       { group: t('Per le aziende'), logo: '', name: t('Consulenza'), desc: t('Analisi e piano su misura'), url: '/servizi/consulenza/', soon: false },
       { group: t('Per le aziende'), logo: '', name: t('Progettazione'), desc: t('Dall\'idea al progetto esecutivo'), url: '/servizi/progettazione/', soon: false },

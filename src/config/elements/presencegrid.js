@@ -108,7 +108,9 @@ export default {
     name_prefix: '',
     online_label: t('Disponibile'),
     offline_label: t('Assente'),
-    card_bg: 'var(--olo-color-light, #ffffff)',
+    // Vuoto = la superficie del tema (il PHP), che segue il tema come il testo: col «light» fisso, in un tema scuro
+    // le schede restavano bianche con i nomi nel colore chiaro del testo, illeggibili (5/12/2026).
+    card_bg: '',
     card_color: 'var(--olo-color-text)',
     role_color: 'var(--olo-color-text-muted)',
     offline_color: 'var(--olo-color-text-muted)',

@@ -296,6 +296,9 @@ class Olobuild_MegaMenu_Tile extends Olobuild_Tile_Base {
         $s = wp_parse_args( $settings, $this->defaults );
 
         $menu_id = absint( $s['menu_id'] );
+        if ( ! $menu_id && ! empty( $s['_builder_mode'] ) ) {
+            $menu_id = Olobuild_Tile_Utils::menu_di_prova(); // nel builder: un menu del sito, finché non se ne sceglie uno (5/12/2026)
+        }
         if ( ! $menu_id ) {
             return '<div class="olo-megamenu"><p style="text-align:center;color:#999;padding:20px 0">' . esc_html( olobuild_t( 'Seleziona un menu nell\'Inspector.' ) ) . '</p></div>';
         }

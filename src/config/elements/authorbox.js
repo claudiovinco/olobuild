@@ -59,7 +59,7 @@ export default {
     avatar_size: '88',
     avatar_border_width: '3',
     avatar_border_color: 'var(--olo-color-primary)',
-    background_color: 'color-mix(in srgb, var(--olo-color-primary) 6%, var(--olo-color-light, #ffffff))',
+    background_color: 'color-mix(in srgb, var(--olo-color-primary) 6%, var(--olo-color-background, #ffffff))',
     name_color: 'var(--olo-color-text)',
     bio_color: 'var(--olo-color-text-muted)',
     border_radius: '18',

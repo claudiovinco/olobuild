@@ -97,7 +97,7 @@ export default {
     ],
     lead_mode: 'number',
     number_color: 'var(--olo-color-text-muted, #6b7280)',
-    name_color: 'var(--olo-color-dark, #16263d)',
+    name_color: 'var(--olo-color-text, #16263d)', // segue il tema (5/12/2026): «dark» su fondo scuro non si leggeva
     name_size: 40,
     sub_color: 'var(--olo-color-text-soft, #6b7280)',
     desc_color: 'var(--olo-color-text-muted, #6b7280)',

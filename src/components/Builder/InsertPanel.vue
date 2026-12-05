@@ -142,6 +142,7 @@ import { colonneSenzaGemello, multirow, masonry, sidebar, TEMPLATES_MAP } from '
 import { requestScrollToTile } from '@/utils/scrollToTileChannel';
 import { t } from '@/i18n';
 import { paletteCategory } from '@/config/paletteCategories';
+import { iconaTile } from '@/config/tileIcons';
 
 const tilesStore = useTilesStore();
 const builderStore = useBuilderStore();
@@ -525,7 +526,7 @@ function moduleIcon(type) {
     themedemos: '<svg width="24" height="24"'+V+S+'><rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><path d="M3 6.5h8M13 6.5h8"/><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M3 16.5h18"/></svg>',
     evonotes: '<svg width="24" height="24"'+V+S+'><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h7M8 17h5"/></svg>',
   };
-  var svg = icons[type] || '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="3"/></svg>';
+  var svg = icons[type] || iconaTile(type, 24) || '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="3"/></svg>';
   _iconCache[type] = svg;
   return svg;
 }

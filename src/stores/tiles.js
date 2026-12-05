@@ -81,7 +81,8 @@ export const useTilesStore = defineStore('tiles', {
     paletteTiles(state) {
       return state.registeredTiles.filter((t) => {
         const def = getElementDef(t.type);
-        return !(def && def.hidden);
+        // `t.hidden`: ritirata dal PHP (Olobuild_Tile_Base::$hidden), per le tile senza config JS
+        return !(def && def.hidden) && !t.hidden;
       });
     },
 

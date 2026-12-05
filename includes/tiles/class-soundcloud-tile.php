@@ -48,8 +48,8 @@ class Olobuild_Soundcloud_Tile extends Olobuild_Tile_Base {
         if ( empty( $url ) ) {
             ob_start();
             ?>
-            <div class="olo-soundcloud <?php echo esc_attr( $uid ); ?>" style="text-align: center; padding: 40px 20px; background: linear-gradient(135deg, rgba(255,85,0,0.08) 0%, rgba(255,136,0,0.08) 100%); border: 2px dashed rgba(255,85,0,0.3); border-radius: <?php echo esc_attr( $radius ); ?>;">
-                <div style="color: #ff5500; opacity: .8; font-size: 14px;">
+            <div class="olo-soundcloud <?php echo esc_attr( $uid ); ?>" style="text-align: center; padding: 40px 20px; background: var(--olo-color-muted, #F3F4F6); border-radius: <?php echo esc_attr( $radius ); ?>;">
+                <div style="color: var(--olo-color-text-muted, #9CA3AF); font-size: 14px;">
                     <?php echo esc_html( olobuild_t( 'Inserisci URL SoundCloud' ) ); ?>
                 </div>
             </div>

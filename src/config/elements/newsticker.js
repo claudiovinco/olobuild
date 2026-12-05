@@ -85,7 +85,7 @@ export default {
     label_icon: 'bell',
     label_bg: 'var(--olo-color-primary)',
     label_color: 'var(--olo-color-primary-contrast)',
-    bg_color: 'color-mix(in srgb, var(--olo-color-primary) 8%, var(--olo-color-light, #ffffff))',
+    bg_color: 'color-mix(in srgb, var(--olo-color-primary) 8%, var(--olo-color-background, #ffffff))',
     text_color: 'var(--olo-color-text)',
     badge_bg: 'color-mix(in srgb, var(--olo-color-primary) 16%, transparent)',
     badge_color: 'var(--olo-color-primary)',

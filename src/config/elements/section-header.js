@@ -83,14 +83,14 @@ export default {
     eyebrow_color: 'var(--olo-color-primary, #e1474f)',
     eyebrow_dot_color: 'var(--olo-color-primary, #e1474f)',
     headline_lines: [
-      { text: t('Tutto ciò che serve,'), color: 'var(--olo-color-dark, #16263d)', italic: false },
+      { text: t('Tutto ciò che serve,'), color: '', italic: false },
       { text: t('in un solo posto.'), color: 'var(--olo-color-primary, #e1474f)', italic: true },
     ],
     headline_font_size: 72,
     headline_line_height: 1.05,
     tagline_text: t('Dalla prima idea al risultato finito, ti seguiamo passo dopo passo.'),
     tagline_text_size: 20,
-    tagline_text_color: 'var(--olo-color-dark, #16263d)',
+    tagline_text_color: 'var(--olo-color-text, #16263d)', // segue il tema (5/12/2026): «dark» su un tema scuro non si leggeva
     tagline_caption: t('Consulenza · Progetto · Assistenza'),
   },
 
@@ -103,7 +103,7 @@ export default {
     { type: 'separator', label: t('Titolo') },
     { key: 'headline_lines', label: t('Righe del titolo'), type: 'content-items',
       itemLabel: t('Riga'),
-      defaults: { text: t('Nuova riga'), color: 'var(--olo-color-dark, #16263d)', italic: false },
+      defaults: { text: t('Nuova riga'), color: '', italic: false },
       itemFields: [
         { key: 'text',   label: t('Testo'),   type: 'text' },
       ],

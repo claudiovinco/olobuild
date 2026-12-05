@@ -18,7 +18,7 @@ const OMBRE = [
   { value: 'custom', label: t('Personalizzata') },
 ];
 
-export default {
+const def = {
   type: 'ghiera',
   name: t('Ghiera'),
   icon: 'dashicons-marker',
@@ -163,3 +163,12 @@ export default {
     { key: 'gap', label: t('Gap'), type: 'range', min: 0, max: 140, step: 4, unit: 'px' },
   ],
 };
+
+// Le foto d'esempio del plugin, dall'indirizzo vero del plugin (giusto anche su un sito in una sottocartella).
+const DEMO = ((typeof window !== 'undefined' && window.oloData && window.oloData.pluginUrl) ? String(window.oloData.pluginUrl).replace(/\/$/, '') : '/wp-content/plugins/olobuild') + '/assets/img/demo/';
+// Appena trascinata (5/12/2026): ogni voce con una foto d'esempio del plugin, invece del riquadro grigio vuoto.
+// Solo la partenza: i default, che le tile salvate usano come riserva, restano senza foto.
+const FOTO_VOCI = [DEMO + 'tavola.webp', DEMO + 'bosco-luce.webp', DEMO + 'scrivania.webp', DEMO + 'piatti-alto.webp'];
+def.partenza = { ...(def.partenza || {}), voci: (def.defaults.voci || []).map((v, i) => ({ ...v, immagine: v.immagine || FOTO_VOCI[i % FOTO_VOCI.length] })) };
+
+export default def;

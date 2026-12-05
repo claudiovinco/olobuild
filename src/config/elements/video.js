@@ -70,13 +70,16 @@ export default {
     text_effect_target: 'all',
   },
 
-  // Appena nato: il riquadro 16:9 con angoli morbidi, ombra leggera e una didascalia. Il video
-  // lo sceglie chi costruisce (il pacchetto demo non ne ha): fino ad allora resta il riquadro
-  // «Inserisci un URL video». Overlay con i colori del config (prima PHP e config divergevano).
+  // Appena nato: il riquadro 16:9 con angoli morbidi, ombra leggera, una didascalia e un video d'esempio.
+  // Overlay con i colori del config (prima PHP e config divergevano).
   partenza: {
+    // 5/12/2026: un video vero, il cortometraggio libero «Spring» di Blender Studio (lo stesso di Video Playlist),
+    // invece del riquadro «Inserisci un URL video»: la tile appena trascinata mostra com'è fatta.
+    source_type: 'embed',
+    video_url: 'https://www.youtube.com/watch?v=WhWc3b3KhnY',
     border_radius: 12,
     shadow: 'md',
-    caption: t('Due minuti per conoscerci: chi siamo e come lavoriamo.'),
+    caption: t('Spring, un cortometraggio di Blender Studio: al suo posto metti il tuo video.'),
     overlay_color: 'var(--olo-color-dark, #16263d)',
     overlay_text_color: 'var(--olo-color-light, #f8f9fa)',
     // Vuoto = il chiaro del tema (il PHP ha ancora #ffffff fisso nei default).

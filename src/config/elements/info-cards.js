@@ -86,7 +86,9 @@ export default {
     ],
     items_gap: 12,
     card_bg: { type: 'solid', color: 'color-mix(in srgb, var(--olo-color-light, #f8f9fa) 5%, var(--olo-color-dark, #16263d))' },
-    card_color: 'var(--olo-color-surface-alt, #f6f7f9)',
+    // Schede scure fisse (dark) → testo chiaro fisso (light). Con surface-alt, che segue il tema, in un tema scuro il
+    // testo diventava scuro su scuro (5/12/2026).
+    card_color: 'var(--olo-color-light, #f8f9fa)',
     card_accent_color: 'var(--olo-color-primary, #e1474f)',
     show_link_text: true,
     card_hover_effect: 'lift',

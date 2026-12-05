@@ -18,6 +18,9 @@ import { t } from '@/i18n';
 export default {
   type: 'overlayslider',
   name: t('Overlay Slider'),
+  // Ritirata dall'elenco (5/12/2026): è Overlay Grid con «Disposizione: A scorrimento» (stesse schede, stili nuovi).
+  // Resta registrata per le pagine che la usano.
+  hidden: true,
   icon: 'dashicons-format-gallery',
   category: 'media',
   defaults: {

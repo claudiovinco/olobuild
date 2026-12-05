@@ -24,7 +24,7 @@ const LOOK = [
 ];
 const PROPRIA = { field: 'look', op: 'eq', value: 'personalizzata' };
 
-export default {
+const def = {
   type: 'pellicole',
   name: t('Pellicole'),
   icon: 'dashicons-camera',
@@ -150,3 +150,10 @@ export default {
     { key: 'gap', label: t('Gap'), type: 'range', min: 0, max: 80, step: 2, unit: 'px' },
   ],
 };
+
+// Le foto d'esempio del plugin, dall'indirizzo vero del plugin (giusto anche su un sito in una sottocartella).
+const DEMO = ((typeof window !== 'undefined' && window.oloData && window.oloData.pluginUrl) ? String(window.oloData.pluginUrl).replace(/\/$/, '') : '/wp-content/plugins/olobuild') + '/assets/img/demo/';
+// Appena trascinata (5/12/2026): una foto vera su cui provare le pellicole, invece del segnaposto grigio.
+def.partenza = { ...(def.partenza || {}), immagine: DEMO + 'strada-colline.webp' };
+
+export default def;

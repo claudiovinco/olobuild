@@ -80,7 +80,7 @@ export default {
       { letter: '', letter_color: 'var(--olo-color-primary, #e1474f)', logo_image: '', top_bg: { type: 'image', image_url: demo('caffe'), image_size: 'cover', image_position: 'center center' }, screenshot_label: '', brand_label: t('Colazione'), brand_color: 'var(--olo-color-primary, #e1474f)', show_badge: false, badge_text: '', badge_bg: 'var(--olo-color-primary, #e1474f)', badge_color: 'var(--olo-color-primary-contrast, #ffffff)', title: t('Tazza '), title_accent: t('Aurora'), title_accent_italic: true, description: t('Tazza da cappuccino con piattino, 250 ml.'), price: '18 €', cta_text: t('Scopri'), cta_url: '#' },
     ],
     card_bg: { type: 'solid', color: 'var(--olo-color-surface, #ffffff)' },
-    card_color: 'var(--olo-color-dark, #16263d)',
+    card_color: 'var(--olo-color-text, #16263d)', // segue il tema come la scheda (surface), 5/12/2026
     top_aspect_ratio: '4/3',
     show_screenshot_label: false,
     title_size: 26,

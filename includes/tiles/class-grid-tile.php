@@ -193,7 +193,10 @@ class Olobuild_Grid_Tile extends Olobuild_Tile_Base {
                     $badge_html = '';
                     if ( ! empty( $item['badge'] ) ) {
                         $bc = ! empty( $item['badge_color'] ) ? esc_attr( $item['badge_color'] ) : 'var(--olo-color-primary, #e1474f)';
-                        $badge_html = '<span class="olo-grid-badge" style="background:' . $bc . ';">' . esc_html( $item['badge'] ) . '</span>';
+                        // Il testo del badge si legge sul suo fondo: bianco, o il chiaro/scuro della Palette se il bianco non
+                        // basta (su un primario giallo era 1,4:1, 5/12/2026).
+                        $bt = Olobuild_Tile_Utils::testo_su_fondo( $bc, '#ffffff' );
+                        $badge_html = '<span class="olo-grid-badge" style="background:' . $bc . ';' . ( $bt ? 'color:' . esc_attr( $bt ) . ';' : '' ) . '">' . esc_html( $item['badge'] ) . '</span>';
                     }
                 ?>
                 <div<?php if ( $tag_class_str ) : ?> class="<?php echo esc_attr( $tag_class_str ); ?>"<?php endif; ?>>

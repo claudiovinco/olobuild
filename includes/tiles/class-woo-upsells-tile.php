@@ -59,6 +59,11 @@ class Olobuild_Woo_Upsells_Tile extends Olobuild_Tile_Base {
                 $product = wc_get_product( get_the_ID() );
             }
         }
+        if ( ! $product && ! empty( $s['_builder_mode'] ) ) {
+            // Nel builder, fuori dalla scheda di un prodotto: un prodotto di prova, perché la tile appena trascinata
+            // mostri com'è fatta invece dell'avviso (5/12/2026). Il visitatore non vede niente, come prima.
+            $product = Olobuild_Tile_Utils::prodotto_di_prova();
+        }
         if ( ! $product ) {
             // L'avviso è per chi costruisce la pagina (canvas del builder, utenti che possono
             // modificare): il visitatore se lo trovava scritto in pagina. A lui, niente.

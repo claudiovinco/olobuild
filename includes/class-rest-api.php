@@ -1557,6 +1557,7 @@ class Olobuild_Rest_Api {
                 'category' => $tile->get_category(),
                 'defaults' => $tile->get_defaults(),
                 'controls' => $tile->get_controls(),
+                'hidden'   => method_exists( $tile, 'is_hidden' ) && $tile->is_hidden(),
             ];
         }
 

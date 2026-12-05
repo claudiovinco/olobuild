@@ -65,7 +65,7 @@ export default {
     flag_size: 20,
     border_radius: 999,
     gap: 6,
-    bg: 'var(--olo-color-light, #ffffff)',
+    bg: 'var(--olo-color-background, #ffffff)', // segue il tema come il testo (5/12/2026)
     color: 'var(--olo-color-text)',
     border_color: 'var(--olo-color-border)',
     active_bg: 'var(--olo-color-primary)',

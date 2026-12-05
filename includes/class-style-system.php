@@ -1917,6 +1917,13 @@ class Olobuild_Style_System {
         $css .= ".olo-template h4, .olo-template .uk-h4 { font-size: var(--olo-font-size-h4); }\n";
         $css .= ".olo-template h5, .olo-template .uk-h5 { font-size: var(--olo-font-size-h5); }\n";
         $css .= ".olo-template h6, .olo-template .uk-h6 { font-size: var(--olo-font-size-h6); }\n";
+        // I titoli (e citazioni, testo guida, titoli della fisarmonica) ereditano il colore del testo (5/12/2026): UIkit dà loro un #333 fisso, che nei temi scuri faceva
+        // i titoli senza colore scelto grigio scuro su scuro (Titolo, Griglia, Scheda tecnica, Certificazioni…). Con
+        // :where la regola pesa quanto una classe sola: il colore scelto in una tile, .uk-light e i temi vincono sempre.
+        $css .= ".olo-template :where(h1, h2, h3, h4, h5, h6, .uk-h1, .uk-h2, .uk-h3, .uk-h4, .uk-h5, .uk-h6, blockquote, .uk-text-lead, .uk-text-emphasis, .uk-accordion-title) { color: inherit; }\n";
+        // Le schede bianche di UIkit (.uk-card-default: Pannello, Griglia articoli…) seguono il tema come il testo che ci sta sopra.
+        $css .= ".olo-template .uk-card-default { background-color: var(--olo-color-background, #ffffff); color: inherit; }\n";
+        $css .= ".olo-template .uk-card-default .uk-card-title { color: inherit; }\n";
         $css .= ".olo-template h1, .olo-template h2, .olo-template h3, .olo-template h4, .olo-template h5, .olo-template h6 { font-weight: var(--olo-font-weight-heading); line-height: var(--olo-heading-line-height); letter-spacing: var(--olo-heading-letter-spacing); text-transform: var(--olo-heading-text-transform); }\n";
         if ( ! empty( $t['font_family_heading'] ) ) {
             $css .= ".olo-template h1, .olo-template h2, .olo-template h3, .olo-template h4, .olo-template h5, .olo-template h6 { font-family: var(--olo-font-family-heading); }\n";

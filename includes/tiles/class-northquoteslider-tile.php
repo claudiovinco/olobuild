@@ -35,7 +35,7 @@ class Olobuild_NorthQuoteSlider_Tile extends Olobuild_Tile_Base {
         'role_color'         => 'var(--olo-color-text-soft, #6B7280)',
         'logo_color'         => 'var(--olo-color-text, #062C22)',
         'arrow_color'        => 'var(--olo-color-text, #212121)',
-        'graphic_color'      => 'var(--olo-color-text, #0A2E22)',
+        'graphic_color'      => 'var(--olo-color-primary, #0A2E22)', // come la partenza del config: col testo del tema, nei temi scuri era una scheda chiara vuota
         'graphic_line_color' => 'var(--olo-color-accent, #9DF5D6)',
         'quote_size'         => 26,
 

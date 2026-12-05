@@ -45,6 +45,8 @@ export default {
     object_position: 'center center',
     match_height: true,
     layout_mode: 'uniform',
+    show_arrows: true,
+    show_dots: true,
     overlay_position: 'bottom',
     overlay_horizontal: 'left',
     overlay_style: 'overlay-primary',
@@ -248,7 +250,12 @@ export default {
     { key: 'layout_mode', label: t('Disposizione'), type: 'select', options: [
       { value: 'uniform', label: t('Griglia') },
       { value: 'masonry', label: t('Mosaico (bento)') },
-    ], description: t('Nel mosaico le card con «Cella alta» o «Cella larga» occupano due righe o due colonne; l’altezza diventa quella di una riga.') },
+      { value: 'slider', label: t('A scorrimento') },
+    ], description: t('Nel mosaico le card con «Cella alta» o «Cella larga» occupano due righe o due colonne; l’altezza diventa quella di una riga. A scorrimento le card stanno in fila e si scorrono con le frecce, i puntini o il dito (prima era la tile Overlay Slider).') },
+    { key: 'show_arrows', label: t('Mostra frecce'), type: 'toggle',
+      condition: { field: 'layout_mode', op: 'eq', value: 'slider' } },
+    { key: 'show_dots', label: t('Mostra indicatori'), type: 'toggle',
+      condition: { field: 'layout_mode', op: 'eq', value: 'slider' } },
     { key: 'match_height', label: t('Altezza uniforme'), type: 'toggle',
       condition: { field: 'layout_mode', op: 'eq', value: 'uniform' } },
     { key: 'columns', label: t('Colonne'), type: 'select', options: [

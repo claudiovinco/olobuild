@@ -87,7 +87,8 @@
                   (addResults.length + idx) === selectedIndex ? 'finder-result--active' : ''
                 ]"
               >
-                <span class="finder-type-icon mb-w-6 mb-h-6 mb-flex mb-items-center mb-justify-center mb-rounded mb-text-xs mb-shrink-0 mb-font-mono">
+                <span v-if="iconaTile(item.type, 16)" class="finder-type-icon mb-w-6 mb-h-6 mb-flex mb-items-center mb-justify-center mb-rounded mb-shrink-0" v-html="iconaTile(item.type, 16)"></span>
+                <span v-else class="finder-type-icon mb-w-6 mb-h-6 mb-flex mb-items-center mb-justify-center mb-rounded mb-text-xs mb-shrink-0 mb-font-mono">
                   {{ typeIcon(item.type) }}
                 </span>
                 <div class="mb-flex-1 mb-min-w-0">
@@ -124,6 +125,7 @@ import { useBuilderStore } from '../../stores/builder';
 import { useDragDrop } from '../../composables/useDragDrop';
 import { requestScrollToTile } from '../../utils/scrollToTileChannel';
 import { getElementDef } from '../../config/elementRegistry';
+import { iconaTile } from '../../config/tileIcons';
 import { STRUCTURE_CATEGORY, paletteCategory } from '../../config/paletteCategories';
 import { useToast } from '../../composables/useToast';
 

@@ -11,6 +11,12 @@ abstract class Olobuild_Tile_Base {
     protected $icon     = '';
     protected $category = 'general';
     protected $defaults = [];
+    /**
+     * Tile ritirata dall'elenco (5/12/2026): resta registrata e rende le pagine che la usano, ma non si propone più
+     * nel pannello delle tile. Serve alle tile senza config JS (quelle dei software OLO che passano solo dal PHP):
+     * per le altre basta `hidden: true` nel config. La rotta /tiles lo riporta, paletteTiles lo rispetta.
+     */
+    protected $hidden   = false;
 
     /** Tracks whether the delegated-events footer script has been enqueued. */
     private static $delegated_events_enqueued = false;
@@ -112,6 +118,10 @@ abstract class Olobuild_Tile_Base {
 
     public function get_category() {
         return $this->category;
+    }
+
+    public function is_hidden() {
+        return (bool) $this->hidden;
     }
 
     public function get_defaults() {
