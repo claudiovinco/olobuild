@@ -13,6 +13,26 @@ class Olobuild_Performance_Settings {
 
     const OPT = 'olobuild_performance';
 
+    /**
+     * I prefissi dei transient che sono cache di Olobuild: «Svuota tutto» toglie solo questi.
+     * MAI un prefisso largo come «olo_»: lo usano anche OLO Store, OLObooking, OLOback,
+     * OLOcentral… Una cache nuova con set_transient va aggiunta qui.
+     */
+    const TRANSIENT_CACHE = [
+        'olo_critical_css_',     // Critical CSS per pagina
+        'olo_disegno_',          // disegni scaricati
+        'olo_manuale_',          // pagine della guida
+        'olo_seo_ind_',          // Centro SEO: indicizzazione
+        'olo_seo_dns_',          // impostazioni SEO: controllo del dominio
+        'olo_og_font_ko_',       // immagini social: font non scaricabili
+        'olo_pg_social_',        // Pro Gallery: post dei social
+        'olo_otd_pesi_',         // Theme Demos: pesi dei font
+        'olo_yt_thumb_',         // miniature di YouTube
+        'olo_vimeo_thumb_',      // miniature di Vimeo
+        'olo_meta_keys_map_v1',  // mappa dei campi personalizzati
+        'olo_dashboard_kpis',    // numeri della bacheca (con e senza la lingua)
+    ];
+
     public static function instance() {
         if ( null === self::$instance ) {
             self::$instance = new self();
@@ -782,15 +802,22 @@ class Olobuild_Performance_Settings {
             Olobuild_Uikit_Subset::reset();
         }
         $cc = class_exists( 'Olobuild_Critical_CSS' ) ? (int) Olobuild_Critical_CSS::purge_all() : 0;
-        // Solo i transient di Olobuild (olo_…): il vecchio LIKE '%olo%' prendeva anche
-        // quelli di altri plugin (solo_, polo_…). Fuori i font scaricati.
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- pulizia una tantum dei transient del plugin, valori passati da prepare().
-        $tr = (int) $wpdb->query( $wpdb->prepare(
-            "DELETE FROM {$wpdb->options} WHERE ( option_name LIKE %s OR option_name LIKE %s ) AND option_name NOT LIKE %s",
-            $wpdb->esc_like( '_transient_olo_' ) . '%',
-            $wpdb->esc_like( '_transient_timeout_olo_' ) . '%',
-            '%' . $wpdb->esc_like( 'olo_fonthost_' ) . '%'
-        ) );
+        // Solo i transient che sono cache di Olobuild, per prefisso (self::TRANSIENT_CACHE).
+        // Prima si toglievano tutti gli «olo_…», ma quel prefisso lo usano anche gli altri
+        // plugin OLO: su olotheme.com spariva ogni permesso di scaricare di OLO Store
+        // (olo_store_dl_…) e tutti i siti con un aggiornamento in sospeso avevano
+        // «Download failed» (5/12/2026, dopo un aggiornamento di Olobuild chiesto da
+        // OLOcentral: OLOback chiama questa funzione). Restano fuori anche i font
+        // scaricati, i contatori anti-abuso (…_rl_) e i blocchi brevi.
+        $dove = [];
+        $val  = [];
+        foreach ( self::TRANSIENT_CACHE as $p ) {
+            $dove[] = 'option_name LIKE %s OR option_name LIKE %s';
+            $val[]  = $wpdb->esc_like( '_transient_' . $p ) . '%';
+            $val[]  = $wpdb->esc_like( '_transient_timeout_' . $p ) . '%';
+        }
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- pulizia una tantum dei transient del plugin; le condizioni sono fisse, i valori passano da prepare().
+        $tr = (int) $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE " . implode( ' OR ', $dove ), $val ) );
         $pag = class_exists( 'Olobuild_FullPage_Cache' ) ? (int) Olobuild_FullPage_Cache::purge_all() : 0;
         return [ 'pagine' => $pag, 'file_css' => count( $file ), 'critical' => $cc, 'transient' => $tr ];
     }
