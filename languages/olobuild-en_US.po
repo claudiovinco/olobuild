@@ -61717,3 +61717,19 @@ msgstr "If the search finds nothing the template slide stays, without the layers
 #: 1.4.1517
 msgid "Il gruppo in cui il livello sta nel pannello Livelli. Vuoto, va da solo nel gruppo di quello che fa: una scelta, i veli, i testi e i pulsanti… Sul sito non si vede; conta solo con «Senza articoli tieni la slide»: se un livello del gruppo ha i dati dell’articolo, senza articoli sparisce tutto il gruppo."
 msgstr "The group the layer sits in, in the Layers panel. Empty, it goes by itself into the group of what it does: a choice, the veils, the texts and the buttons… It is not seen on the site; it only counts with «Keep the slide with no posts»: if a layer of the group has the post data, with no posts the whole group disappears."
+
+#: 1.4.1518
+msgid "Temi per pagina"
+msgstr "Themes per page"
+
+#: 1.4.1518
+msgid "Oltre questo numero i temi si dividono in pagine, coi numeri sotto la griglia; i filtri e la ricerca contano sempre tutti i temi. 0: tutti in una pagina."
+msgstr "Above this number the themes are split into pages, with the numbers below the grid; filters and search always count all the themes. 0: all on one page."
+
+#: 1.4.1518
+msgid "Pagine dei temi"
+msgstr "Theme pages"
+
+#: 1.4.1518
+msgid "Pagina %s"
+msgstr "Page %s"

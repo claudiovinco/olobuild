@@ -62801,3 +62801,19 @@ msgstr "Wenn die Suche nichts findet, bleibt die Vorlagenfolie, ohne die Ebenen 
 #: 1.4.1517
 msgid "Il gruppo in cui il livello sta nel pannello Livelli. Vuoto, va da solo nel gruppo di quello che fa: una scelta, i veli, i testi e i pulsanti… Sul sito non si vede; conta solo con «Senza articoli tieni la slide»: se un livello del gruppo ha i dati dell’articolo, senza articoli sparisce tutto il gruppo."
 msgstr "Die Gruppe, in der die Ebene im Ebenen-Bereich steht. Leer kommt sie von selbst in die Gruppe dessen, was sie tut: eine Auswahl, die Schleier, die Texte und die Schaltflächen… Auf der Website sieht man sie nicht; sie zählt nur mit «Ohne Beiträge die Folie behalten»: hat eine Ebene der Gruppe die Daten des Beitrags, verschwindet ohne Beiträge die ganze Gruppe."
+
+#: 1.4.1518
+msgid "Temi per pagina"
+msgstr "Themes pro Seite"
+
+#: 1.4.1518
+msgid "Oltre questo numero i temi si dividono in pagine, coi numeri sotto la griglia; i filtri e la ricerca contano sempre tutti i temi. 0: tutti in una pagina."
+msgstr "Über dieser Zahl werden die Themes auf Seiten verteilt, mit den Nummern unter dem Raster; Filter und Suche zählen immer alle Themes. 0: alle auf einer Seite."
+
+#: 1.4.1518
+msgid "Pagine dei temi"
+msgstr "Seiten der Themes"
+
+#: 1.4.1518
+msgid "Pagina %s"
+msgstr "Seite %s"

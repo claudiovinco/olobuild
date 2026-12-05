@@ -26,6 +26,7 @@ export default {
     show_zone: true,
     show_phone: true,
     show_video: true,
+    per_pagina: 50,
     refine_bar: true,
     card_label: t('Guarda la demo'),
     cta_text: t('Usa questo tema'),
@@ -76,6 +77,8 @@ export default {
     { key: 'show_video', label: t("Anteprima in movimento"), type: 'toggle',
       description: t("Passando sulla scheda parte l'apertura del tema, ripresa col suo gesto: lo scorrimento, i clic o il mouse. Quando finisce si vede scorrere la pagina intera. Compare per i temi che hanno il video.") },
     { key: 'card_label', label: t('Invito sulla scheda'), type: 'text' },
+    { key: 'per_pagina', label: t('Temi per pagina'), type: 'number', min: 0, max: 500, step: 1,
+      description: t('Oltre questo numero i temi si dividono in pagine, coi numeri sotto la griglia; i filtri e la ricerca contano sempre tutti i temi. 0: tutti in una pagina.') },
 
     { type: 'separator', label: t('Visore') },
     { type: 'description', text: t('Una scheda apre la demo del tema a tutto schermo: si sfoglia come un sito vero, in vista computer, tablet o telefono, e si passa ai temi vicini.') },
