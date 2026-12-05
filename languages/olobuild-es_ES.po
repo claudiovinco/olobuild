@@ -62678,3 +62678,19 @@ msgstr "Si la búsqueda no encuentra nada, la diapositiva modelo se queda, sin l
 #: 1.4.1517
 msgid "Il gruppo in cui il livello sta nel pannello Livelli. Vuoto, va da solo nel gruppo di quello che fa: una scelta, i veli, i testi e i pulsanti… Sul sito non si vede; conta solo con «Senza articoli tieni la slide»: se un livello del gruppo ha i dati dell’articolo, senza articoli sparisce tutto il gruppo."
 msgstr "El grupo en el que está la capa en el panel Capas. Vacío, va solo al grupo de lo que hace: una elección, los velos, los textos y los botones… En el sitio no se ve; solo cuenta con «Sin entradas, mantener la diapositiva»: si una capa del grupo tiene los datos de la entrada, sin entradas desaparece todo el grupo."
+
+#: 1.4.1518
+msgid "Temi per pagina"
+msgstr "Temas por página"
+
+#: 1.4.1518
+msgid "Oltre questo numero i temi si dividono in pagine, coi numeri sotto la griglia; i filtri e la ricerca contano sempre tutti i temi. 0: tutti in una pagina."
+msgstr "Por encima de este número los temas se dividen en páginas, con los números debajo de la cuadrícula; los filtros y la búsqueda cuentan siempre todos los temas. 0: todos en una página."
+
+#: 1.4.1518
+msgid "Pagine dei temi"
+msgstr "Páginas de los temas"
+
+#: 1.4.1518
+msgid "Pagina %s"
+msgstr "Página %s"

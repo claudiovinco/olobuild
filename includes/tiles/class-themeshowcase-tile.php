@@ -38,6 +38,8 @@ class Olobuild_ThemeShowcase_Tile extends Olobuild_Tile_Base {
         'show_zone'           => true,
         'show_phone'          => true,
         'show_video'          => true,
+        // Temi per pagina (1.4.1518): oltre, i temi si dividono in pagine coi numeri sotto la griglia; 0 = tutti.
+        'per_pagina'          => 50,
         'refine_bar'          => true,
         'card_label'          => 'Guarda la demo',
         'cta_text'            => 'Usa questo tema',
@@ -266,6 +268,7 @@ class Olobuild_ThemeShowcase_Tile extends Olobuild_Tile_Base {
         $ratio  = $this->proporzione( $s['preview_ratio'] );
         $cols   = max( 1, min( 4, intval( $s['columns'] ) ) );
         $gap    = max( 0, min( 64, intval( $s['gap'] ) ) );
+        $per    = max( 0, min( 500, intval( $s['per_pagina'] ?? 50 ) ) );
         $giust  = [ 'left' => 'flex-start', 'center' => 'center', 'right' => 'flex-end' ][ (string) $s['filter_align'] ] ?? 'center';
         // Filtri non attivi: testo e bordo (il bordo è il testo al 20%); vuoto = il colore del testo intorno.
         $filtri = $this->safe_color_css( $s['filter_color'] ?? '' );
@@ -327,7 +330,15 @@ class Olobuild_ThemeShowcase_Tile extends Olobuild_Tile_Base {
             .<?php echo $uid; ?> .ovt-sep{flex:none;align-self:center;width:1px;height:22px;margin:0 var(--olo-space-xs);background:color-mix(in srgb,currentColor 20%,transparent);}
             .<?php echo $uid; ?> .ovt-griglia{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(<?php echo $cols; ?>,minmax(0,1fr));gap:<?php echo $gap; ?>px;}
             .<?php echo $uid; ?> .ovt-voce{margin:0;padding:0;}
-            .<?php echo $uid; ?> .ovt-voce[hidden]{display:none;}
+            .<?php echo $uid; ?> .ovt-voce[hidden],.<?php echo $uid; ?> .ovt-voce.ovt-fuori{display:none;}
+            /* Le pagine (1.4.1518): numeri sotto la griglia, coi pulsanti dei filtri */
+            .<?php echo $uid; ?> .ovt-pagine{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--olo-space-xs);margin:var(--olo-space-xl) 0 0;<?php echo '' !== $filtri ? 'color:' . $filtri . ';' : ''; ?>}
+            .<?php echo $uid; ?> .ovt-pagine[hidden]{display:none;}
+            .<?php echo $uid; ?> .ovt-pagine .ovt-filtro{min-width:44px;min-height:44px;justify-content:center;padding:var(--olo-space-xs) var(--olo-space-sm);}
+            .<?php echo $uid; ?> .ovt-pagine .ovt-filtro[disabled]{opacity:.35;cursor:default;border-color:color-mix(in srgb,currentColor 20%,transparent);}
+            .<?php echo $uid; ?> .ovt-pagine .ovt-filtro svg{width:18px;height:18px;}
+            .<?php echo $uid; ?> .ovt-pagine .ovt-salto{min-width:24px;text-align:center;opacity:.6;}
+            .<?php echo $uid; ?> .ovt-numeri{display:contents;}
             .<?php echo $uid; ?> .ovt-card{display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit;background:var(--ovt-card);<?php echo $bordo; ?>border-radius:var(--ovt-r);overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;}
             .<?php echo $uid; ?> .ovt-card:hover{transform:translateY(-4px);box-shadow:var(--olo-shadow-large);border-color:var(--ovt-acc);}
             .<?php echo $uid; ?> .ovt-card:focus-visible,.<?php echo $uid; ?> .ovt-filtro:focus-visible{outline:2px solid var(--ovt-acc);outline-offset:3px;}
@@ -434,7 +445,7 @@ class Olobuild_ThemeShowcase_Tile extends Olobuild_Tile_Base {
             @media (prefers-reduced-motion:reduce){.<?php echo $uid; ?> .ovt-card,.<?php echo $uid; ?> .ovt-anteprima img,.<?php echo $uid; ?> .ovt-schermo,.<?php echo $uid; ?> .ovt-pal i{transition:none;}
                 .<?php echo $uid; ?> .ovt-card:hover .ovt-anteprima img{object-position:top center;}}
         </style>
-        <div class="olo-themeshowcase <?php echo esc_attr( $uid ); ?>" data-ovt="<?php echo esc_attr( $uid ); ?>">
+        <div class="olo-themeshowcase <?php echo esc_attr( $uid ); ?>" data-ovt="<?php echo esc_attr( $uid ); ?>" data-per-pagina="<?php echo (int) $per; ?>">
             <?php if ( ! empty( $s['search_bar'] ) ) :
                 $segnaposto = trim( (string) $s['search_placeholder'] );
                 // il testo predefinito (non salvato nel template) si traduce come gli altri testi della tile
@@ -582,6 +593,13 @@ class Olobuild_ThemeShowcase_Tile extends Olobuild_Tile_Base {
                 </li>
                 <?php endforeach; ?>
             </ul>
+            <?php if ( $per > 0 && count( $temi ) > $per ) : ?>
+            <nav class="ovt-pagine" aria-label="<?php echo esc_attr( olobuild_t( 'Pagine dei temi' ) ); ?>" data-pagina="<?php echo esc_attr( olobuild_t( 'Pagina %s' ) ); ?>" hidden>
+                <button type="button" class="ovt-filtro" data-pag="-1" aria-label="<?php echo esc_attr( olobuild_t( 'Pagina precedente' ) ); ?>" title="<?php echo esc_attr( olobuild_t( 'Pagina precedente' ) ); ?>"><?php echo $ico['prec']; ?></button>
+                <span class="ovt-numeri"></span>
+                <button type="button" class="ovt-filtro" data-pag="1" aria-label="<?php echo esc_attr( olobuild_t( 'Pagina successiva' ) ); ?>" title="<?php echo esc_attr( olobuild_t( 'Pagina successiva' ) ); ?>"><?php echo $ico['succ']; ?></button>
+            </nav>
+            <?php endif; ?>
             <div class="ovt-vuoto" hidden aria-live="polite">
                 <p data-vuoto="<?php echo esc_attr( olobuild_t( 'Nessun tema per «%s».' ) ); ?>" data-vuoto-filtri="<?php echo esc_attr( olobuild_t( 'Nessun tema con questi filtri.' ) ); ?>"></p>
                 <button type="button" class="ovt-filtro" data-tutti><?php echo esc_html( olobuild_t( 'Mostra tutti i temi' ) ); ?></button>
@@ -645,7 +663,69 @@ class Olobuild_ThemeShowcase_Tile extends Olobuild_Tile_Base {
             // i temi che si vedrebbero scegliendo quel filtro, con l'altro gruppo com'è.
             // La ricerca si somma ai due gruppi: ogni parola scritta deve stare nel testo del tema (data-cerca,
             // già minuscolo e senza accenti dal PHP), in qualsiasi ordine.
-            var stato = { cat: '', req: '', q: [], assi: {}, ed: [] };
+            var stato = { cat: '', req: '', q: [], assi: {}, ed: [], pag: 1 };
+            // Le pagine (1.4.1518): dei temi che passano i filtri se ne vede una pagina alla volta (classe ovt-fuori,
+            // non hidden: il visore sfoglia tutti i temi filtrati, non solo la pagina). Ogni filtro torna alla pagina 1.
+            var perPagina = parseInt(root.getAttribute('data-per-pagina'), 10) || 0;
+            var pagine = root.querySelector('.ovt-pagine');
+            var numeri = pagine ? pagine.querySelector('.ovt-numeri') : null;
+            var vaiPiano = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
+            function visibili() { return voci.filter(function (v) { return !v.hidden; }); }
+            function quantePagine() { return perPagina ? Math.max(1, Math.ceil(visibili().length / perPagina)) : 1; }
+            function disegnaPagine(tot) {
+                if (!pagine) { return; }
+                pagine.hidden = tot === 1;
+                while (numeri.firstChild) { numeri.removeChild(numeri.firstChild); }
+                var prima = 0;
+                Array.from({ length: tot }, function (x, i) { return i + 1; }).filter(function (n) {
+                    return n === 1 ? true : (n === tot ? true : [0, 1].indexOf(Math.abs(n - stato.pag)) !== -1);
+                }).forEach(function (n) {
+                    if (prima ? n - prima !== 1 : false) {
+                        var salto = document.createElement('span');
+                        salto.className = 'ovt-salto';
+                        salto.setAttribute('aria-hidden', 'true');
+                        salto.textContent = '\u2026';
+                        numeri.appendChild(salto);
+                    }
+                    var b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'ovt-filtro' + (n === stato.pag ? ' is-on' : '');
+                    b.textContent = String(n);
+                    b.setAttribute('data-n', String(n));
+                    b.setAttribute('aria-label', pagine.getAttribute('data-pagina').replace('%s', String(n)));
+                    if (n === stato.pag) { b.setAttribute('aria-current', 'page'); }
+                    numeri.appendChild(b);
+                    prima = n;
+                });
+                pagine.querySelector('[data-pag="-1"]').disabled = stato.pag === 1;
+                pagine.querySelector('[data-pag="1"]').disabled = stato.pag === tot;
+            }
+            function impagina(scorri) {
+                var tot = quantePagine();
+                stato.pag = Math.min(Math.max(1, stato.pag), tot);
+                voci.forEach(function (v) { v.classList.remove('ovt-fuori'); });
+                if (perPagina) {
+                    visibili().forEach(function (v, i) { v.classList.toggle('ovt-fuori', Math.floor(i / perPagina) + 1 !== stato.pag); });
+                }
+                disegnaPagine(tot);
+                if (scorri) {
+                    var su = root.getBoundingClientRect().top;
+                    if (Math.sign(su) === -1) { window.scrollTo({ top: su + window.pageYOffset - 24, behavior: vaiPiano ? 'auto' : 'smooth' }); }
+                }
+            }
+            // La pagina che contiene un tema (aperto dall'indirizzo, o l'ultimo guardato nel visore).
+            function paginaDi(v) {
+                var i = visibili().indexOf(v);
+                if (perPagina ? i !== -1 : false) { stato.pag = Math.floor(i / perPagina) + 1; impagina(false); }
+            }
+            if (pagine) {
+                pagine.addEventListener('click', function (e) {
+                    var b = e.target.closest ? e.target.closest('button') : null;
+                    if (!b ? true : b.disabled) { return; }
+                    stato.pag = b.hasAttribute('data-n') ? parseInt(b.getAttribute('data-n'), 10) : stato.pag + parseInt(b.getAttribute('data-pag'), 10);
+                    impagina(true);
+                });
+            }
             var affina = [].slice.call(root.querySelectorAll('.ovt-affina-sel'));
             var cerca = root.querySelector('.ovt-cerca-in'), azzera = root.querySelector('.ovt-cerca-x');
             var vuoto = root.querySelector('.ovt-vuoto');
@@ -686,6 +766,8 @@ class Olobuild_ThemeShowcase_Tile extends Olobuild_Tile_Base {
                 }
                 var visti = 0;
                 voci.forEach(function (v) { v.hidden = !passa(v, stato.cat, stato.req); if (!v.hidden) { visti++; } });
+                stato.pag = 1;
+                impagina(false);
                 if (vuoto) {
                     vuoto.hidden = visti !== 0;
                     var p = vuoto.querySelector('p');
@@ -752,6 +834,8 @@ class Olobuild_ThemeShowcase_Tile extends Olobuild_Tile_Base {
                     }
                 });
             });
+            // All'apertura: la prima pagina (dal visore aperto da un indirizzo si va poi a quella del tema).
+            impagina(false);
             <?php if ( $builder ) : ?>
         })();
         </script>
@@ -854,6 +938,8 @@ class Olobuild_ThemeShowcase_Tile extends Olobuild_Tile_Base {
                 togli();
                 schermo.classList.remove('is-attesa');
                 document.documentElement.classList.remove('ovt-aperto');
+                // Chiudendo si torna alla pagina dell'ultimo tema guardato (col visore si sfogliano anche le altre pagine).
+                if (attuale) { paginaDi(attuale.closest('.ovt-voce')); ritorno = attuale; }
                 attuale = null;
                 scelta = '';
                 segnaPalette();
@@ -938,6 +1024,7 @@ class Olobuild_ThemeShowcase_Tile extends Olobuild_Tile_Base {
                 var a = card(h.slice(6));
                 if (!a) { return; }
                 if (a.closest('.ovt-voce').hidden) { filtra('', ''); }
+                paginaDi(a.closest('.ovt-voce'));
                 mostra(a, '');
             }
             window.addEventListener('popstate', function () { spinto = false; dallIndirizzo(); });

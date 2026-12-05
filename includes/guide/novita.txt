@@ -3,6 +3,9 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1518 - 2026-12-05 (Vetrina temi: 50 temi per pagina)
+- Vetrina temi: nuova impostazione «Temi per pagina», 50 di partenza. Oltre quel numero i temi si dividono in pagine, coi numeri e le frecce sotto la griglia; i filtri e la ricerca contano sempre tutti i temi e riportano alla prima pagina, e nel visore le frecce passano a tutti i temi filtrati. 0 = tutti in una pagina, come prima.
+
 ## v1.4.1517 - 2026-12-05 (Pro Slider: la slide modello può restare senza articoli)
 - Pro Slider › Slide dagli articoli: nuovo interruttore «Senza articoli tieni la slide». Se la ricerca non trova niente, la slide modello resta al suo posto senza i livelli coi dati dell'articolo, invece di sparire. Serve quando la slide ha anche altro, per esempio il marchio con un riquadro del prossimo spettacolo: finiti gli spettacoli in programma, resta il marchio. Spento, tutto come prima.
 
