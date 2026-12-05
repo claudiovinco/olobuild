@@ -3,6 +3,9 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1517 - 2026-12-05 (Pro Slider: la slide modello può restare senza articoli)
+- Pro Slider › Slide dagli articoli: nuovo interruttore «Senza articoli tieni la slide». Se la ricerca non trova niente, la slide modello resta al suo posto senza i livelli coi dati dell'articolo, invece di sparire. Serve quando la slide ha anche altro, per esempio il marchio con un riquadro del prossimo spettacolo: finiti gli spettacoli in programma, resta il marchio. Spento, tutto come prima.
+
 ## v1.4.1516 - 2026-12-05 (Tile: ogni icona al suo posto, colori giusti sui temi scuri, partenze piene)
 - Ogni tile ha la sua icona, anche quelle di OLObooking e OLOtutor, nella barra laterale, nel pannello Inserisci, nella Struttura e nella ricerca rapida (prima molte avevano un quadrato generico).
 - Temi scuri: titoli, citazioni e schede seguono il colore del testo del tema. Prima, senza un colore scelto, titoli e citazioni restavano grigio scuro e alcune schede bianche, con il testo chiaro sopra (Titolo, Section Header, Contenuto, Icon Box, Pannello, Griglia articoli, Griglia Presenze, Info Cards, Hover List, Schede prodotto, Lista prezzi, Sitemap, Ricerca Live, News Ticker, Author Box, Mega Menu).

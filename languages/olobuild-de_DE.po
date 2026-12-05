@@ -62788,3 +62788,16 @@ msgstr "Karten wählen"
 
 msgid "Spring, un cortometraggio di Blender Studio: al suo posto metti il tuo video."
 msgstr "Spring, ein Kurzfilm von Blender Studio: setze an seine Stelle dein eigenes Video."
+
+#: 1.4.1517
+msgid "Senza articoli tieni la slide"
+msgstr "Ohne Beiträge die Folie behalten"
+
+
+#: 1.4.1517
+msgid "Se la ricerca non trova niente la slide modello resta, senza i livelli coi dati dell’articolo e senza gli altri livelli del loro Gruppo (un riquadro, un fondo, un titoletto); spento, sul sito la slide non c’è."
+msgstr "Wenn die Suche nichts findet, bleibt die Vorlagenfolie, ohne die Ebenen mit den Daten des Beitrags und ohne die anderen Ebenen ihrer Gruppe (ein Kasten, ein Hintergrund, eine Überzeile); ausgeschaltet gibt es die Folie auf der Website nicht."
+
+#: 1.4.1517
+msgid "Il gruppo in cui il livello sta nel pannello Livelli. Vuoto, va da solo nel gruppo di quello che fa: una scelta, i veli, i testi e i pulsanti… Sul sito non si vede; conta solo con «Senza articoli tieni la slide»: se un livello del gruppo ha i dati dell’articolo, senza articoli sparisce tutto il gruppo."
+msgstr "Die Gruppe, in der die Ebene im Ebenen-Bereich steht. Leer kommt sie von selbst in die Gruppe dessen, was sie tut: eine Auswahl, die Schleier, die Texte und die Schaltflächen… Auf der Website sieht man sie nicht; sie zählt nur mit «Ohne Beiträge die Folie behalten»: hat eine Ebene der Gruppe die Daten des Beitrags, verschwindet ohne Beiträge die ganze Gruppe."

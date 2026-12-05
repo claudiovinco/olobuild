@@ -381,6 +381,11 @@
           <span class="if-modello-et">{{ t('Solo articoli con la foto') }}</span>
           <FieldToggle :model-value="!!effectiveValue.solo_con_foto" @update:model-value="onFieldUpdate({ ...effectiveValue, solo_con_foto: !!$event })" />
         </label>
+        <!-- 1.4.1517: una slide modello che ha anche altro (il marchio, un testo fisso) può restare quando non c'è niente -->
+        <div v-if="effectiveValue && effectiveValue.enabled" class="if-modello">
+          <span class="if-modello-et">{{ t('Senza articoli tieni la slide') }}<InfoTip :titolo="t('Senza articoli tieni la slide')" :testo="t('Se la ricerca non trova niente la slide modello resta, senza i livelli coi dati dell’articolo e senza gli altri livelli del loro Gruppo (un riquadro, un fondo, un titoletto); spento, sul sito la slide non c’è.')" /></span>
+          <FieldToggle :model-value="effectiveValue.senza_contenuti === 'tieni'" @update:model-value="onFieldUpdate({ ...effectiveValue, senza_contenuti: $event ? 'tieni' : 'togli' })" />
+        </div>
         <div v-if="effectiveValue && effectiveValue.enabled" class="if-modello">
           <label class="if-modello-et">{{ t('Slide modello') }}<InfoTip :titolo="t('Slide modello')" :testo="t('Sul sito questa slide si ripete una volta per ogni articolo trovato, al suo posto; le altre slide restano dove sono. Nei suoi livelli metti i dati dell’articolo coi pulsanti dell’editor (Dato, Foto dell’articolo, Link dell’articolo).')" /></label>
           <NumberScrubber

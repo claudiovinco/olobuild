@@ -61704,3 +61704,16 @@ msgstr "Choose the cards"
 
 msgid "Spring, un cortometraggio di Blender Studio: al suo posto metti il tuo video."
 msgstr "Spring, a short film by Blender Studio: put your own video in its place."
+
+#: 1.4.1517
+msgid "Senza articoli tieni la slide"
+msgstr "Keep the slide with no posts"
+
+
+#: 1.4.1517
+msgid "Se la ricerca non trova niente la slide modello resta, senza i livelli coi dati dell’articolo e senza gli altri livelli del loro Gruppo (un riquadro, un fondo, un titoletto); spento, sul sito la slide non c’è."
+msgstr "If the search finds nothing the template slide stays, without the layers with the post data and without the other layers of their Group (a box, a background, a small heading); off, the slide is not on the site."
+
+#: 1.4.1517
+msgid "Il gruppo in cui il livello sta nel pannello Livelli. Vuoto, va da solo nel gruppo di quello che fa: una scelta, i veli, i testi e i pulsanti… Sul sito non si vede; conta solo con «Senza articoli tieni la slide»: se un livello del gruppo ha i dati dell’articolo, senza articoli sparisce tutto il gruppo."
+msgstr "The group the layer sits in, in the Layers panel. Empty, it goes by itself into the group of what it does: a choice, the veils, the texts and the buttons… It is not seen on the site; it only counts with «Keep the slide with no posts»: if a layer of the group has the post data, with no posts the whole group disappears."

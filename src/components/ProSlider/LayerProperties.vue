@@ -11,7 +11,7 @@
         </div>
         <!-- Il gruppo del pannello Livelli (1.4.1424): vuoto = quello che fa il livello (una scelta, i veli, i testi…) -->
         <div class="mb-mt-1.5 mb-font-normal">
-          <label class="mps-label mb-flex mb-items-center mb-gap-1">{{ t('Gruppo') }}<InfoTip :testo="t('Il gruppo in cui il livello sta nel pannello Livelli. Vuoto, va da solo nel gruppo di quello che fa: una scelta, i veli, i testi e i pulsanti… Serve solo a te: sul sito non si vede.')" :titolo="t('Gruppo')" /></label>
+          <label class="mps-label mb-flex mb-items-center mb-gap-1">{{ t('Gruppo') }}<InfoTip :testo="t('Il gruppo in cui il livello sta nel pannello Livelli. Vuoto, va da solo nel gruppo di quello che fa: una scelta, i veli, i testi e i pulsanti… Sul sito non si vede; conta solo con «Senza articoli tieni la slide»: se un livello del gruppo ha i dati dell’articolo, senza articoli sparisce tutto il gruppo.')" :titolo="t('Gruppo')" /></label>
           <input :value="layer.gruppo || ''" @input="up('gruppo', $event.target.value)" class="mps-input" :placeholder="gruppoAutomatico" list="mps-nomi-gruppi" />
           <datalist id="mps-nomi-gruppi">
             <option v-for="n in nomiGruppi" :key="n" :value="n" />

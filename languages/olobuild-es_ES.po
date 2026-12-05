@@ -62665,3 +62665,16 @@ msgstr "Elegir las tarjetas"
 
 msgid "Spring, un cortometraggio di Blender Studio: al suo posto metti il tuo video."
 msgstr "Spring, un cortometraje de Blender Studio: pon tu vídeo en su lugar."
+
+#: 1.4.1517
+msgid "Senza articoli tieni la slide"
+msgstr "Sin entradas, mantener la diapositiva"
+
+
+#: 1.4.1517
+msgid "Se la ricerca non trova niente la slide modello resta, senza i livelli coi dati dell’articolo e senza gli altri livelli del loro Gruppo (un riquadro, un fondo, un titoletto); spento, sul sito la slide non c’è."
+msgstr "Si la búsqueda no encuentra nada, la diapositiva modelo se queda, sin las capas con los datos de la entrada y sin las demás capas de su Grupo (un recuadro, un fondo, un antetítulo); apagado, la diapositiva no aparece en el sitio."
+
+#: 1.4.1517
+msgid "Il gruppo in cui il livello sta nel pannello Livelli. Vuoto, va da solo nel gruppo di quello che fa: una scelta, i veli, i testi e i pulsanti… Sul sito non si vede; conta solo con «Senza articoli tieni la slide»: se un livello del gruppo ha i dati dell’articolo, senza articoli sparisce tutto il gruppo."
+msgstr "El grupo en el que está la capa en el panel Capas. Vacío, va solo al grupo de lo que hace: una elección, los velos, los textos y los botones… En el sitio no se ve; solo cuenta con «Sin entradas, mantener la diapositiva»: si una capa del grupo tiene los datos de la entrada, sin entradas desaparece todo el grupo."
