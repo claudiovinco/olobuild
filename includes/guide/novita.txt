@@ -3,6 +3,9 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1519 - 2026-12-05 (Svuota tutto: solo la cache di Olobuild)
+- Performance › «Svuota tutto» e Strumenti › «Cancella file e dati» tolgono solo la cache di Olobuild. Prima cancellavano anche i dati temporanei degli altri plugin OLO: sul sito del negozio OLOtheme sparivano i permessi per scaricare gli aggiornamenti, e i siti che stavano aggiornando un plugin OLO ricevevano «Download failed».
+
 ## v1.4.1518 - 2026-12-05 (Vetrina temi: 50 temi per pagina)
 - Vetrina temi: nuova impostazione «Temi per pagina», 50 di partenza. Oltre quel numero i temi si dividono in pagine, coi numeri e le frecce sotto la griglia; i filtri e la ricerca contano sempre tutti i temi e riportano alla prima pagina, e nel visore le frecce passano a tutti i temi filtrati. 0 = tutti in una pagina, come prima.
 
