@@ -3,6 +3,10 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1520 - 2026-12-05 (Menu del telefono: frecce visibili e descrizioni delle voci)
+- Mega Menu, menu del telefono a schermo intero: le frecce dei sottomenu prendono il «Colore indicatore» o, se è vuoto, il colore del testo del pannello. Prima erano bianche fisse, e su un pannello chiaro non si vedevano. Anche i filetti fra le voci e il fondo dei sottomenu seguono il colore del testo; sui pannelli scuri non cambia niente.
+- Mega Menu: con «Mostra descrizioni» la descrizione di ogni voce del menu di WordPress compare anche nel menu del telefono, in una riga piccola sotto il nome: nel pannello laterale, a schermo intero, nel menu a tendina e nei sottomenu a pannelli.
+
 ## v1.4.1519 - 2026-12-05 (Svuota tutto: solo la cache di Olobuild)
 - Performance › «Svuota tutto» e Strumenti › «Cancella file e dati» tolgono solo la cache di Olobuild. Prima cancellavano anche i dati temporanei degli altri plugin OLO: sul sito del negozio OLOtheme sparivano i permessi per scaricare gli aggiornamenti, e i siti che stavano aggiornando un plugin OLO ricevevano «Download failed».
 
