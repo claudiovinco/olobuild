@@ -62752,3 +62752,16 @@ msgstr "Choisir les cartes"
 
 msgid "Spring, un cortometraggio di Blender Studio: al suo posto metti il tuo video."
 msgstr "Spring, un court métrage de Blender Studio : mettez votre vidéo à sa place."
+
+#: 1.4.1517
+msgid "Senza articoli tieni la slide"
+msgstr "Sans articles, garder la diapositive"
+
+
+#: 1.4.1517
+msgid "Se la ricerca non trova niente la slide modello resta, senza i livelli coi dati dell’articolo e senza gli altri livelli del loro Gruppo (un riquadro, un fondo, un titoletto); spento, sul sito la slide non c’è."
+msgstr "Si la recherche ne trouve rien, la diapositive modèle reste, sans les calques avec les données de l’article et sans les autres calques de leur Groupe (un cadre, un fond, un surtitre) ; désactivé, la diapositive n’apparaît pas sur le site."
+
+#: 1.4.1517
+msgid "Il gruppo in cui il livello sta nel pannello Livelli. Vuoto, va da solo nel gruppo di quello che fa: una scelta, i veli, i testi e i pulsanti… Sul sito non si vede; conta solo con «Senza articoli tieni la slide»: se un livello del gruppo ha i dati dell’articolo, senza articoli sparisce tutto il gruppo."
+msgstr "Le groupe dans lequel le calque se trouve dans le panneau Calques. Vide, il va tout seul dans le groupe de ce qu’il fait : un choix, les voiles, les textes et les boutons… Il ne se voit pas sur le site ; il ne compte qu’avec « Sans articles, garder la diapositive » : si un calque du groupe a les données de l’article, sans articles tout le groupe disparaît."

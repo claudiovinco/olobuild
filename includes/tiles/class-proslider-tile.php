@@ -465,6 +465,9 @@ class Olobuild_ProSlider_Tile extends Olobuild_Tile_Base {
      * posto, una volta per ogni contenuto trovato; le altre slide restano dove sono. In livelli e sfondo i segnaposto di
      * OLObuild ({post_title}, {post_excerpt}, {featured_image}, {post_url}…) prendono i valori di quel contenuto.
      * Senza contenuti la slide modello sul sito non c'è; nel builder resta coi segnaposto, per vederla e modificarla.
+     * Con «Senza articoli tieni la slide» (`senza_contenuti` = 'tieni', 1.4.1517) resta invece al suo posto, senza i
+     * livelli coi dati dell'articolo: una slide che ha anche altro (la prima di Aurona, col marchio e il riquadro del
+     * prossimo spettacolo) non sparisce quando non c'è niente da mostrare.
      *
      * @param array $slides Le slide salvate.
      * @param array $s      Impostazioni della tile.
@@ -481,7 +484,11 @@ class Olobuild_ProSlider_Tile extends Olobuild_Tile_Base {
         $trovati = ( new Olobuild_Dynamic_Content() )->resolve_query( $q );
         if ( empty( $trovati ) ) {
             if ( empty( $s['_builder_mode'] ) ) {
-                array_splice( $slides, $modello, 1 );
+                if ( 'tieni' === ( $q['senza_contenuti'] ?? '' ) ) {
+                    $slides[ $modello ] = $this->senza_segnaposto( $slides[ $modello ] );
+                } else {
+                    array_splice( $slides, $modello, 1 );
+                }
             }
             return $slides;
         }
@@ -535,6 +542,47 @@ class Olobuild_ProSlider_Tile extends Olobuild_Tile_Base {
         }
         $copia['layers'] = $tenuti;
         return $copia;
+    }
+
+    /**
+     * La slide modello quando non ci sono articoli e va tenuta (1.4.1517): via i livelli che hanno un segnaposto
+     * (testo, indirizzo del pulsante o dell'azione, foto) e, se sono in un Gruppo, tutto il loro gruppo (il riquadro,
+     * il fondo, l'occhiello che stanno coi dati); via la foto o il video dello sfondo se vengono dall'articolo; dal
+     * nome della linguetta si tolgono i segnaposto e i separatori rimasti ai bordi.
+     *
+     * @param array $slide La slide modello.
+     * @return array
+     */
+    private function senza_segnaposto( $slide ) {
+        $ha = static function ( $v ) {
+            return is_string( $v ) && false !== strpos( $v, '{' )
+                && preg_match( '/\{(' . implode( '|', Olobuild_Dynamic_Content::TOKENS ) . ')(?::[^}]+)?\}/', $v );
+        };
+        if ( ! empty( $slide['layers'] ) && is_array( $slide['layers'] ) ) {
+            $coi_dati = static function ( $l ) use ( $ha ) {
+                return $ha( $l['content'] ?? '' ) || $ha( $l['buttonUrl'] ?? '' ) || $ha( $l['imageSrc'] ?? '' ) || $ha( $l['action']['url'] ?? '' );
+            };
+            $gruppi = [];
+            foreach ( $slide['layers'] as $l ) {
+                $g = is_array( $l ) ? trim( (string) ( $l['gruppo'] ?? '' ) ) : '';
+                if ( '' !== $g && $coi_dati( $l ) ) {
+                    $gruppi[ $g ] = true;
+                }
+            }
+            $slide['layers'] = array_values( array_filter( $slide['layers'], static function ( $l ) use ( $coi_dati, $gruppi ) {
+                return is_array( $l ) && ! $coi_dati( $l ) && ! isset( $gruppi[ trim( (string) ( $l['gruppo'] ?? '' ) ) ] );
+            } ) );
+        }
+        foreach ( [ 'image', 'video' ] as $k ) {
+            if ( isset( $slide['background'][ $k ] ) && $ha( $slide['background'][ $k ] ) ) {
+                $slide['background'][ $k ] = '';
+            }
+        }
+        if ( isset( $slide['tabLabel'] ) && $ha( $slide['tabLabel'] ) ) {
+            $nome = preg_replace( '/\{(' . implode( '|', Olobuild_Dynamic_Content::TOKENS ) . ')(?::[^}]+)?\}/', '', (string) $slide['tabLabel'] );
+            $slide['tabLabel'] = (string) preg_replace( '/^[\s·•|–—:-]+|[\s·•|–—:-]+$/u', '', (string) $nome );
+        }
+        return $slide;
     }
 
     /** Il valore aveva un segnaposto e, riempito, non dice niente? (il testo senza tag) */
