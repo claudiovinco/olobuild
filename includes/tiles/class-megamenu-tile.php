@@ -1884,7 +1884,7 @@ class Olobuild_MegaMenu_Tile extends Olobuild_Tile_Base {
         /* Fullscreen header: logo + close */
         .<?php echo $uid; ?> .olo-mm-fs-header {
             display: flex; align-items: center; justify-content: space-between;
-            padding: 16px 24px; border-bottom: 1px solid rgba(255,255,255,.1);
+            padding: 16px 24px; border-bottom: 1px solid color-mix(in srgb, <?php echo $mob_tc; ?> 10%, transparent);
         }
         .<?php echo $uid; ?> .olo-mm-fs-logo img {
             max-height: 40px; width: auto;
@@ -1936,7 +1936,7 @@ class Olobuild_MegaMenu_Tile extends Olobuild_Tile_Base {
             color: <?php echo $mob_tc; ?>; text-decoration: none;
             font-size: <?php echo $mob_link_size > 0 ? $mob_link_size : 22; ?>px;
             <?php if ( $mob_link_fam !== '' ) : ?>font-family: <?php echo $mob_link_fam; ?>; font-weight: 400; letter-spacing: .02em;<?php else : ?>font-weight: 600;<?php endif; ?>
-            border-bottom: 1px solid rgba(255,255,255,.1);
+            border-bottom: 1px solid color-mix(in srgb, <?php echo $mob_tc; ?> 10%, transparent);
         }
         /* Voce della pagina corrente (anche la madre di una sottopagina): accento mobile */
         .<?php echo $uid; ?> .olo-mm-fs-nav li.olo-mm-dp-active > a,
@@ -1952,15 +1952,17 @@ class Olobuild_MegaMenu_Tile extends Olobuild_Tile_Base {
             font-size: 12px; font-weight: 600; letter-spacing: .1em; margin-right: 16px; vertical-align: middle;
         }
         .<?php echo $uid; ?> .olo-mm-fs-foot {
-            margin-top: auto; padding: 24px; border-top: 1px solid rgba(255,255,255,.1);
+            margin-top: auto; padding: 24px; border-top: 1px solid color-mix(in srgb, <?php echo $mob_tc; ?> 10%, transparent);
             display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
         }
         .<?php echo $uid; ?> .olo-mm-fs-foot span { color: <?php echo $mob_hc; ?>; font-size: 12px; letter-spacing: .04em; }
         .<?php echo $uid; ?> .olo-mm-fs-foot a { color: <?php echo $mob_acc; ?>; font-weight: 600; font-size: 13px; text-decoration: none; }
         .<?php echo $uid; ?>.olo-mm-mob-active .olo-mm-fullscreen { display: flex !important; flex-direction: column; }
-        .<?php echo $uid; ?> .olo-mm-fullscreen .olo-mm-dp-chevron { color: rgba(255,255,255,.5); }
+        /* Freccia dei sottomenu a tutto schermo: il «Colore indicatore», se no il testo del pannello a metà
+           (prima bianco fisso: sui pannelli chiari non si vedeva, 5 dic 2026). Coi colori di sempre resta identica. */
+        .<?php echo $uid; ?> .olo-mm-fullscreen .olo-mm-dp-chevron { color: <?php echo $tgl_color ?: 'color-mix(in srgb, ' . $mob_tc . ' 50%, transparent)'; ?>; }
         .<?php echo $uid; ?> .olo-mm-fullscreen .olo-mm-dp-sub {
-            background: rgba(255,255,255,.05);
+            background: color-mix(in srgb, <?php echo $mob_tc; ?> 5%, transparent);
         }
         .<?php echo $uid; ?> .olo-mm-fullscreen .olo-mm-dp-sub li a {
             color: <?php echo $mob_tc; ?>; opacity: .7;
@@ -1969,6 +1971,18 @@ class Olobuild_MegaMenu_Tile extends Olobuild_Tile_Base {
 <?php
         // I blocchi qui sotto partono dalla colonna 0: dove non servono non lasciano nemmeno
         // uno spazio, e l'HTML delle tile che non li usano resta identico byte per byte.
+        // Descrizioni delle voci nel menu del telefono (testo_voce_mobile): titolo e riga piccola in un blocco solo,
+        // così numeri e frecce dei disegni delle voci restano ai lati. Il colore segue la voce (anche la corrente).
+        if ( ! empty( $s['show_descriptions'] ) ) : ?>
+        .<?php echo $uid; ?> .olo-mm-voce { display: inline-block; vertical-align: middle; min-width: 0; max-width: 100%; }
+        .<?php echo $uid; ?> .olo-mm-mob-nav > li > .olo-mm-mob-toggle { text-align: start; }
+        .<?php echo $uid; ?> .olo-mm-mob-desc {
+            display: block; margin-top: .2em; font-family: var(--olo-font-family, inherit); font-size: 13px; font-weight: 400;
+            line-height: 1.35; letter-spacing: normal; text-transform: none; white-space: normal;
+            color: color-mix(in srgb, currentColor 70%, transparent);
+        }
+<?php endif; ?>
+<?php
         // Fullscreen: niente scorrimento laterale col dito.
         if ( $mob_style === 'fullscreen' ) : ?>
         .<?php echo $uid; ?> .olo-mm-fullscreen { overflow-x: hidden; }
@@ -2610,6 +2624,24 @@ class Olobuild_MegaMenu_Tile extends Olobuild_Tile_Base {
         // Un token o un altro colore: bianco o nero dalla luminosità vera, col colore relativo (OKLCH). Il «contrasto»
         // dei ruoli della Palette non bastava: un accento giallo portava il testo bianco (1,5:1).
         return 'oklch(from ' . $col . ' clamp(0, calc((0.6 - l) * 1000), 1) 0 0)';
+    }
+
+    /**
+     * Il testo di una voce del menu del telefono: il titolo e, con «Mostra descrizioni», la descrizione della voce del
+     * menu di WordPress in una riga piccola sotto (1.4.1520: prima valeva solo per il computer). Senza descrizione il
+     * markup resta quello di prima.
+     *
+     * @param WP_Post $item   Voce del menu.
+     * @param bool    $mostra Mostra descrizioni.
+     * @return string HTML sicuro.
+     */
+    private function testo_voce_mobile( $item, $mostra ) {
+        $titolo = esc_html( (string) ( $item->title ?? '' ) );
+        $desc   = $mostra ? trim( (string) ( $item->description ?? '' ) ) : '';
+        if ( '' === $desc ) {
+            return $titolo;
+        }
+        return '<span class="olo-mm-voce">' . $titolo . '<span class="olo-mm-mob-desc">' . esc_html( $desc ) . '</span></span>';
     }
 
     /**
@@ -3596,12 +3628,12 @@ class Olobuild_MegaMenu_Tile extends Olobuild_Tile_Base {
                             <?php if ( $has_sub ) : ?>
                                 <?php if ( $mob_glink ) : ?>
                                 <div class="olo-mm-mob-item">
-                                    <a href="<?php echo esc_url( $item->url ); ?>"<?php echo $this->aria_corrente( $item->url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed literal attribute ?>><?php echo esc_html( $item->title ); ?></a>
+                                    <a href="<?php echo esc_url( $item->url ); ?>"<?php echo $this->aria_corrente( $item->url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed literal attribute ?>><?php echo $this->testo_voce_mobile( $item, $show_desc ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- testo_voce_mobile(): esc_html() ?></a>
                                     <button class="olo-mm-mob-toggle" type="button" aria-expanded="<?php echo $mob_aperto ? 'true' : 'false'; ?>" aria-label="<?php echo esc_attr( sprintf( olobuild_t( 'Apri %s' ), $item->title ) ); ?>"><span class="olo-mm-mob-chevron"><?php echo $toggle_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG markup from get_toggle_svg() (hardcoded strings + intval size) ?></span></button>
                                 </div>
                                 <?php else : ?>
                                 <button class="olo-mm-mob-toggle" type="button" aria-expanded="<?php echo $mob_aperto ? 'true' : 'false'; ?>">
-                                    <?php echo esc_html( $item->title ); ?>
+                                    <?php echo $this->testo_voce_mobile( $item, $show_desc ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- testo_voce_mobile(): esc_html() ?>
                                     <span class="olo-mm-mob-chevron"><?php echo $toggle_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG markup from get_toggle_svg() (hardcoded strings + intval size) ?></span>
                                 </button>
                                 <?php endif; ?>
@@ -3616,15 +3648,15 @@ class Olobuild_MegaMenu_Tile extends Olobuild_Tile_Base {
                                         <?php if ( ! empty( $gc ) ) : ?>
                                             <div class="olo-mm-mob-heading"><?php echo esc_html( $sub->title ); ?></div>
                                             <?php foreach ( $gc as $gci ) : ?>
-                                                <a href="<?php echo esc_url( $gci->url ); ?>"<?php echo $this->aria_corrente( $gci->url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed literal attribute ?>><?php echo esc_html( $gci->title ); ?></a>
+                                                <a href="<?php echo esc_url( $gci->url ); ?>"<?php echo $this->aria_corrente( $gci->url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed literal attribute ?>><?php echo $this->testo_voce_mobile( $gci, $show_desc ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- testo_voce_mobile(): esc_html() ?></a>
                                             <?php endforeach; ?>
                                         <?php else : ?>
-                                            <a href="<?php echo esc_url( $sub->url ); ?>"<?php echo $this->aria_corrente( $sub->url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed literal attribute ?>><?php echo esc_html( $sub->title ); ?></a>
+                                            <a href="<?php echo esc_url( $sub->url ); ?>"<?php echo $this->aria_corrente( $sub->url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed literal attribute ?>><?php echo $this->testo_voce_mobile( $sub, $show_desc ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- testo_voce_mobile(): esc_html() ?></a>
                                         <?php endif; ?>
                                     <?php endforeach; ?>
                                 </div>
                             <?php else : ?>
-                                <a href="<?php echo esc_url( $item->url ); ?>"<?php echo $this->aria_corrente( $item->url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed literal attribute ?>><?php echo esc_html( $item->title ); ?></a>
+                                <a href="<?php echo esc_url( $item->url ); ?>"<?php echo $this->aria_corrente( $item->url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed literal attribute ?>><?php echo $this->testo_voce_mobile( $item, $show_desc ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- testo_voce_mobile(): esc_html() ?></a>
                             <?php endif; ?>
                         </li>
                     <?php endforeach; ?>
@@ -3686,7 +3718,7 @@ class Olobuild_MegaMenu_Tile extends Olobuild_Tile_Base {
                             <li<?php echo $li_cls; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attribute string built with esc_attr() above ?>>
                                 <?php if ( $has_sub ) : ?>
                                 <div class="olo-mm-dp-item">
-                                    <a href="<?php echo esc_url( $item->url ); ?>"<?php echo $this->aria_corrente( $item->url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed literal attribute ?>><?php echo esc_html( $item->title ); ?></a>
+                                    <a href="<?php echo esc_url( $item->url ); ?>"<?php echo $this->aria_corrente( $item->url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed literal attribute ?>><?php echo $this->testo_voce_mobile( $item, $show_desc ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- testo_voce_mobile(): esc_html() ?></a>
                                     <button class="olo-mm-dp-chevron" type="button" aria-label="<?php echo esc_attr( olobuild_t( 'Espandi' ) ); ?>" aria-expanded="<?php echo $dp_aperto ? 'true' : 'false'; ?>"><?php echo $toggle_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG markup from get_toggle_svg() (hardcoded strings + intval size) ?></button>
                                 </div>
                                 <ul class="olo-mm-dp-sub">
@@ -3706,7 +3738,7 @@ class Olobuild_MegaMenu_Tile extends Olobuild_Tile_Base {
                                         <li<?php echo $sc; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attribute string built with esc_attr() above ?>>
                                             <?php if ( ! empty($gc) ) : ?>
                                             <div class="olo-mm-dp-item">
-                                                <a href="<?php echo esc_url( $sub->url ); ?>"<?php echo $this->aria_corrente( $sub->url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed literal attribute ?>><?php echo esc_html( $sub->title ); ?></a>
+                                                <a href="<?php echo esc_url( $sub->url ); ?>"<?php echo $this->aria_corrente( $sub->url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed literal attribute ?>><?php echo $this->testo_voce_mobile( $sub, $show_desc ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- testo_voce_mobile(): esc_html() ?></a>
                                                 <button class="olo-mm-dp-chevron" type="button" aria-label="<?php echo esc_attr( olobuild_t( 'Espandi sottomenu' ) ); ?>" aria-expanded="<?php echo $dp_sub_aperto ? 'true' : 'false'; ?>"><?php echo $toggle_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG markup from get_toggle_svg() (hardcoded strings + intval size) ?></button>
                                             </div>
                                             <ul class="olo-mm-dp-sub">
@@ -3714,17 +3746,17 @@ class Olobuild_MegaMenu_Tile extends Olobuild_Tile_Base {
                                                 <li class="olo-mm-dp-parent-link"><a href="<?php echo esc_url( $sub->url ); ?>"<?php echo $this->aria_corrente( $sub->url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed literal attribute ?>><?php echo esc_html( $sub->title ); ?></a></li>
                                                 <?php endif; ?>
                                                 <?php foreach ( $gc as $gci ) : ?>
-                                                <li><a href="<?php echo esc_url( $gci->url ); ?>"<?php echo $this->aria_corrente( $gci->url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed literal attribute ?>><?php echo esc_html( $gci->title ); ?></a></li>
+                                                <li><a href="<?php echo esc_url( $gci->url ); ?>"<?php echo $this->aria_corrente( $gci->url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed literal attribute ?>><?php echo $this->testo_voce_mobile( $gci, $show_desc ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- testo_voce_mobile(): esc_html() ?></a></li>
                                                 <?php endforeach; ?>
                                             </ul>
                                             <?php else : ?>
-                                            <a href="<?php echo esc_url( $sub->url ); ?>"<?php echo $this->aria_corrente( $sub->url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed literal attribute ?>><?php echo esc_html( $sub->title ); ?></a>
+                                            <a href="<?php echo esc_url( $sub->url ); ?>"<?php echo $this->aria_corrente( $sub->url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed literal attribute ?>><?php echo $this->testo_voce_mobile( $sub, $show_desc ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- testo_voce_mobile(): esc_html() ?></a>
                                             <?php endif; ?>
                                         </li>
                                     <?php endforeach; ?>
                                 </ul>
                                 <?php else : ?>
-                                <a href="<?php echo esc_url( $item->url ); ?>"<?php echo $this->aria_corrente( $item->url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed literal attribute ?>><?php echo esc_html( $item->title ); ?></a>
+                                <a href="<?php echo esc_url( $item->url ); ?>"<?php echo $this->aria_corrente( $item->url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed literal attribute ?>><?php echo $this->testo_voce_mobile( $item, $show_desc ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- testo_voce_mobile(): esc_html() ?></a>
                                 <?php endif; ?>
                             </li>
                         <?php endforeach; ?>
@@ -4508,7 +4540,10 @@ class Olobuild_MegaMenu_Tile extends Olobuild_Tile_Base {
                 var top = drillTop();
                 if (!subEl || !top) return;
                 var tEl = li.querySelector(".olo-mm-mob-item > a, .olo-mm-mob-toggle, .olo-mm-dp-item > a");
-                var titolo = tEl ? tEl.textContent.trim() : "";
+                /* Il titolo senza la riga della descrizione (Mostra descrizioni). */
+                var tCopia = tEl ? tEl.cloneNode(true) : null;
+                if (tCopia) Array.prototype.forEach.call(tCopia.querySelectorAll(".olo-mm-mob-desc"), function(d) { d.parentNode.removeChild(d); });
+                var titolo = tCopia ? tCopia.textContent.trim() : "";
                 var layer = document.createElement("div");
                 layer.className = "olo-mm-drill";
                 layer.setAttribute("role", "group");
