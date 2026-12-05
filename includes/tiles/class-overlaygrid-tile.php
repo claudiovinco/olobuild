@@ -126,6 +126,8 @@ class Olobuild_OverlayGrid_Tile extends Olobuild_Tile_Base {
         $height    = absint( $s['height'] ) ?: 300;
         $obj_pos   = Olobuild_Tile_Utils::css_pos( $s, 'object_position' );
         $masonry   = ( ( $s['layout_mode'] ?? 'uniform' ) === 'masonry' );
+        // «A scorrimento» (5/12/2026): le stesse card in fila in uno slider UIkit (era la tile Overlay Slider).
+        $scorre    = ( ( $s['layout_mode'] ?? 'uniform' ) === 'slider' );
         // CORNICE DELLE IMMAGINI. Il punto focale di questa tile sta sulla chiave
         // GLOBALE `object_position` (una per tutte le card) e non su
         // `image_object_position`: si passa come default all'helper, così la chiave
@@ -337,6 +339,8 @@ class Olobuild_OverlayGrid_Tile extends Olobuild_Tile_Base {
             <?php endif; ?>
             /* Card con link: il fuoco da tastiera si vede */
             .<?php echo $uid; ?> a.uk-display-block:focus-visible { outline: 2px solid var(--olo-color-primary, #e1474f); outline-offset: 2px; }
+            .<?php echo $uid; ?> .olo-og-nav { color: #fff; background: rgba(0,0,0,.35); border-radius: 50%; padding: .625em; }
+            .<?php echo $uid; ?> .olo-og-nav:focus-visible, .<?php echo $uid; ?> .olo-og-dots a:focus-visible { outline: 2px solid var(--olo-color-primary, #e1474f); outline-offset: 2px; }
 
             /* Card non-immagine (text/icon/graphic) — niente placeholder grigio */
             /* Padding «Medio» della didascalia */
@@ -406,7 +410,7 @@ class Olobuild_OverlayGrid_Tile extends Olobuild_Tile_Base {
             if ( $cols_lap ) {
                 $fasce[] = [ 1200, 0, $columns ];
             }
-            foreach ( $fasce as $fascia ) {
+            foreach ( $scorre ? [] : $fasce as $fascia ) {
                 $n = (int) $fascia[2];
                 if ( $n < 2 ) {
                     continue;
@@ -428,7 +432,11 @@ class Olobuild_OverlayGrid_Tile extends Olobuild_Tile_Base {
         </style>
         <?php // phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped ?>
         <div class="<?php echo $wrap_class; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- class list built above from esc_attr()'d preset id, fixed literals and internal wp_rand() uid. ?>">
-            <div class="uk-child-width-1-<?php echo (int) $cols_mob; ?><?php echo $cols_tab ? ' uk-child-width-1-' . (int) $cols_tab . '@s' : ''; ?><?php echo $cols_lap ? ' uk-child-width-1-' . (int) $cols_lap . '@m uk-child-width-1-' . (int) $columns . '@l' : ' uk-child-width-1-' . (int) $columns . '@m'; ?> <?php echo $gap_class; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $gap_class built above from fixed literals + esc_attr(); $grid_attr is a fixed uk-grid literal. ?>" <?php echo $grid_attr; ?>>
+            <?php if ( $scorre ) : ?>
+            <div class="uk-position-relative uk-visible-toggle" tabindex="-1" uk-slider>
+                <div class="uk-slider-container">
+            <?php endif; ?>
+            <div class="<?php echo $scorre ? 'uk-slider-items uk-grid ' : ''; ?>uk-child-width-1-<?php echo (int) $cols_mob; ?><?php echo $cols_tab ? ' uk-child-width-1-' . (int) $cols_tab . '@s' : ''; ?><?php echo $cols_lap ? ' uk-child-width-1-' . (int) $cols_lap . '@m uk-child-width-1-' . (int) $columns . '@l' : ' uk-child-width-1-' . (int) $columns . '@m'; ?> <?php echo $gap_class; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $gap_class built above from fixed literals + esc_attr(); $grid_attr is a fixed uk-grid literal. ?>" <?php echo $scorre ? '' : $grid_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed literal. ?>>
                 <?php foreach ( $items as $item ) :
                     $has_link    = ! empty( $item['link'] );
                     $link_url    = $has_link ? esc_url( $item['link'] ) : '';
@@ -517,6 +525,17 @@ class Olobuild_OverlayGrid_Tile extends Olobuild_Tile_Base {
                     </div>
                 <?php endforeach; ?>
             </div>
+            <?php if ( $scorre ) : ?>
+                </div>
+                <?php if ( ! isset( $s['show_arrows'] ) || ! empty( $s['show_arrows'] ) ) : ?>
+                <a class="olo-og-nav uk-position-center-left uk-position-small" href uk-slidenav-previous uk-slider-item="previous" role="button" aria-label="<?php echo esc_attr( olobuild_t( 'Card precedenti' ) ); ?>"></a>
+                <a class="olo-og-nav uk-position-center-right uk-position-small" href uk-slidenav-next uk-slider-item="next" role="button" aria-label="<?php echo esc_attr( olobuild_t( 'Card successive' ) ); ?>"></a>
+                <?php endif; ?>
+            </div>
+            <?php if ( ! isset( $s['show_dots'] ) || ! empty( $s['show_dots'] ) ) : ?>
+            <ul class="olo-og-dots uk-slider-nav uk-dotnav uk-flex-center uk-margin" aria-label="<?php echo esc_attr( olobuild_t( 'Scegli le card' ) ); ?>"></ul>
+            <?php endif; ?>
+            <?php endif; ?>
         </div>
         <?php
         $tfx_css = $this->tfx_css( $s, '.' . $uid );

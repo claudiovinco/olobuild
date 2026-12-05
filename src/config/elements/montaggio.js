@@ -9,7 +9,7 @@ import { t } from '@/i18n';
  *   fields[]      → clip · sequenza (nome, fotogrammi, partenza) · cosa mostrare
  *   styleFields[] → Aspetto (colori) · Testo · Forma (proporzione, raggio, tracce) · Disposizione
  */
-export default {
+const def = {
   type: 'montaggio',
   name: t('Montaggio'),
   icon: 'dashicons-video-alt2',
@@ -109,3 +109,12 @@ export default {
     ], description: t('Quando la colonna è stretta va comunque sotto.') },
   ],
 };
+
+// Le foto d'esempio del plugin, dall'indirizzo vero del plugin (giusto anche su un sito in una sottocartella).
+const DEMO = ((typeof window !== 'undefined' && window.oloData && window.oloData.pluginUrl) ? String(window.oloData.pluginUrl).replace(/\/$/, '') : '/wp-content/plugins/olobuild') + '/assets/img/demo/';
+// Appena trascinata (5/12/2026): le tre clip d'esempio con una foto (il plugin non ha video d'esempio), invece
+// dell'avviso «Aggiungi almeno una clip». Solo la partenza: i default restano come prima.
+const FOTO_CLIP = [DEMO + 'vaso.webp', DEMO + 'strada-colline.webp', DEMO + 'alba-nuvole.webp'];
+def.partenza = { ...(def.partenza || {}), clip: (def.defaults.clip || []).map((c, i) => ({ ...c, immagine: c.immagine || FOTO_CLIP[i % FOTO_CLIP.length] })) };
+
+export default def;

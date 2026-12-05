@@ -424,7 +424,7 @@ class Olobuild_Sitemap_Tile extends Olobuild_Tile_Base {
             .<?php echo $uid; ?> .olo-sm-bullet-check li::before { content:'✓  '; color:<?php echo $accent; ?>; font-weight:700; }
 
             <?php // Cards mode ?>
-            .<?php echo $uid; ?>.olo-sm-mode-cards .olo-sm-section { background:rgba(255,255,255,0.95); padding:18px 20px; border-radius:10px; box-shadow:0 2px 12px rgba(15,23,42,0.06); }
+            .<?php echo $uid; ?>.olo-sm-mode-cards .olo-sm-section { background:color-mix(in srgb, var(--olo-color-background, #ffffff) 95%, transparent); padding:18px 20px; border-radius:10px; box-shadow:0 2px 12px rgba(15,23,42,0.06); }
 
             <?php // Tree mode ?>
             .<?php echo $uid; ?>.olo-sm-mode-tree .olo-sm-section ul { padding-left:0; }
@@ -461,7 +461,7 @@ class Olobuild_Sitemap_Tile extends Olobuild_Tile_Base {
             .<?php echo $uid; ?> .olo-sm-search-wrap { margin-bottom:16px; grid-column:1 / -1; }
             .<?php echo $uid; ?> .olo-sm-search {
                 width:100%; padding:10px 14px; border:1px solid rgba(0,0,0,0.15); border-radius:8px;
-                font-size:14px; box-sizing:border-box; background:rgba(255,255,255,0.6);
+                font-size:14px; box-sizing:border-box; background:color-mix(in srgb, var(--olo-color-background, #ffffff) 60%, transparent);
             }
             .<?php echo $uid; ?> .olo-sm-search:focus { outline:none; border-color:<?php echo $accent; ?>; box-shadow:0 0 0 3px rgba(0,0,0,0.04); }
             .<?php echo $uid; ?> .olo-sm-hidden { display:none !important; }

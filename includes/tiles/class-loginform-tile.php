@@ -69,7 +69,7 @@ class Olobuild_Loginform_Tile extends Olobuild_Tile_Base {
         'input_padding'        => '11',
         'input_radius'         => '8',
         'submit_bg'            => '',
-        'submit_color'         => '#FFFFFF',
+        'submit_color'         => '', // vuoto = il testo sul primario della Palette (col bianco fisso, su un primario giallo non si leggeva)
         'submit_radius'        => '8',
         'submit_hover_bg'      => '',
         'link_color'           => '',

@@ -66,7 +66,7 @@ class Olobuild_ToggleBtn_Tile extends Olobuild_Tile_Base {
             if ( ! $in_canvas ) {
                 return '';
             }
-            return '<p class="olo-tb-avviso" style="margin:0;padding:.6em .9em;border:1px dashed var(--olo-color-danger, #EF4444);border-radius:.6em;color:var(--olo-color-danger, #EF4444);font-size:13px;line-height:1.4;text-align:center;">'
+            return '<p class="olo-tb-avviso" style="margin:0;padding:.6em .9em;border:1px dashed color-mix(in srgb, var(--olo-color-text, #1f2937) 30%, transparent);border-radius:.6em;color:var(--olo-color-text-muted, #6b7280);font-size:13px;line-height:1.4;text-align:center;">'
                 . esc_html( olobuild_t( 'Pulsante Toggle: scrivi nel Contenuto l\'ID della sezione da mostrare e nascondere (lo stesso del campo ID nelle Avanzate della sezione).' ) )
                 . '</p>';
         }

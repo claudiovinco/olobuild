@@ -61572,3 +61572,21 @@ msgstr "on %s"
 #: 1.4.1515
 msgid "Con i numeri, alto e basso contano sotto i 20 px (righe compatte); da 20 in su il margine cresce da solo con lo schermo, da 20 a 32 px."
 msgstr "With numbers, top and bottom count below 20 px (compact rows); from 20 up the spacing grows by itself with the screen, from 20 to 32 px."
+
+msgid "A scorrimento"
+msgstr "Scrolling"
+
+msgid "Nel mosaico le card con «Cella alta» o «Cella larga» occupano due righe o due colonne; l’altezza diventa quella di una riga. A scorrimento le card stanno in fila e si scorrono con le frecce, i puntini o il dito (prima era la tile Overlay Slider)."
+msgstr "In the mosaic, cards with “Tall cell” or “Wide cell” take two rows or two columns; the height becomes that of one row. When scrolling, the cards sit in a row and you scroll them with the arrows, the dots or a finger (this used to be the Overlay Slider tile)."
+
+msgid "Card precedenti"
+msgstr "Previous cards"
+
+msgid "Card successive"
+msgstr "Next cards"
+
+msgid "Scegli le card"
+msgstr "Choose the cards"
+
+msgid "Spring, un cortometraggio di Blender Studio: al suo posto metti il tuo video."
+msgstr "Spring, a short film by Blender Studio: put your own video in its place."

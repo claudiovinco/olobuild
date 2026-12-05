@@ -93,7 +93,7 @@ class Olobuild_Pricelist_Tile extends Olobuild_Tile_Base {
         $padding_sides = Olobuild_Tile_Utils::spacing_sides( $s['tile_padding'] ?? $s['padding'] ?? 14, [], [ 14, 14, 14, 14 ] );
         $padding       = Olobuild_Tile_Utils::sides_css( $padding_sides );
         $padding_x     = (int) $padding_sides['left'] . 'px';
-        $card_bg     = $this->safe_color_css( $s['card_bg'] ?? '' ) ?: 'rgba(255, 255, 255, 0.8)';
+        $card_bg     = $this->safe_color_css( $s['card_bg'] ?? '' ) ?: 'color-mix(in srgb, var(--olo-color-background, #ffffff) 80%, transparent)'; // il fondo del tema: col bianco fisso, nei temi scuri il testo chiaro non si leggeva (5/12/2026)
         $card_radius = Olobuild_Tile_Utils::radius_int( $s['card_border_radius'] ?? 12 );
         $card_radius_h = Olobuild_Tile_Utils::radius_hover( $s, 'card_border_radius_hover' );
         $card_border = Olobuild_Tile_Utils::border_color( $s['card_border_color'] ?? null, 'rgba(0, 0, 0, 0.06)' );

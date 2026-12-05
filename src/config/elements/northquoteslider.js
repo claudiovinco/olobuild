@@ -97,7 +97,9 @@ export default {
 
     { type: 'separator', label: t('Grafica') },
     { key: 'graphic_label', label: t('Etichetta sulla grafica'), type: 'text', placeholder: t('Vuoto = nessuna etichetta') },
-    { key: 'graphic_image', label: t('Immagine al posto della grafica'), type: 'image',
+    // segnaposto: false (5/12/2026): vuota vuol dire «la grafica»; col segnaposto grigio la tile nasceva con un riquadro
+    // chiaro vuoto al posto della scheda colorata.
+    { key: 'graphic_image', label: t('Immagine al posto della grafica'), type: 'image', segnaposto: false,
       description: t('Vuota: le linee topografiche disegnate dalla tile, nei colori di «Sfondo grafica» e «Linee punteggiate».') },
 
     { type: 'separator', label: t('Animazione') },

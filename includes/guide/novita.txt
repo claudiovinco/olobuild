@@ -3,6 +3,14 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1516 - 2026-12-05 (Tile: ogni icona al suo posto, colori giusti sui temi scuri, partenze piene)
+- Ogni tile ha la sua icona, anche quelle di OLObooking e OLOtutor, nella barra laterale, nel pannello Inserisci, nella Struttura e nella ricerca rapida (prima molte avevano un quadrato generico).
+- Temi scuri: titoli, citazioni e schede seguono il colore del testo del tema. Prima, senza un colore scelto, titoli e citazioni restavano grigio scuro e alcune schede bianche, con il testo chiaro sopra (Titolo, Section Header, Contenuto, Icon Box, Pannello, Griglia articoli, Griglia Presenze, Info Cards, Hover List, Schede prodotto, Lista prezzi, Sitemap, Ricerca Live, News Ticker, Author Box, Mega Menu).
+- Pulsanti ed etichette sul colore primario: la scritta prende da sola il chiaro o lo scuro della Palette quando il bianco non si legge (Login, Griglia, Match Fixtures).
+- Overlay Grid › Disposizione «A scorrimento»: le card in fila con frecce e puntini. Overlay Slider esce dall'elenco delle tile (le pagine che la usano restano come sono).
+- Appena trascinate, le tile mostrano com'è fatta la tile: Video con un cortometraggio d'esempio, Ghiera, Montaggio e Pellicole con le foto d'esempio, Menu Nav e Mega Menu con un menu del sito, le tile della scheda prodotto WooCommerce con un prodotto del negozio, il Selettore lingua con due lingue d'esempio. Sono solo nell'editor: sul sito non cambia niente finché non scegli i tuoi contenuti.
+- Avvisi delle tile in attesa di un dato (Pulsante Toggle, SoundCloud) in grigio neutro invece che in rosso.
+
 ## v1.4.1515 - 2026-12-04 (Lista: righe compatte; Spettacoli: l'anno)
 - Lista con i numeri: il Padding riga ora si vede e conta. Sotto i 20 px le righe diventano compatte (alto e basso crescono con lo schermo fino a 1,6 volte il valore); da 20 in su il margine resta quello di sempre, da 20 a 32 px, quindi le liste già fatte non cambiano.
 - Spettacoli: nuovo dato «Anno» (2026), da usare nella pagina dello spettacolo come {spettacolo:anno} e nel «Dato» del Pro Slider.

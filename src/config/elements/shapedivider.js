@@ -60,6 +60,10 @@ export default {
   },
 
   // ─── CONTENUTO ─────────────────────────────────────────────
+  // Appena trascinata (5/12/2026): una forma visibile; col colore della superficie (il default) si confondeva con la
+  // sezione e la tile sembrava vuota.
+  partenza: { color: 'color-mix(in srgb, var(--olo-color-primary, #e1474f) 22%, var(--olo-color-background, #ffffff))' },
+
   fields: [
     { key: 'flip_horizontal', label: t('Specchia orizzontale'), type: 'toggle' },
     { key: 'flip_vertical', label: t('Specchia verticale'), type: 'toggle' },

@@ -82,6 +82,14 @@ class Olobuild_LangSwitcher_Tile extends Olobuild_Tile_Base {
                 return '<p style="color:var(--olo-color-text-muted, #9CA3AF);text-align:center;font-size:12px;">Plugin Olo Lang non attivo.</p>';
             }
             $languages = Olo_Lang_Language::get_active_languages();
+            if ( count( $languages ) < 2 && ! empty( $s['_builder_mode'] ) ) {
+                // Nel builder, con una lingua sola: un esempio con italiano e inglese, perché la tile appena trascinata
+                // mostri com'è fatta (5/12/2026). Sul sito resta invisibile finché le lingue attive non sono due.
+                $languages = [
+                    [ 'code' => 'it', 'name' => 'Italiano', 'url' => '#' ],
+                    [ 'code' => 'en', 'name' => 'English', 'url' => '#' ],
+                ];
+            }
             if ( count( $languages ) < 2 ) {
                 return '';
             }

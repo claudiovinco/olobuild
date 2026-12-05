@@ -417,6 +417,7 @@
 
 <script setup>
 import { t } from '@/i18n';
+import { iconaTile } from '@/config/tileIcons';
 import { ref, reactive, computed, nextTick, watch } from 'vue';
 import { useTilesStore } from '@/stores/tiles';
 import { useBuilderStore } from '@/stores/builder';
@@ -892,7 +893,7 @@ function nodeIcon(type) {
     woo_upsells: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="6" height="8" rx="1"/><rect x="9" y="5" width="6" height="8" rx="1"/><rect x="16" y="5" width="6" height="8" rx="1"/><path d="M12 16v4M10 18l2-2 2 2"/></svg>',
     woo_wishlist: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z"/></svg>',
   };
-  var svg = icons[type] || '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="2" width="10" height="10" rx="2"/></svg>';
+  var svg = icons[type] || iconaTile(type, 14) || '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="2" width="10" height="10" rx="2"/></svg>';
   _iconCache[type] = svg;
   return svg;
 }
