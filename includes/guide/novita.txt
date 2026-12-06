@@ -3,6 +3,14 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1525 - 2026-12-06 (Condizioni nell'editor e correzioni trovate provando i comandi nuovi)
+- Avanzate › Visibilità condizionale: ora ci sono i comandi per tutte le condizioni che OLObuild sa valutare (giorno della settimana, fascia oraria, mesi, provenienza, browser, carrello, campi del contenuto, comprese le date dei campi), con una seconda condizione, «Tutte e due» o «Almeno una», e «Al contrario: nascondi quando è vera». Prima si potevano usare solo scrivendole nei temi. Valgono per gli elementi, non per sezioni e colonne.
+- Portfolio con «Origine dati: Manuale»: l'elenco dei progetti era sparito dalla 1.4.1524 (era finito dentro la sezione «Filtro per data», che con l'origine manuale si nasconde). Torna al suo posto.
+- Titolo appena inserito: niente più riquadro grigio accanto al testo (il campo Immagine prendeva la foto segnaposto). La sezione «Icona» dello Stile compare solo con un'icona o un'immagine.
+- Sottomenu: l'icona delle voci ha il suo spazio dall'etichetta (prima era attaccata).
+- Sezione: «Sfondo mentre scorri» in fondo allo Stile.
+- Editor: Ctrl+K apre solo la ricerca di OLObuild. Si apriva anche la palette dei comandi di WordPress, che restava sopra col suo velo e bloccava i clic.
+
 ## v1.4.1524 - 2026-12-06 (Collegamenti fra contenuti, filtro per data ovunque, colonne e sfondi che cambiano scorrendo)
 - Tipi di contenuto, nuovo campo «Collegamento ad altri contenuti»: un contenuto sceglie altri contenuti (un evento i suoi relatori, un progetto il suo cliente), uno o più di uno. «Nei due sensi»: scegliendo il campo dell'altro tipo, il legame si aggiorna da solo anche dall'altra parte. Si sceglie nella scheda di WordPress e nella Redazione.
 - Contenuti dinamici e collegamenti: nei campi da mostrare ci sono anche quelli del contenuto collegato (titolo, link, immagine, estratto e i suoi campi), anche su più livelli. Nella «Sorgente dinamica», «Solo quelli collegati» fa vedere i contenuti collegati a quello della pagina, nell'ordine in cui sono stati scelti.

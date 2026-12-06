@@ -79,7 +79,8 @@ export default {
       description: t('Se compare nel titolo, la prima occorrenza viene colorata (es. il "." di clod.eu).') },
     { key: 'subtitle', label: t('Sottotitolo'), type: 'textarea' },
     { key: 'icona', label: t('Icona'), type: 'icon' },
-    { key: 'immagine', label: t('Immagine'), type: 'image',
+    // segnaposto: false — vuota vuol dire «niente immagine»: col segnaposto grigio il Titolo nasceva con un riquadro accanto.
+    { key: 'immagine', label: t('Immagine'), type: 'image', segnaposto: false,
       description: t('Un’icona o una piccola immagine (un logo, un simbolo) accanto al titolo. Se ci sono tutte e due vale l’immagine.') },
   ],
 
@@ -152,7 +153,7 @@ export default {
 
     { key: 'accent_italic', label: t('Accento in corsivo'), type: 'toggle',
       condition: { field: 'accent_text', operator: '!=', value: '' } },
-    { type: 'separator', label: t('Icona') },
+    { type: 'separator', label: t('Icona'), show: (s) => !!(s.icona || s.immagine) },
     { key: 'icona_posizione', label: t('Posizione'), type: 'select', options: [
       { value: 'prima', label: t('Prima del testo') },
       { value: 'dopo', label: t('Dopo il testo') },

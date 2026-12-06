@@ -510,6 +510,21 @@
                   class="mb-mt-1 mb-text-[10px] mb-text-red-400 hover:mb-text-red-300 mb-cursor-pointer"
                 >{{ t('Rimuovi filtro strutture') }}</button>
               </div>
+              <!-- Condizioni su giorno, orario, mesi, provenienza, browser, campi del contenuto…: il renderer le valuta
+                   (check_conditions sulle impostazioni della tile) ma fino alla 1.4.1525 l'editor non aveva i comandi. -->
+              <div v-if="!STRUTTURALI_COND.includes(selectedTile.type)" class="mb-pt-2 mb-border-t mb-border-gray-200 mb-space-y-2">
+                <template v-for="cf in campiCondizione" :key="cf.key">
+                  <InspectorField
+                    v-if="sharedIsFieldVisible(cf, impostazioniCondizione)"
+                    :field="cf"
+                    :modelValue="selectedTile.settings?.[cf.key]"
+                    :tileSettings="selectedTile.settings || {}"
+                    :tileId="selectedTile.id"
+                    :dynamic="{}"
+                    @update:modelValue="updateSetting(cf.key, $event)"
+                  />
+                </template>
+              </div>
               <p class="mb-text-[10px] mb-text-gray-500">{{ t('Condizioni verificate server-side al momento del rendering.') }}</p>
             </div>
           </CollapseSection>
@@ -1524,6 +1539,7 @@
 import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue';
 import { t } from '@/i18n';
 import { isSectionVisible, isFieldVisible as sharedIsFieldVisible } from '@/utils/fieldCondition';
+import { conditionFieldsEnhanced, conditionDefaultsEnhanced } from '@/config/elements/_shared';
 import { useBuilderStore } from '@/stores/builder';
 import { useTilesStore } from '@/stores/tiles';
 import { getElementDef, getElementFields, getElementDefaults } from '@/config/elementRegistry';
@@ -2395,8 +2411,8 @@ const tileBadges = computed(() => {
     || Object.keys(sty).some(k => respRe.test(k) && isFilled(sty[k]));
   if (hasResp) badges.push({ id: 'resp', label: 'Responsive', color: 'blue', target: 'Stile' });
 
-  // Visibilità condizionale (Avanzate)
-  if (isFilled(adv.cond_type) || (Array.isArray(adv.cond_post_ids) && adv.cond_post_ids.length)) {
+  // Visibilità condizionale (Avanzate): anche le condizioni salvate nelle impostazioni (cond_type, check_conditions).
+  if (isFilled(adv.cond_type) || isFilled(set.cond_type) || (Array.isArray(adv.cond_post_ids) && adv.cond_post_ids.length)) {
     badges.push({ id: 'cond', label: 'Condizioni', color: 'purple', target: 'Avanzate' });
   }
   // Visibilità per breakpoint
@@ -3244,6 +3260,12 @@ function applyMegamenuTemplate(tile, templateId) {
   tilesStore.updateTile(tile.id, structuredClone(tpl.settings));
   builderStore.markDirtyForTile(tile.id);
 }
+
+// Le condizioni di visualizzazione per tutte le tile (Avanzate › Visibilità condizionale), senza il separatore.
+// Sezioni, righe e colonne non le valutano (check_conditions vale per gli elementi): lì niente comandi finti.
+const STRUTTURALI_COND = ['section', 'row', 'column', 'inner-columns', 'inner-column'];
+const campiCondizione = conditionFieldsEnhanced.filter((f) => f && f.key && f.type !== 'separator');
+const impostazioniCondizione = computed(() => ({ ...conditionDefaultsEnhanced, ...(selectedTile.value?.settings || {}) }));
 
 function updateSetting(key, value) {
   if (!builderStore.selectedTileId) return;

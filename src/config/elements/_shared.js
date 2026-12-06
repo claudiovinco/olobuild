@@ -725,11 +725,9 @@ const MESI = [
 
 export const conditionFieldsEnhanced = [
   { type: 'separator', label: t('Visibilità condizionale') },
-  { key: 'cond_logic', label: t('Logica condizioni'), type: 'select', options: [
-    { value: 'and', label: t('Tutte le condizioni (AND)') },
-    { value: 'or', label: t('Almeno una condizione (OR)') },
-  ]},
   { key: 'cond_type', label: t('Condizione 1'), type: 'select', options: conditionTypeOptions },
+  { key: 'cond_negate', label: t('Al contrario: nascondi quando è vera'), type: 'toggle',
+    condition: { field: 'cond_type', op: 'notEmpty' } },
   { key: 'cond_role', label: t('Ruolo richiesto'), type: 'text', placeholder: t('administrator'),
     condition: { field: 'cond_type', op: 'eq', value: 'role' } },
   { key: 'cond_date', label: t('Data'), type: 'date',
@@ -769,7 +767,12 @@ export const conditionFieldsEnhanced = [
     condition: { field: 'cond_type', op: 'in', value: CON_CAMPO } },
   { key: 'cond_custom_field_value', label: t('Valore campo'), type: 'text', placeholder: t('valore'),
     condition: { field: 'cond_type', op: 'in', value: CON_VALORE } },
-  { key: 'cond_2_type', label: t('Condizione 2'), type: 'select', options: conditionTypeOptions },
+  { key: 'cond_2_type', label: t('Condizione 2'), type: 'select', options: conditionTypeOptions,
+    condition: { field: 'cond_type', op: 'notEmpty' } },
+  { key: 'cond_logic', label: t('Logica condizioni'), type: 'select', options: [
+    { value: 'and', label: t('Tutte e due (E)') },
+    { value: 'or', label: t('Almeno una (O)') },
+  ], condition: { field: 'cond_2_type', op: 'notEmpty' } },
   { key: 'cond_2_role', label: t('Ruolo richiesto (cond. 2)'), type: 'text', placeholder: t('administrator'),
     condition: { field: 'cond_2_type', op: 'eq', value: 'role' } },
   { key: 'cond_2_date', label: t('Data (cond. 2)'), type: 'date',

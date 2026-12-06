@@ -50,6 +50,10 @@ class Olobuild_Builder {
 
         // Enqueue scripts only on builder page
         add_action( 'admin_enqueue_scripts', [ $this, 'admin_enqueue_scripts' ] );
+        // Nell'editor Ctrl+K è la ricerca di OLObuild: la palette dei comandi di WordPress (stessa scorciatoia) non si carica.
+        add_action( 'load-olobuild_page_olobuilder-templates', function () {
+            remove_action( 'admin_enqueue_scripts', 'wp_enqueue_command_palette_assets' );
+        } );
 
         // Invalida cache mappa meta_keys quando si salva o elimina un post
         add_action( 'save_post',    function () { delete_transient( 'olo_meta_keys_map_v1' ); } );

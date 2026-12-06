@@ -49,13 +49,6 @@ export default {
 
   // ─── STILE ─────────────────────────────────────────────────
   styleFields: [
-    { type: 'separator', label: t('Sfondo mentre scorri') },
-    { key: 'sfondo_scorrendo', label: t('Colore mentre scorri'), type: 'color',
-      description: t('Lo sfondo passa a questo colore mentre si scorre la pagina. Funziona su Chrome, Edge e Safari recenti; negli altri browser lo sfondo resta quello di sempre.') },
-    { key: 'sfondo_scorrendo_tratto', label: t('Quando'), type: 'select', options: [
-      { value: 'entra', label: t('Mentre entra, e resta') },
-      { value: 'ritorna', label: t('A metà, e torna mentre esce') },
-    ], show: (s) => !!s.sfondo_scorrendo },
     { type: 'separator', label: t('Dimensioni') },
     { key: 'width', label: t('Larghezza contenuto'), type: 'select', options: [
       { value: 'small',     label: t('Piccola — max 900px') },
@@ -180,5 +173,12 @@ export default {
 
     ...flexContainerFields,
     ...cssGridFields,
+    { type: 'separator', label: t('Sfondo mentre scorri') },
+    { key: 'sfondo_scorrendo', label: t('Colore mentre scorri'), type: 'color',
+      description: t('Lo sfondo passa a questo colore mentre si scorre la pagina. Funziona su Chrome, Edge e Safari recenti; negli altri browser lo sfondo resta quello di sempre.') },
+    { key: 'sfondo_scorrendo_tratto', label: t('Quando'), type: 'select', options: [
+      { value: 'entra', label: t('Mentre entra, e resta') },
+      { value: 'ritorna', label: t('A metà, e torna mentre esce') },
+    ], show: (s) => !!s.sfondo_scorrendo },
   ],
 };

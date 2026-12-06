@@ -150,7 +150,6 @@ export default {
       condition: { field: 'source', op: 'in', value: ['posts', 'custom_taxonomy'] } },
     { key: 'posts_per_page', label: t('Numero articoli'), type: 'range', min: 1, max: 50, step: 1,
       condition: { field: 'source', op: 'in', value: ['posts', 'custom_taxonomy'] } },
-    ...filtroDateFields({ field: 'source', op: 'eq', value: 'posts' }),
 
     { key: 'items', label: t('Progetti'), type: 'content-items', supportsDynamic: true,
       condition: { field: 'source', op: 'eq', value: 'manual' },
@@ -167,6 +166,8 @@ export default {
       itemLabel: 'Progetto',
     },
 
+
+    ...filtroDateFields({ field: 'source', op: 'eq', value: 'posts' }),
 
     { type: 'separator', label: t('Hover effect (comportamento)') },
     { key: 'caption_corner', label: t('Angolo caption'), type: 'select',

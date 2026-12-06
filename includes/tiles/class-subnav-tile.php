@@ -109,8 +109,11 @@ class Olobuild_Subnav_Tile extends Olobuild_Tile_Base {
         // Icona o immagine accanto all'etichetta delle voci.
         $ico_dim = max( 0.6, min( 4, (float) ( $s['icona_dimensione'] ?? 1.1 ) ) );
         $ico_pos = 'sopra' === ( $s['icona_posizione'] ?? '' ) ? 'sopra' : 'prima';
-        $css .= "#{$uid} a{display:inline-flex;align-items:center;gap:.45em" . ( 'sopra' === $ico_pos ? ';flex-direction:column;gap:.3em' : '' ) . "}"
-            . "#{$uid} .olo-sn-ico{display:inline-flex;line-height:0}#{$uid} .olo-sn-ico svg{width:{$ico_dim}em;height:{$ico_dim}em}"
+        // Margine sull'icona, non gap sul link: la regola del link scritta dopo (display:inline-block) annullava il gap.
+        $css .= ( 'sopra' === $ico_pos
+                ? "#{$uid} a{text-align:center}#{$uid} .olo-sn-ico{display:flex;justify-content:center;line-height:0;margin:0 0 .3em}"
+                : "#{$uid} .olo-sn-ico{display:inline-flex;vertical-align:middle;line-height:0;margin-right:.45em}" )
+            . "#{$uid} .olo-sn-ico svg{width:{$ico_dim}em;height:{$ico_dim}em}"
             . "#{$uid} img.olo-sn-ico{width:auto;height:{$ico_dim}em;border-radius:.2em}";
         $css .= "#{$uid} a{display:inline-block;padding:{$item_pad['top']}px {$item_pad['right']}px {$item_pad['bottom']}px {$item_pad['left']}px;border-radius:{$radius};font-size:{$fs}px;font-weight:{$fw};text-transform:{$tt};color:{$link_c};text-decoration:none;transition:all .2s ease";
         // «Durata» dello Sfondo in hover: si aggiunge ad `all .2s` solo se salvata (HTML invariato senza)
