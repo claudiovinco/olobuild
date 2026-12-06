@@ -3,10 +3,8 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
-## v1.4.1526 - 2026-12-06 (Menu del telefono: le ancore arrivano alla sezione giusta)
+## v1.4.1526 - 2026-12-06 (Ancore del menu sul telefono, pagine in stile OLOX senza Google Fonts)
 - Megamenu sul telefono: le voci che portano a una sezione della stessa pagina (#funzioni, #prezzi…) si fermavano molto prima, anche migliaia di pixel, perché le parti della pagina caricate mentre si scorre crescevano dopo il calcolo. Ora prima compaiono e poi la pagina scorre, tenendo conto della testata fissa, come già succedeva con gli altri link.
-
-## v1.4.1526 - 2026-12-06 (Pagine in stile OLOX senza Google Fonts)
 - Pagine dei software in stile OLOX: Inter e JetBrains Mono arrivano dal sito stesso, non più da Google Fonts, e il carattere Fraunces non si carica più. I titoli usano il carattere dei titoli del tema; se il tema non ne ha uno, un carattere senza grazie.
 
 ## v1.4.1525 - 2026-12-06 (Condizioni nell'editor e correzioni trovate provando i comandi nuovi)
