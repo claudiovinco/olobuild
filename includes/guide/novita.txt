@@ -3,6 +3,9 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1521 - 2026-12-06 (Tema Combinazione: la cassaforte si apre per bene)
+- Tema Combinazione, apertura della home: manopola e ruota della cassaforte girano insieme allo sportello mentre si apre, invece di scivolare di lato da sole; sul telefono restavano sospese sopra la foto della valigetta. Sul telefono la ruota ora sta dentro lo sportello.
+
 ## v1.4.1520 - 2026-12-05 (Menu del telefono: frecce visibili e descrizioni delle voci)
 - Mega Menu, menu del telefono a schermo intero: le frecce dei sottomenu prendono il «Colore indicatore» o, se è vuoto, il colore del testo del pannello. Prima erano bianche fisse, e su un pannello chiaro non si vedevano. Anche i filetti fra le voci e il fondo dei sottomenu seguono il colore del testo; sui pannelli scuri non cambia niente.
 - Mega Menu: con «Mostra descrizioni» la descrizione di ogni voce del menu di WordPress compare anche nel menu del telefono, in una riga piccola sotto il nome: nel pannello laterale, a schermo intero, nel menu a tendina e nei sottomenu a pannelli.
