@@ -25,6 +25,36 @@ class Olobuild_Cookie_Consent {
     /** Default cookie categories */
     const CATEGORIES = [ 'necessary', 'analytics', 'marketing', 'preferences' ];
 
+    /** Le 8 disposizioni del banner (forma-lato). */
+    const DISPOSIZIONI = [
+        'striscia-alto', 'striscia-basso',
+        'card-sinistra', 'card-centro', 'card-destra',
+        'notifica-sinistra', 'notifica-centro', 'notifica-destra',
+    ];
+
+    /**
+     * I servizi noti, ognuno nella sua categoria: il visitatore li accetta uno per uno nella finestra delle
+     * preferenze. «domini» riconosce iframe e script del servizio; «script» false = solo i contenuti incorporati
+     * (le API dei video e delle mappe non si bloccano: le tile le usano). «mostra» = elencato nella finestra
+     * (chi non è elencato segue la spunta della sua categoria).
+     */
+    const SERVIZI_NOTI = [
+        'youtube'          => [ 'nome' => 'YouTube',          'categoria' => 'preferences', 'mostra' => true,  'script' => false, 'domini' => [ 'youtube.com', 'youtube-nocookie.com', 'youtu.be' ] ],
+        'vimeo'            => [ 'nome' => 'Vimeo',            'categoria' => 'preferences', 'mostra' => true,  'script' => false, 'domini' => [ 'vimeo.com' ] ],
+        'google-maps'      => [ 'nome' => 'Google Maps',      'categoria' => 'preferences', 'mostra' => true,  'script' => false, 'domini' => [ 'google.com/maps', 'maps.google' ] ],
+        'openstreetmap'    => [ 'nome' => 'OpenStreetMap',    'categoria' => 'preferences', 'mostra' => false, 'script' => false, 'domini' => [ 'openstreetmap.org' ] ],
+        'soundcloud'       => [ 'nome' => 'SoundCloud',       'categoria' => 'preferences', 'mostra' => false, 'script' => false, 'domini' => [ 'soundcloud.com' ] ],
+        'google-analytics' => [ 'nome' => 'Google Analytics', 'categoria' => 'analytics',   'mostra' => true,  'script' => true,  'domini' => [ 'google-analytics.com', 'googletagmanager.com' ] ],
+        'hotjar'           => [ 'nome' => 'Hotjar',           'categoria' => 'analytics',   'mostra' => false, 'script' => true,  'domini' => [ 'hotjar.com' ] ],
+        'clarity'          => [ 'nome' => 'Microsoft Clarity','categoria' => 'analytics',   'mostra' => false, 'script' => true,  'domini' => [ 'clarity.ms' ] ],
+        'google-ads'       => [ 'nome' => 'Google Ads',       'categoria' => 'marketing',   'mostra' => false, 'script' => true,  'domini' => [ 'doubleclick.net', 'googlesyndication.com', 'googleadservices.com', 'adsbygoogle' ] ],
+        'meta'             => [ 'nome' => 'Meta (Facebook, Instagram)', 'categoria' => 'marketing', 'mostra' => false, 'script' => true, 'domini' => [ 'facebook.net', 'facebook.com', 'instagram.com', 'fbevents' ] ],
+        'linkedin'         => [ 'nome' => 'LinkedIn Insight', 'categoria' => 'marketing',   'mostra' => false, 'script' => true,  'domini' => [ 'linkedin.com/insight', 'snap.licdn.com' ] ],
+        'pinterest'        => [ 'nome' => 'Pinterest Tag',    'categoria' => 'marketing',   'mostra' => false, 'script' => true,  'domini' => [ 'pinterest.com/ct' ] ],
+        'tiktok'           => [ 'nome' => 'TikTok Pixel',     'categoria' => 'marketing',   'mostra' => false, 'script' => true,  'domini' => [ 'tiktok.com' ] ],
+        'snapchat'         => [ 'nome' => 'Snapchat Pixel',   'categoria' => 'marketing',   'mostra' => false, 'script' => true,  'domini' => [ 'snapchat.com' ] ],
+    ];
+
     /** Consent log table (without prefix) */
     const LOG_TABLE = 'olo_consent_log';
 
@@ -54,8 +84,9 @@ class Olobuild_Cookie_Consent {
 
         // Frontend
         $opts = self::get_options();
+        // Il banner si disegna se è acceso; render_frontend() lo disegna anche spento per l'anteprima di chi amministra.
+        add_action( 'wp_footer', [ $this, 'render_frontend' ], 5 );
         if ( ! empty( $opts['enabled'] ) ) {
-            add_action( 'wp_footer', [ $this, 'render_frontend' ], 5 );
             add_action( 'wp_head', [ $this, 'output_gcm_default' ], 1 );
 
             // Script blocking
@@ -109,8 +140,10 @@ class Olobuild_Cookie_Consent {
     public static function get_options() {
         $defaults = [
             'enabled'             => false,
-            'layout'              => 'bar',       // bar | box | fullwidth
-            'position'            => 'bottom',    // bottom | top
+            'layout'              => 'bar',       // bar | box | fullwidth (storico: vale se manca «disposizione»)
+            'position'            => 'bottom',    // bottom | top (storico)
+            'disposizione'        => '',          // una di DISPOSIZIONI; vuoto = dalle chiavi storiche
+            'servizi'             => [],          // scelte salvate sui servizi (vedi servizi())
             'show_reject_all'     => true,
             'show_preferences'    => true,
             'auto_block'          => true,
@@ -161,6 +194,81 @@ class Olobuild_Cookie_Consent {
         }
 
         return self::nella_lingua( wp_parse_args( $saved, $defaults ) );
+    }
+
+    /**
+     * La disposizione del banner. Senza la chiave nuova vale quella delle chiavi storiche: il vecchio «Box laterale»
+     * è la card a sinistra, la barra resta in alto o in basso. Nessun sito cambia aspetto da solo.
+     */
+    public static function disposizione( $opts = null ) {
+        $opts = $opts ?? self::get_options();
+        $d    = (string) ( $opts['disposizione'] ?? '' );
+        if ( in_array( $d, self::DISPOSIZIONI, true ) ) {
+            return $d;
+        }
+        if ( 'box' === ( $opts['layout'] ?? '' ) ) {
+            return 'card-sinistra';
+        }
+        return ( 'top' === ( $opts['position'] ?? '' ) ) ? 'striscia-alto' : 'striscia-basso';
+    }
+
+    /**
+     * I servizi come li usa il sito: quelli noti (categoria ed «elencato» li sceglie l'amministratore) più quelli
+     * aggiunti a mano. Ognuno: id, nome, categoria, domini, script, mostra, proprio.
+     */
+    public static function servizi( $opts = null ) {
+        $opts    = $opts ?? self::get_options();
+        $salvati = [];
+        foreach ( (array) ( $opts['servizi'] ?? [] ) as $s ) {
+            if ( is_array( $s ) && ! empty( $s['id'] ) ) {
+                $salvati[ (string) $s['id'] ] = $s;
+            }
+        }
+        $out = [];
+        foreach ( self::SERVIZI_NOTI as $id => $n ) {
+            $s     = $salvati[ $id ] ?? [];
+            $cat   = in_array( $s['categoria'] ?? '', self::CATEGORIES, true ) ? $s['categoria'] : $n['categoria'];
+            $out[] = [
+                'id'        => $id,
+                'nome'      => $n['nome'],
+                'categoria' => $cat,
+                'domini'    => $n['domini'],
+                'script'    => $n['script'],
+                'mostra'    => array_key_exists( 'mostra', $s ) ? ! empty( $s['mostra'] ) : $n['mostra'],
+                'proprio'   => false,
+            ];
+            unset( $salvati[ $id ] );
+        }
+        foreach ( $salvati as $id => $s ) {
+            if ( empty( $s['proprio'] ) || '' === trim( (string) ( $s['nome'] ?? '' ) ) ) {
+                continue;
+            }
+            $out[] = [
+                'id'        => $id,
+                'nome'      => (string) $s['nome'],
+                'categoria' => in_array( $s['categoria'] ?? '', self::CATEGORIES, true ) ? $s['categoria'] : 'marketing',
+                'domini'    => array_values( array_filter( array_map( 'strval', (array) ( $s['domini'] ?? [] ) ) ) ),
+                'script'    => true,
+                'mostra'    => array_key_exists( 'mostra', $s ) ? ! empty( $s['mostra'] ) : true,
+                'proprio'   => true,
+            ];
+        }
+        return $out;
+    }
+
+    /** I domini di un servizio scritto a mano: uno per riga o separati da virgole, senza protocollo. */
+    private static function pulisci_domini( $v ) {
+        $righe = is_array( $v ) ? $v : preg_split( '/[\s,]+/', (string) $v );
+        $out   = [];
+        foreach ( (array) $righe as $d ) {
+            $d = strtolower( trim( (string) $d ) );
+            $d = preg_replace( '#^[a-z]+://#', '', $d );
+            $d = preg_replace( '#[^a-z0-9.\-/_]#', '', $d );
+            if ( strlen( $d ) >= 4 && ! in_array( $d, $out, true ) ) {
+                $out[] = $d;
+            }
+        }
+        return array_slice( $out, 0, 20 );
     }
 
     /* ═══════════════════════════════════════════════════
@@ -240,6 +348,41 @@ class Olobuild_Cookie_Consent {
         }
         if ( ! in_array( $clean['position'], [ 'top', 'bottom' ], true ) ) {
             $clean['position'] = 'bottom';
+        }
+        $disp                  = sanitize_key( (string) ( $input['disposizione'] ?? '' ) );
+        $clean['disposizione'] = in_array( $disp, self::DISPOSIZIONI, true ) ? $disp : '';
+
+        // Servizi: dei noti si tengono categoria ed «elencato»; quelli aggiunti a mano anche nome e domini.
+        $clean['servizi'] = [];
+        foreach ( (array) ( $input['servizi'] ?? [] ) as $sv ) {
+            if ( ! is_array( $sv ) ) {
+                continue;
+            }
+            $id  = sanitize_key( (string) ( $sv['id'] ?? '' ) );
+            $cat = in_array( $sv['categoria'] ?? '', self::CATEGORIES, true ) ? $sv['categoria'] : '';
+            if ( isset( self::SERVIZI_NOTI[ $id ] ) ) {
+                $clean['servizi'][] = [
+                    'id'        => $id,
+                    'categoria' => $cat ?: self::SERVIZI_NOTI[ $id ]['categoria'],
+                    'mostra'    => ! empty( $sv['mostra'] ),
+                ];
+                continue;
+            }
+            $nome = trim( sanitize_text_field( (string) ( $sv['nome'] ?? '' ) ) );
+            if ( '' === $nome ) {
+                continue;
+            }
+            if ( '' === $id ) {
+                $id = 'p-' . substr( md5( $nome . wp_rand() ), 0, 8 );
+            }
+            $clean['servizi'][] = [
+                'id'        => $id,
+                'nome'      => mb_substr( $nome, 0, 60 ),
+                'categoria' => $cat ?: 'marketing',
+                'domini'    => self::pulisci_domini( $sv['domini'] ?? [] ),
+                'mostra'    => ! empty( $sv['mostra'] ),
+                'proprio'   => true,
+            ];
         }
 
         // Block patterns
@@ -1303,12 +1446,35 @@ class Olobuild_Cookie_Consent {
     /**
      * Render the complete frontend: banner + preferences modal + JS.
      */
+    /**
+     * L'anteprima chiesta dalle Impostazioni: false se non c'è, true per quella salvata, oppure la disposizione da
+     * provare (?olo_cookie_preview=card-destra). Solo per chi può gestire le opzioni.
+     */
+    private function anteprima() {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- sola lettura, nessun cambio di stato; vale solo per chi ha manage_options.
+        if ( ! isset( $_GET['olo_cookie_preview'] ) || ! current_user_can( 'manage_options' ) ) {
+            return false;
+        }
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- vedi sopra.
+        $v = sanitize_key( wp_unslash( $_GET['olo_cookie_preview'] ) );
+        return in_array( $v, self::DISPOSIZIONI, true ) ? $v : true;
+    }
+
     public function render_frontend() {
         if ( is_admin() ) {
             return;
         }
 
         $opts = self::get_options();
+        // «Anteprima banner» delle Impostazioni (?olo_cookie_preview=1, o una disposizione): solo per chi amministra,
+        // anche col banner spento, e il banner si mostra anche a chi ha già scelto.
+        $anteprima = $this->anteprima();
+        if ( empty( $opts['enabled'] ) && false === $anteprima ) {
+            return;
+        }
+        if ( is_string( $anteprima ) ) {
+            $opts['disposizione'] = $anteprima;
+        }
 
         $bg      = sanitize_hex_color( $opts['bg_color'] ) ?: '#ffffff';
         $text    = sanitize_hex_color( $opts['text_color'] ) ?: '#1f2937';
@@ -1324,8 +1490,8 @@ class Olobuild_Cookie_Consent {
         $embBtnBg = $embBtnDefault ? 'var(--olo-color-primary, #2563eb)' : $btnPBg;
         $embBtnTx = $embBtnDefault ? 'var(--olo-color-primary-contrast, ' . $btnPTx . ')' : $btnPTx;
         $radius  = intval( $opts['border_radius'] );
-        $layout  = $opts['layout'];
-        $pos     = $opts['position'] === 'top' ? 'top' : 'bottom';
+        $disp    = self::disposizione( $opts );
+        list( $forma, $lato ) = explode( '-', $disp );
         $dur     = intval( $opts['consent_duration'] );
 
         // Build policy links HTML
@@ -1352,18 +1518,32 @@ class Olobuild_Cookie_Consent {
         // Cookie table for modal
         $cookie_table = $opts['cookie_table'];
 
-        // Position CSS
-        $bar_pos = $pos === 'top' ? 'top:0' : 'bottom:0';
-        $box_pos = $pos === 'top' ? 'top:20px' : 'bottom:20px';
+        // Servizi: tutti per riconoscere iframe e script, gli elencati anche nella finestra delle preferenze.
+        $servizi    = self::servizi( $opts );
+        $servizi_js = [];
+        foreach ( $servizi as $sv ) {
+            if ( 'necessary' === $sv['categoria'] || empty( $sv['domini'] ) ) {
+                continue;
+            }
+            $servizi_js[] = [ 'id' => $sv['id'], 'nome' => $sv['nome'], 'cat' => $sv['categoria'], 'domini' => $sv['domini'] ];
+        }
 
-        // Layout-specific styles
-        $banner_style = '';
-        if ( $layout === 'bar' ) {
-            $banner_style = "position:fixed;{$bar_pos};left:0;right:0;";
-        } elseif ( $layout === 'box' ) {
-            $banner_style = "position:fixed;{$box_pos};left:20px;max-width:420px;";
+        // Disposizione: striscia (alto/basso, tutta larghezza), card (riquadro staccato dal bordo) o notifica
+        // (striscia piccola e bassa, testo e pulsanti in una riga), a sinistra, al centro o a destra.
+        $orizz = [
+            'sinistra' => 'left:%1$s;',
+            'destra'   => 'right:%1$s;',
+            'centro'   => 'left:50%%;transform:translateX(-50%%);',
+        ];
+        if ( 'striscia' === $forma ) {
+            $banner_style = 'position:fixed;left:0;right:0;' . ( 'alto' === $lato ? 'top:0;' : 'bottom:0;' )
+                . 'border-radius:0;padding:20px 24px;box-shadow:0 ' . ( 'alto' === $lato ? '4px' : '-4px' ) . ' 20px rgba(0,0,0,0.12);';
+        } elseif ( 'card' === $forma ) {
+            $banner_style = 'position:fixed;bottom:24px;width:min(420px,calc(100vw - 32px));' . sprintf( $orizz[ $lato ] ?? $orizz['sinistra'], '24px' )
+                . 'border-radius:' . (int) $radius . 'px;padding:24px;box-shadow:0 12px 40px rgba(0,0,0,0.18);';
         } else {
-            $banner_style = "position:fixed;{$bar_pos};left:0;right:0;";
+            $banner_style = 'position:fixed;bottom:16px;width:min(680px,calc(100vw - 32px));' . sprintf( $orizz[ $lato ] ?? $orizz['sinistra'], '16px' )
+                . 'border-radius:' . (int) min( $radius, 14 ) . 'px;padding:14px 18px;box-shadow:0 8px 28px rgba(0,0,0,0.16);';
         }
 
         ?>
@@ -1371,8 +1551,15 @@ class Olobuild_Cookie_Consent {
         <?php // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- inline CSS below is built exclusively from values sanitized above (sanitize_hex_color with fallbacks, intval, fixed position/layout literals). ?>
         <style>
         .olo-cc-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999998;display:none}
-        .olo-cc-banner{<?php echo $banner_style; ?>z-index:999999;background:<?php echo $bg; ?>;color:<?php echo $text; ?>;padding:20px 24px;box-shadow:0 -4px 20px rgba(0,0,0,0.12);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:14px;line-height:1.6;display:none;border-radius:<?php echo ($layout==='box') ? $radius.'px' : '0'; ?>}
+        .olo-cc-banner{<?php echo $banner_style; ?>z-index:999999;background:<?php echo $bg; ?>;color:<?php echo $text; ?>;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:14px;line-height:1.6;display:none;box-sizing:border-box}
         .olo-cc-banner-inner{max-width:1200px;margin:0 auto}
+        .olo-cc-notifica .olo-cc-banner-inner{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap}
+        .olo-cc-notifica .olo-cc-testo{flex:1 1 280px;min-width:0}
+        .olo-cc-notifica .olo-cc-title{display:inline;font-size:14px;margin:0 6px 0 0}
+        .olo-cc-notifica .olo-cc-message{display:inline;margin:0;font-size:13px}
+        .olo-cc-notifica .olo-cc-links{margin:4px 0 0;font-size:12px}
+        .olo-cc-notifica .olo-cc-btns{flex:0 0 auto}
+        .olo-cc-notifica .olo-cc-btn{padding:8px 14px;font-size:13px}
         .olo-cc-title{font-size:18px;font-weight:700;margin-bottom:8px}
         .olo-cc-message{margin-bottom:16px;opacity:0.85}
         .olo-cc-links{margin-bottom:12px;font-size:13px}
@@ -1388,10 +1575,19 @@ class Olobuild_Cookie_Consent {
         .olo-cc-modal-title{font-size:20px;font-weight:700;margin-bottom:8px}
         .olo-cc-modal-close{position:absolute;top:12px;right:16px;background:none;border:none;font-size:22px;cursor:pointer;color:<?php echo $text; ?>;opacity:0.5;padding:4px}
         .olo-cc-modal-close:hover{opacity:1}
-        .olo-cc-cat{border:1px solid <?php echo $btnSBg; ?>;border-radius:<?php echo (int) max(6,$radius-4); ?>px;padding:16px;margin-bottom:12px}
-        .olo-cc-cat-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-        .olo-cc-cat-label{font-weight:600;font-size:15px}
-        .olo-cc-cat-desc{font-size:13px;opacity:0.7}
+        .olo-cc-cat{padding:14px 0;border-top:1px solid <?php echo $btnSBg; ?>}
+        .olo-cc-cat:first-of-type{border-top:0}
+        .olo-cc-cat-head{display:flex;align-items:center;gap:10px;margin-bottom:4px;cursor:pointer}
+        .olo-cc-cat-label{font-weight:600;font-size:15px;flex:1 1 auto}
+        .olo-cc-cat-desc{font-size:13px;opacity:0.75;margin-left:28px}
+        .olo-cc-check{width:18px;height:18px;margin:0;flex:0 0 auto;accent-color:<?php echo $btnPBg; ?>;cursor:pointer}
+        .olo-cc-check:disabled{cursor:default;opacity:0.6}
+        .olo-cc-check:focus-visible{outline:2px solid <?php echo $btnPBg; ?>;outline-offset:2px}
+        .olo-cc-servizi{list-style:none;margin:8px 0 0 28px;padding:0;display:flex;flex-direction:column;gap:6px}
+        .olo-cc-servizi label{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}
+        .olo-cc-servizi .olo-cc-check{width:15px;height:15px}
+        .olo-cc-modal-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px}
+        .olo-cc-modal-btns .olo-cc-save{margin-left:auto}
         .olo-cc-cat-required{font-size:11px;background:<?php echo $btnSBg; ?>;color:<?php echo $btnSTx; ?>;padding:2px 8px;border-radius:10px;font-weight:600}
 
         /* Toggle */
@@ -1410,11 +1606,17 @@ class Olobuild_Cookie_Consent {
         /* Re-open cookie settings button (shortcode) */
         .olo-cc-reopen{cursor:pointer;text-decoration:underline;background:none;border:none;font:inherit;color:inherit}
 
+        @media(max-width:600px){
+            .olo-cc-banner{left:12px;right:12px;width:auto;transform:none}
+            .olo-cc-banner[data-forma="striscia"]{left:0;right:0}
+            .olo-cc-banner[data-forma="card"],.olo-cc-banner[data-forma="notifica"]{bottom:12px}
+        }
         @media(max-width:480px){
             .olo-cc-banner{padding:16px}
             .olo-cc-btns{flex-direction:column}
             .olo-cc-btn{width:100%;text-align:center}
             .olo-cc-modal{width:95%;padding:20px}
+            .olo-cc-modal-btns .olo-cc-save{margin-left:0}
         }
         </style>
         <?php // phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped ?>
@@ -1424,8 +1626,9 @@ class Olobuild_Cookie_Consent {
         <?php endif; ?>
 
         <!-- Banner -->
-        <div class="olo-cc-banner" id="olo-cc-banner" role="dialog" aria-label="<?php echo esc_attr( $opts['banner_title'] ); ?>">
+        <div class="olo-cc-banner olo-cc-<?php echo esc_attr( $forma ); ?>" id="olo-cc-banner" data-forma="<?php echo esc_attr( $forma ); ?>" role="dialog" aria-label="<?php echo esc_attr( $opts['banner_title'] ); ?>">
             <div class="olo-cc-banner-inner">
+                <div class="olo-cc-testo">
                 <?php if ( ! empty( $opts['banner_title'] ) ) : ?>
                     <div class="olo-cc-title"><?php echo esc_html( $opts['banner_title'] ); ?></div>
                 <?php endif; ?>
@@ -1433,6 +1636,7 @@ class Olobuild_Cookie_Consent {
                 <?php if ( $links ) : ?>
                     <div class="olo-cc-links"><?php echo $links; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- links HTML built above with esc_url()/esc_html() and sanitize_hex_color()'d link color. ?></div>
                 <?php endif; ?>
+                </div>
                 <div class="olo-cc-btns">
                     <button class="olo-cc-btn olo-cc-btn-primary" id="olo-cc-accept-all"><?php echo esc_html( $opts['accept_all_text'] ); ?></button>
                     <?php if ( $opts['show_reject_all'] ) : ?>
@@ -1452,19 +1656,38 @@ class Olobuild_Cookie_Consent {
             <p style="opacity:0.7;margin-bottom:16px"><?php esc_html_e( 'Scegli quali categorie di cookie accettare. Puoi modificare le tue preferenze in qualsiasi momento.', 'olobuild' ); ?></p>
 
             <?php foreach ( $categories as $cat ) : ?>
+            <?php
+            $elencati = array_values( array_filter( $servizi, function ( $sv ) use ( $cat ) {
+                return $sv['mostra'] && $sv['categoria'] === $cat['id'];
+            } ) );
+            ?>
             <div class="olo-cc-cat">
-                <div class="olo-cc-cat-head">
+                <label class="olo-cc-cat-head">
+                    <?php if ( $cat['required'] ) : ?>
+                        <input type="checkbox" class="olo-cc-check" checked disabled />
+                    <?php else : ?>
+                        <input type="checkbox" class="olo-cc-check" data-cc-cat="<?php echo esc_attr( $cat['id'] ); ?>" />
+                    <?php endif; ?>
                     <span class="olo-cc-cat-label"><?php echo esc_html( $cat['label'] ); ?></span>
                     <?php if ( $cat['required'] ) : ?>
                         <span class="olo-cc-cat-required"><?php esc_html_e( 'Sempre attivo', 'olobuild' ); ?></span>
-                    <?php else : ?>
-                        <label class="olo-cc-toggle">
-                            <input type="checkbox" data-cc-cat="<?php echo esc_attr( $cat['id'] ); ?>" />
-                            <span class="olo-cc-toggle-track"></span>
-                        </label>
                     <?php endif; ?>
-                </div>
+                </label>
                 <div class="olo-cc-cat-desc"><?php echo esc_html( $cat['desc'] ); ?></div>
+                <?php if ( $elencati ) : ?>
+                <ul class="olo-cc-servizi">
+                    <?php foreach ( $elencati as $sv ) : ?>
+                    <li><label>
+                        <?php if ( $cat['required'] ) : ?>
+                            <input type="checkbox" class="olo-cc-check" checked disabled />
+                        <?php else : ?>
+                            <input type="checkbox" class="olo-cc-check" data-cc-servizio="<?php echo esc_attr( $sv['id'] ); ?>" data-cc-servizio-cat="<?php echo esc_attr( $cat['id'] ); ?>" />
+                        <?php endif; ?>
+                        <span><?php echo esc_html( $sv['nome'] ); ?></span>
+                    </label></li>
+                    <?php endforeach; ?>
+                </ul>
+                <?php endif; ?>
             </div>
             <?php endforeach; ?>
 
@@ -1494,9 +1717,12 @@ class Olobuild_Cookie_Consent {
             </details>
             <?php endif; ?>
 
-            <div class="olo-cc-btns" style="margin-top:20px">
-                <button class="olo-cc-btn olo-cc-btn-primary" id="olo-cc-save-prefs"><?php echo esc_html( $opts['save_text'] ); ?></button>
+            <div class="olo-cc-modal-btns">
                 <button class="olo-cc-btn olo-cc-btn-secondary" id="olo-cc-modal-accept-all"><?php echo esc_html( $opts['accept_all_text'] ); ?></button>
+                <?php if ( $opts['show_reject_all'] ) : ?>
+                    <button class="olo-cc-btn olo-cc-btn-secondary" id="olo-cc-modal-reject-all"><?php echo esc_html( $opts['reject_all_text'] ); ?></button>
+                <?php endif; ?>
+                <button class="olo-cc-btn olo-cc-btn-primary olo-cc-save" id="olo-cc-save-prefs"><?php echo esc_html( $opts['save_text'] ); ?></button>
             </div>
         </div>
 
@@ -1510,6 +1736,8 @@ class Olobuild_Cookie_Consent {
                 blockIframes: <?php echo ! empty( $opts['block_iframes'] ) ? 'true' : 'false'; ?>,
                 ajaxUrl: '<?php echo esc_js( admin_url( 'admin-ajax.php' ) ); ?>',
                 cats: ['necessary','analytics','marketing','preferences'],
+                servizi: <?php echo wp_json_encode( $servizi_js ); ?>,
+                anteprima: <?php echo false === $anteprima ? 'false' : 'true'; ?>,
                 consentId: null,
 
                 init: function(){
@@ -1533,9 +1761,10 @@ class Olobuild_Cookie_Consent {
                         }
                     }
 
-                    if(!stored){
+                    if(!stored || this.anteprima){
                         this.showBanner();
-                    } else {
+                    }
+                    if(stored){
                         this.applyConsent(stored, false);
                     }
                     // I contenuti esterni si bloccano anche dopo un «Rifiuta» (prima solo al primo arrivo, senza scelta:
@@ -1554,6 +1783,24 @@ class Olobuild_Cookie_Consent {
 
                 clearCookie: function(){
                     document.cookie = this.cookieName + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;SameSite=Lax';
+                },
+
+                // Un servizio è consentito se il visitatore l'ha scelto da solo (_s), altrimenti segue la sua categoria.
+                // I consensi dati prima dei servizi (senza _s) valgono così com'erano, per categoria.
+                consente: function(c, sid, cat){
+                    if(!c){ return false; }
+                    if(sid && c._s && Object.prototype.hasOwnProperty.call(c._s, sid)){ return !!c._s[sid]; }
+                    return !!c[cat];
+                },
+
+                servizioDi: function(src){
+                    for(var i = 0; i < this.servizi.length; i++){
+                        var d = this.servizi[i].domini || [];
+                        for(var j = 0; j < d.length; j++){
+                            if(d[j] && src.indexOf(d[j]) !== -1){ return this.servizi[i]; }
+                        }
+                    }
+                    return null;
                 },
 
                 setConsent: function(cats, actionType){
@@ -1582,7 +1829,7 @@ class Olobuild_Cookie_Consent {
                     var scripts = document.querySelectorAll('script[type="text/plain"][data-cookiecategory]');
                     for(var i=0;i<scripts.length;i++){
                         var cat = scripts[i].getAttribute('data-cookiecategory');
-                        if(cats[cat]){
+                        if(this.consente(cats, scripts[i].getAttribute('data-cookieservice'), cat)){
                             var ns = document.createElement('script');
                             if(scripts[i].src){ ns.src = scripts[i].src; }
                             else if(scripts[i].getAttribute('data-src')){ ns.src = scripts[i].getAttribute('data-src'); }
@@ -1619,13 +1866,12 @@ class Olobuild_Cookie_Consent {
 
                 blockThirdPartyIframes: function(){
                     var self = this;
-                    var blocked = ['youtube.com','youtube-nocookie.com','youtu.be','vimeo.com','google.com/maps','maps.google','facebook.com','instagram.com','soundcloud.com'];
                     var blocca = function(frame){
                         var src = frame.src || '';
-                        var cat = self.getIframeCategory(src, blocked);
-                        if(!cat){ return; }
-                        var scelta = self.getConsent() || {};
-                        if(scelta[cat]){ return; }
+                        var sv = self.servizioDi(src);
+                        if(!sv){ return; }
+                        var cat = sv.cat;
+                        if(self.consente(self.getConsent(), sv.id, cat)){ return; }
                         if(!frame.parentNode){ return; }
                         var iframes = [frame], i = 0;
                         {
@@ -1633,6 +1879,7 @@ class Olobuild_Cookie_Consent {
                             wrap.className = 'olo-cc-iframe-placeholder';
                             wrap.setAttribute('data-cc-iframe-cat', cat);
                             wrap.setAttribute('data-cc-iframe-src', src);
+                            wrap.setAttribute('data-cc-servizio', sv.id);
                             wrap.style.cssText = 'background:#f3f4f6;border:1px solid #e5e7eb;border-radius:8px;padding:32px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:200px;' + (iframes[i].width ? 'width:'+iframes[i].width+'px;' : 'width:100%;') + (iframes[i].height ? 'height:'+iframes[i].height+'px;' : '');
                             // Un iframe che riempie il suo riquadro (il Video in proporzione, la copertina dopo il play):
                             // il segnaposto lo riempie allo stesso modo. Nel flusso restava alto 200 px in cima e sotto
@@ -1643,8 +1890,10 @@ class Olobuild_Cookie_Consent {
                                 wrap.style.cssText += 'position:absolute;top:0;left:0;width:100%;height:100%;min-height:0;padding:16px;box-sizing:border-box;border:0;border-radius:inherit;z-index:2;';
                             }
                             wrap.innerHTML = '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
+                                + '<strong class="olo-cc-iframe-nome" style="margin-top:10px;color:#374151;font-size:15px"></strong>'
                                 + '<p style="margin:12px 0 8px;color:#4b5563;font-size:14px"><?php echo esc_js( __( 'Questo contenuto richiede il consenso ai cookie', 'olobuild' ) ); ?></p>'
                                 + '<button class="olo-cc-iframe-load" style="background:<?php echo esc_js( $embBtnBg ); ?>;color:<?php echo esc_js( $embBtnTx ); ?>;border:none;padding:8px 20px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:600"><?php echo esc_js( __( 'Accetta e carica', 'olobuild' ) ); ?></button>';
+                            wrap.querySelector('.olo-cc-iframe-nome').textContent = sv.nome;
                             // l'iframe com'era (classi, titolo, misure): torna lui quando si accetta
                             wrap._oloIframe = iframes[i];
                             iframes[i].parentNode.replaceChild(wrap, iframes[i]);
@@ -1680,32 +1929,19 @@ class Olobuild_Cookie_Consent {
                         var ph = btn.closest('.olo-cc-iframe-placeholder');
                         if(!ph) return;
                         var cat = ph.getAttribute('data-cc-iframe-cat');
-                        var src = ph.getAttribute('data-cc-iframe-src');
-                        // Accept this category
+                        var sid = ph.getAttribute('data-cc-servizio');
+                        // Si accetta solo questo servizio (YouTube, Maps…), non tutta la sua categoria.
                         var current = CC.getConsent() || {necessary:true,analytics:false,marketing:false,preferences:false};
-                        current[cat] = true;
+                        if(sid){ current._s = current._s || {}; current._s[sid] = true; } else { current[cat] = true; }
                         CC.setConsent(current, 'update');
                     });
-                },
-
-                getIframeCategory: function(src, patterns){
-                    var marketingDomains = ['facebook.com','instagram.com'];
-                    for(var j=0;j<patterns.length;j++){
-                        if(src.indexOf(patterns[j]) !== -1){
-                            for(var k=0;k<marketingDomains.length;k++){
-                                if(src.indexOf(marketingDomains[k]) !== -1) return 'marketing';
-                            }
-                            return 'analytics';
-                        }
-                    }
-                    return null;
                 },
 
                 unblockIframes: function(cats){
                     var phs = document.querySelectorAll('.olo-cc-iframe-placeholder');
                     for(var i=0;i<phs.length;i++){
                         var cat = phs[i].getAttribute('data-cc-iframe-cat');
-                        if(cats[cat]){
+                        if(this.consente(cats, phs[i].getAttribute('data-cc-servizio'), cat)){
                             if(phs[i]._oloIframe){ phs[i].parentNode.replaceChild(phs[i]._oloIframe, phs[i]); continue; }
                             var src = phs[i].getAttribute('data-cc-iframe-src');
                             var iframe = document.createElement('iframe');
@@ -1753,15 +1989,29 @@ class Olobuild_Cookie_Consent {
                     if(o) o.style.display = 'block';
                     this.hideBanner();
 
-                    // Restore current choices
+                    // Le scelte attuali: ogni servizio elencato, poi la spunta della categoria (piena, vuota o a metà).
                     var stored = this.getConsent();
-                    if(stored){
-                        var toggles = m.querySelectorAll('[data-cc-cat]');
-                        for(var i=0;i<toggles.length;i++){
-                            var cat = toggles[i].getAttribute('data-cc-cat');
-                            toggles[i].checked = !!stored[cat];
-                        }
+                    var serv = m.querySelectorAll('[data-cc-servizio]');
+                    for(var j=0;j<serv.length;j++){
+                        serv[j].checked = this.consente(stored, serv[j].getAttribute('data-cc-servizio'), serv[j].getAttribute('data-cc-servizio-cat'));
                     }
+                    var toggles = m.querySelectorAll('[data-cc-cat]');
+                    for(var i=0;i<toggles.length;i++){
+                        var cat = toggles[i].getAttribute('data-cc-cat');
+                        if(m.querySelector('[data-cc-servizio-cat="' + cat + '"]')){ this.allineaCategoria(cat); }
+                        else { toggles[i].checked = !!(stored && stored[cat]); toggles[i].indeterminate = false; }
+                    }
+                },
+
+                allineaCategoria: function(cat){
+                    var m = document.getElementById('olo-cc-modal');
+                    var box = m.querySelector('[data-cc-cat="' + cat + '"]');
+                    var serv = m.querySelectorAll('[data-cc-servizio-cat="' + cat + '"]');
+                    if(!box || !serv.length){ return; }
+                    var accesi = 0;
+                    for(var i=0;i<serv.length;i++){ if(serv[i].checked){ accesi++; } }
+                    box.checked = accesi === serv.length;
+                    box.indeterminate = accesi > 0 && accesi < serv.length;
                 },
 
                 hideModal: function(){
@@ -1772,21 +2022,31 @@ class Olobuild_Cookie_Consent {
                 },
 
                 acceptAll: function(){
-                    var cats = { necessary: true, analytics: true, marketing: true, preferences: true };
+                    var cats = { necessary: true, analytics: true, marketing: true, preferences: true, _s: {} };
                     this.setConsent(cats);
                 },
 
                 rejectAll: function(){
-                    var cats = { necessary: true, analytics: false, marketing: false, preferences: false };
+                    var cats = { necessary: true, analytics: false, marketing: false, preferences: false, _s: {} };
                     this.setConsent(cats, 'revoke');
                 },
 
                 savePrefs: function(){
                     var m = document.getElementById('olo-cc-modal');
-                    var cats = { necessary: true };
+                    var cats = { necessary: true, _s: {} };
                     var toggles = m.querySelectorAll('[data-cc-cat]');
                     for(var i=0;i<toggles.length;i++){
-                        cats[toggles[i].getAttribute('data-cc-cat')] = toggles[i].checked;
+                        var cat = toggles[i].getAttribute('data-cc-cat');
+                        var serv = m.querySelectorAll('[data-cc-servizio-cat="' + cat + '"]');
+                        if(!serv.length){ cats[cat] = toggles[i].checked; continue; }
+                        // La categoria vale «sì» solo se tutti i suoi servizi elencati sono accesi: decide per quelli
+                        // non elencati e per Google Consent Mode.
+                        var tutti = true;
+                        for(var k=0;k<serv.length;k++){
+                            cats._s[serv[k].getAttribute('data-cc-servizio')] = serv[k].checked;
+                            if(!serv[k].checked){ tutti = false; }
+                        }
+                        cats[cat] = tutti;
                     }
                     this.setConsent(cats);
                 },
@@ -1804,6 +2064,22 @@ class Olobuild_Cookie_Consent {
                     on('olo-cc-modal-close', self.hideModal);
                     on('olo-cc-save-prefs', self.savePrefs);
                     on('olo-cc-modal-accept-all', self.acceptAll);
+                    on('olo-cc-modal-reject-all', self.rejectAll);
+
+                    // Spunta della categoria = tutti i suoi servizi; un servizio = la categoria si riallinea.
+                    var modale = document.getElementById('olo-cc-modal');
+                    if(modale){
+                        modale.addEventListener('change', function(e){
+                            var t = e.target;
+                            if(t.hasAttribute('data-cc-cat')){
+                                var serv = modale.querySelectorAll('[data-cc-servizio-cat="' + t.getAttribute('data-cc-cat') + '"]');
+                                for(var i=0;i<serv.length;i++){ serv[i].checked = t.checked; }
+                                t.indeterminate = false;
+                            } else if(t.hasAttribute('data-cc-servizio')){
+                                self.allineaCategoria(t.getAttribute('data-cc-servizio-cat'));
+                            }
+                        });
+                    }
 
                     // Re-open buttons (shortcode)
                     document.addEventListener('click', function(e){
@@ -1862,74 +2138,71 @@ class Olobuild_Cookie_Consent {
             return $tag;
         }
 
-        // Don't block if consent already given
-        if ( isset( $_COOKIE['olo_cc'] ) ) {
-            // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- lettura read-only del cookie di consenso nel filtro script_loader_tag; nessuna modifica di stato; il valore non viene mai emesso/salvato: json_decode + is_array lo validano in struttura, usata solo per controlli booleani empty().
-            $consent = json_decode( wp_unslash( $_COOKIE['olo_cc'] ), true );
-            if ( json_last_error() !== JSON_ERROR_NONE ) { $consent = []; }
-            if ( is_array( $consent ) ) {
-                // If all accepted, don't block anything
-                $all = true;
-                foreach ( [ 'analytics', 'marketing', 'preferences' ] as $c ) {
-                    if ( empty( $consent[ $c ] ) ) {
-                        $all = false;
-                        break;
-                    }
-                }
-                if ( $all ) {
-                    return $tag;
-                }
+        static $consenso = null, $regole = null;
+        if ( null === $consenso ) {
+            $consenso = [];
+            if ( isset( $_COOKIE['olo_cc'] ) ) {
+                // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- lettura read-only del cookie di consenso nel filtro script_loader_tag; nessuna modifica di stato; il valore non viene mai emesso/salvato: json_decode + is_array lo validano in struttura, usata solo per controlli booleani.
+                $c = json_decode( wp_unslash( $_COOKIE['olo_cc'] ), true );
+                $consenso = is_array( $c ) ? $c : [];
             }
         }
-
-        $opts     = self::get_options();
-        $patterns = array_filter( array_map( 'trim', explode( "\n", $opts['block_patterns'] ) ) );
-
-        if ( empty( $patterns ) ) {
-            return $tag;
-        }
-
-        // Marketing patterns
-        $marketing_patterns = [
-            'facebook.net', 'fbevents', 'linkedin.com/insight', 'pinterest.com/ct',
-            'tiktok.com', 'snapchat.com', 'doubleclick.net', 'googlesyndication',
-            'googleadservices', 'adsbygoogle',
-        ];
-
-        foreach ( $patterns as $pattern ) {
-            if ( stripos( $tag, $pattern ) !== false ) {
-                // Determine category
-                $category = 'analytics'; // default
+        if ( null === $regole ) {
+            // Prima i servizi (con il loro id: il visitatore può averli accettati uno per uno), poi i modelli
+            // scritti a mano in block_patterns, con la categoria dedotta come prima.
+            $regole = [];
+            $opts   = self::get_options();
+            foreach ( self::servizi( $opts ) as $sv ) {
+                if ( empty( $sv['script'] ) || 'necessary' === $sv['categoria'] ) {
+                    continue;
+                }
+                foreach ( $sv['domini'] as $d ) {
+                    $regole[] = [ $d, $sv['categoria'], $sv['id'] ];
+                }
+            }
+            $marketing_patterns = [
+                'facebook.net', 'fbevents', 'linkedin.com/insight', 'pinterest.com/ct',
+                'tiktok.com', 'snapchat.com', 'doubleclick.net', 'googlesyndication',
+                'googleadservices', 'adsbygoogle',
+            ];
+            foreach ( array_filter( array_map( 'trim', explode( "\n", (string) $opts['block_patterns'] ) ) ) as $pattern ) {
+                $category = 'analytics';
                 foreach ( $marketing_patterns as $mp ) {
                     if ( stripos( $pattern, $mp ) !== false ) {
                         $category = 'marketing';
                         break;
                     }
                 }
-
-                // Check if this specific category is consented
-                if ( isset( $_COOKIE['olo_cc'] ) ) {
-                    // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- lettura read-only del cookie di consenso nel filtro script_loader_tag; nessuna modifica di stato; il valore non viene mai emesso/salvato: json_decode + is_array lo validano in struttura, usata solo per controlli booleani empty().
-                    $consent = json_decode( wp_unslash( $_COOKIE['olo_cc'] ), true );
-                    if ( json_last_error() !== JSON_ERROR_NONE ) { $consent = []; }
-                    if ( is_array( $consent ) ) {
-                        if ( ! empty( $consent[ $category ] ) ) {
-                            return $tag; // Already consented for this category
-                        }
-                    }
-                }
-
-                // Block: change type to text/plain
-                $tag = str_replace( "type='text/javascript'", "type='text/plain'", $tag );
-                $tag = str_replace( 'type="text/javascript"', 'type="text/plain"', $tag );
-                // If no type attribute, add one
-                if ( ! str_contains( $tag, 'type=' ) ) {
-                    $tag = str_replace( '<script ', '<script type="text/plain" ', $tag );
-                }
-                // Add category attribute
-                $tag = str_replace( '<script ', '<script data-cookiecategory="' . esc_attr( $category ) . '" ', $tag );
-                break;
+                $regole[] = [ $pattern, $category, '' ];
             }
+        }
+
+        foreach ( $regole as $r ) {
+            list( $pattern, $category, $sid ) = $r;
+            if ( stripos( $tag, $pattern ) === false ) {
+                continue;
+            }
+            // Consentito: il servizio scelto da solo, altrimenti la sua categoria (come consente() nel banner).
+            if ( '' !== $sid && isset( $consenso['_s'] ) && is_array( $consenso['_s'] ) && array_key_exists( $sid, $consenso['_s'] ) ) {
+                $ok = ! empty( $consenso['_s'][ $sid ] );
+            } else {
+                $ok = ! empty( $consenso[ $category ] );
+            }
+            if ( $ok ) {
+                return $tag;
+            }
+
+            // Block: change type to text/plain
+            $tag = str_replace( "type='text/javascript'", "type='text/plain'", $tag );
+            $tag = str_replace( 'type="text/javascript"', 'type="text/plain"', $tag );
+            // If no type attribute, add one
+            if ( ! str_contains( $tag, 'type=' ) ) {
+                $tag = str_replace( '<script ', '<script type="text/plain" ', $tag );
+            }
+            // Add category (and service) attribute
+            $attr = 'data-cookiecategory="' . esc_attr( $category ) . '"' . ( '' !== $sid ? ' data-cookieservice="' . esc_attr( $sid ) . '"' : '' );
+            $tag  = str_replace( '<script ', '<script ' . $attr . ' ', $tag );
+            break;
         }
 
         return $tag;

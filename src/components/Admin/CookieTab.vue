@@ -86,28 +86,68 @@
     </div>
   </div>
 
-  <!-- Categorie -->
+  <!-- Disposizione del banner -->
+  <div class="cfg-card">
+    <div class="cfg-card-head">
+      <div class="head-ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15h18"/></svg>
+      </div>
+      <div>
+        <h3>{{ t('Disposizione del banner') }} <InfoTip :titolo="t('Disposizione del banner')" :testo="t('Striscia: tutta la larghezza, in alto o in basso. Card: un riquadro staccato dal bordo con titolo, testo e pulsanti. Notifica: una striscia piccola, testo e pulsanti in una riga. Sul telefono card e notifica si allargano in basso.')" /></h3>
+      </div>
+    </div>
+    <div class="cfg-card-body">
+      <div class="disp-grid" role="radiogroup" :aria-label="t('Disposizione del banner')">
+        <button v-for="d in DISPOSIZIONI" :key="d.v" type="button" class="disp-opt" :class="{ 'is-on': form.disposizione === d.v }"
+          role="radio" :aria-checked="form.disposizione === d.v ? 'true' : 'false'" :disabled="!loaded" @click="set('disposizione', d.v)">
+          <svg viewBox="0 0 80 52" aria-hidden="true">
+            <rect x="1" y="1" width="78" height="50" rx="3" class="disp-schermo"/>
+            <rect :x="d.r[0]" :y="d.r[1]" :width="d.r[2]" :height="d.r[3]" rx="1.5" class="disp-banner"/>
+            <path :d="'M' + (d.r[0] + 3) + ' ' + (d.r[1] + 3.5) + 'h' + Math.min(14, d.r[2] - 6) + 'M' + (d.r[0] + 3) + ' ' + (d.r[1] + 6.5) + 'h' + Math.min(9, d.r[2] - 6)" class="disp-righe"/>
+          </svg>
+          <span>{{ t(d.label) }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Categorie e servizi -->
   <div class="cfg-card">
     <div class="cfg-card-head">
       <div class="head-ic">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 17 9 5 9-5"/><path d="m3 12 9 5 9-5"/></svg>
       </div>
       <div>
-        <h3>{{ t('Categorie di cookie') }} <InfoTip :titolo="t('Categorie di cookie')" :testo="t('Le categorie mostrate nel pannello di preferenze.')" /></h3>
+        <h3>{{ t('Categorie e servizi') }} <InfoTip :titolo="t('Categorie e servizi')" :testo="t('Nella finestra delle preferenze il visitatore accetta ogni categoria, oppure i singoli servizi elencati sotto. Accendi solo i servizi che il sito usa davvero: quelli spenti non compaiono e seguono la loro categoria. Un video o una mappa bloccati si sbloccano col consenso al loro servizio.')" /></h3>
       </div>
     </div>
     <div class="cfg-card-body" style="padding: 0;">
-      <div v-for="(cat, i) in categories" :key="cat.id" class="category-row" :class="{ 'has-border': i < categories.length - 1 }">
-        <div class="cat-dot" :style="{ background: catDot(cat) }"></div>
-        <div class="cat-info">
-          <div class="cat-name">
-            {{ t(cat.label) }}
-            <span v-if="cat.required" class="cfg-pill off cat-required"><span class="dot"></span> {{ t('OBBLIGATORIO') }}</span>
-          </div>
-          <div class="cat-desc">{{ t(cat.desc) }}</div>
+      <div v-for="cat in CATEGORIE" :key="cat.id" class="srv-cat">
+        <div class="srv-cat-head">
+          <span class="srv-cat-nome">{{ testi[cat.k] || t(cat.nome) }}</span>
+          <span v-if="cat.id === 'necessary'" class="cfg-pill off cat-required"><span class="dot"></span> {{ t('Sempre attivo') }}</span>
+          <span class="srv-cat-conto">{{ elencati(cat.id) }} / {{ serviziDi(cat.id).length }} {{ t('elencati') }}</span>
         </div>
-        <div class="cat-count">{{ cat.count }} {{ t('cookie') }}</div>
-        <button class="cfg-switch" :class="{ 'is-on': cat.required || cat.active }" :disabled="cat.required || !loaded" @click="!cat.required && toggleCategory(i)" role="switch"></button>
+        <div v-if="!serviziDi(cat.id).length" class="srv-vuoto">{{ t('Nessun servizio') }}</div>
+        <div v-for="sv in serviziDi(cat.id)" :key="sv.id" class="srv-row">
+          <button type="button" class="cfg-switch" :class="{ 'is-on': sv.mostra }" :disabled="!loaded" role="switch"
+            :aria-checked="sv.mostra ? 'true' : 'false'" :aria-label="t('Elenca nella finestra') + ': ' + sv.nome" @click="setServizio(sv, 'mostra', !sv.mostra)"></button>
+          <div class="srv-nome">
+            <b>{{ sv.nome }}</b>
+            <span class="srv-domini">{{ (sv.domini || []).join(', ') || t('nessun dominio') }}</span>
+          </div>
+          <CfgSelect class="srv-cat-sel" size="sm" :model-value="sv.categoria" :options="opzioniCategoria" :disabled="!loaded" @update:model-value="setServizio(sv, 'categoria', $event)" />
+          <button v-if="sv.proprio" type="button" class="cfg-btn cfg-btn-secondary srv-togli" :disabled="!loaded" :aria-label="t('Togli') + ': ' + sv.nome" @click="togliServizio(sv)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
+          </button>
+          <span v-else class="srv-togli-vuoto"></span>
+        </div>
+      </div>
+      <div class="srv-nuovo">
+        <div class="cfg-input srv-nuovo-nome"><input v-model="nuovo.nome" type="text" :placeholder="t('Nome del servizio')" :aria-label="t('Nome del servizio')" :disabled="!loaded" /></div>
+        <div class="cfg-input srv-nuovo-domini"><input v-model="nuovo.domini" type="text" :placeholder="t('Domini, separati da virgole')" :aria-label="t('Domini, separati da virgole')" :disabled="!loaded" /></div>
+        <CfgSelect class="srv-cat-sel" size="sm" :model-value="nuovo.categoria" :options="opzioniCategoria" :disabled="!loaded" @update:model-value="nuovo.categoria = $event" />
+        <button type="button" class="cfg-btn cfg-btn-secondary" :disabled="!loaded || !nuovo.nome.trim()" @click="aggiungiServizio">{{ t('Aggiungi servizio') }}</button>
       </div>
     </div>
   </div>
@@ -141,17 +181,6 @@
           <div v-else class="cfg-input"><input :id="'cc-' + campo.k" type="text" :value="testo(campo.k)" :placeholder="segnaposto(campo.k)" :disabled="!loaded" @input="setTesto(campo.k, $event.target.value)" /></div>
         </div>
       </div>
-      <div class="cfg-row no-divider">
-        <div class="label-col"><label>{{ t('Posizione') }}</label></div>
-        <div class="control-col">
-          <div class="cfg-segment">
-            <!-- Solo le posizioni che il banner conosce (top | bottom): le altre il salvataggio
-                 le riporta a «In basso», e la scheda continuava a mostrarle scelte. -->
-            <button :class="{ 'is-on': form.position === 'bottom' }" :disabled="!loaded" @click="set('position', 'bottom')">{{ t('In basso') }}</button>
-            <button :class="{ 'is-on': form.position === 'top' }"    :disabled="!loaded" @click="set('position', 'top')">{{ t('In alto') }}</button>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 </template>
@@ -161,6 +190,7 @@ import { ref, inject, nextTick, onMounted, onBeforeUnmount } from 'vue';
 import { t } from '@/i18n';
 import InfoTip from '@/components/Builder/InfoTip.vue';
 import CfgNumber from './controls/CfgNumber.vue';
+import CfgSelect from './controls/CfgSelect.vue';
 import { okOrThrow, cfgJob, assertLoaded, reloadJob } from './cfgSave';
 import { useCfgLettura } from './composables/useCfgLettura';
 
@@ -182,17 +212,54 @@ const INIZIALE_FORM = {
   mode: 'optin',
   block_scripts: true,
   reshow_months: 6,
-  position: 'bottom',
+  disposizione: 'striscia-basso',
 };
 const form = ref(copia(INIZIALE_FORM));
 
-const INIZIALE_CATEGORIE = [
-  { id: 'necessary',  label: 'Strettamente necessari', desc: 'Carrello, login, lingua. Non disattivabili.',         required: true,  active: true,  count: 4 },
-  { id: 'functional', label: 'Funzionali',             desc: 'Chat live, salvataggio form, preferenze.',              required: false, active: true,  count: 2 },
-  { id: 'analytics',  label: 'Analytics',              desc: 'Google Analytics, Hotjar.',                             required: false, active: true,  count: 3 },
-  { id: 'marketing',  label: 'Marketing & Pixel',      desc: 'Meta Pixel, LinkedIn Insight, Google Ads.',             required: false, active: false, count: 5 },
+// Le 8 disposizioni del banner (Olobuild_Cookie_Consent::DISPOSIZIONI), con il rettangolo del disegnino
+// dentro uno schermo 80×52: x, y, larghezza, altezza.
+const DISPOSIZIONI = [
+  { v: 'striscia-alto',     label: 'Striscia in alto',   r: [1, 1, 78, 11] },
+  { v: 'card-sinistra',     label: 'Card a sinistra',    r: [6, 25, 28, 20] },
+  { v: 'card-centro',       label: 'Card al centro',     r: [26, 25, 28, 20] },
+  { v: 'card-destra',       label: 'Card a destra',      r: [46, 25, 28, 20] },
+  { v: 'striscia-basso',    label: 'Striscia in basso',  r: [1, 40, 78, 11] },
+  { v: 'notifica-sinistra', label: 'Notifica a sinistra', r: [5, 39, 34, 9] },
+  { v: 'notifica-centro',   label: 'Notifica al centro', r: [23, 39, 34, 9] },
+  { v: 'notifica-destra',   label: 'Notifica a destra',  r: [41, 39, 34, 9] },
 ];
-const categories = ref(copia(INIZIALE_CATEGORIE));
+
+// Le categorie vere del banner (Olobuild_Cookie_Consent::CATEGORIES), col nome scritto nei testi del banner.
+const CATEGORIE = [
+  { id: 'necessary',   k: 'cat_necessary_label',   nome: 'Necessari' },
+  { id: 'preferences', k: 'cat_preferences_label', nome: 'Preferenze' },
+  { id: 'analytics',   k: 'cat_analytics_label',   nome: 'Analitici' },
+  { id: 'marketing',   k: 'cat_marketing_label',   nome: 'Marketing' },
+];
+const opzioniCategoria = CATEGORIE.map((c) => ({ value: c.id, get label() { return testi.value[c.k] || t(c.nome); } }));
+
+// I servizi (Olobuild_Cookie_Consent::servizi()): i noti con categoria ed «elencato», i propri anche da togliere.
+const servizi = ref([]);
+const nuovo = ref({ nome: '', domini: '', categoria: 'marketing' });
+const serviziDi = (cat) => servizi.value.filter((sv) => sv.categoria === cat);
+const elencati = (cat) => serviziDi(cat).filter((sv) => sv.mostra).length;
+function setServizio(sv, k, v) {
+  if (sv[k] === v) return;
+  sv[k] = v;
+  setDirty(true);
+}
+function togliServizio(sv) {
+  servizi.value = servizi.value.filter((x) => x !== sv);
+  setDirty(true);
+}
+function aggiungiServizio() {
+  const nome = nuovo.value.nome.trim();
+  if (!nome) return;
+  const domini = nuovo.value.domini.split(',').map((d) => d.trim()).filter(Boolean);
+  servizi.value.push({ id: '', nome, categoria: nuovo.value.categoria, domini, mostra: true, proprio: true });
+  nuovo.value = { nome: '', domini: '', categoria: nuovo.value.categoria };
+  setDirty(true);
+}
 
 // I testi che il banner del sito mostra davvero (Olobuild_Cookie_Consent::TESTI): nella lingua principale le chiavi
 // del runtime, nelle altre lingue di OLOlang testi_lingue[lingua][chiave] (vuoto = il testo principale). Prima qui
@@ -256,10 +323,6 @@ function setTesto(k, v) {
   }
   setDirty(true);
 }
-function toggleCategory(i) {
-  categories.value[i].active = !categories.value[i].active;
-  setDirty(true);
-}
 
 // Spegnere è immediato; accendere passa da una conferma in linea che dice
 // cosa cambia sul sito pubblico.
@@ -283,14 +346,10 @@ function confermaAccensione() {
 }
 function annullaAccensione() { chiudiConferma(); }
 
-function catDot(cat) {
-  if (cat.required) return 'var(--c-text-faint)';
-  if (cat.active)   return 'var(--c-red)';
-  return 'var(--c-line)';
-}
 
 function previewBanner() {
-  window.open((window.oloData?.siteUrl || '/') + '?olo_cookie_preview=1', '_blank', 'noopener');
+  // L'anteprima mostra anche la disposizione scelta e non ancora salvata (solo a chi amministra).
+  window.open((window.oloData?.siteUrl || '/') + '?olo_cookie_preview=' + encodeURIComponent(form.value.disposizione || '1'), '_blank', 'noopener');
 }
 
 async function loadSettings() {
@@ -302,7 +361,7 @@ async function loadSettings() {
     // Si riparte dai valori iniziali: l'option mai salvata vale [] e i rami qui
     // sotto non toccherebbero niente, lasciando a video ciò che «Annulla» deve togliere.
     form.value = copia(INIZIALE_FORM);
-    categories.value = copia(INIZIALE_CATEGORIE);
+    servizi.value = [];
     testi.value = {};
     testiLingue.value = {};
     runtime.value = copia(INIZIALE_RUNTIME);
@@ -317,8 +376,8 @@ async function loadSettings() {
       if (data.mode) form.value.mode = data.mode;
       if (typeof data.block_scripts === 'boolean') form.value.block_scripts = data.block_scripts;
       if (data.reshow_months) form.value.reshow_months = data.reshow_months;
-      if (data.position) form.value.position = data.position;
-      if (Array.isArray(data.categories)) categories.value = data.categories;
+      if (data.disposizione) form.value.disposizione = data.disposizione;
+      if (Array.isArray(data.servizi)) servizi.value = copia(data.servizi);
       CAMPI_TESTO.forEach(({ k }) => { testi.value[k] = typeof data[k] === 'string' ? data[k] : ''; });
       testiLingue.value = data.testi_lingue && !Array.isArray(data.testi_lingue) ? copia(data.testi_lingue) : {};
       const l = data.lingue;
@@ -339,7 +398,7 @@ async function saveSettings() {
   await okOrThrow(fetch(`${window.oloData.restUrl}cookie-consent`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': window.oloData.nonce },
-    body: JSON.stringify({ ...form.value, categories: categories.value, ...testi.value, testi_lingue: testiLingue.value }),
+    body: JSON.stringify({ ...form.value, servizi: servizi.value, ...testi.value, testi_lingue: testiLingue.value }),
   }));
 }
 
@@ -358,18 +417,43 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.category-row {
-  display: grid;
-  grid-template-columns: 24px 1fr 80px 50px;
-  gap: 14px;
-  align-items: center;
-  padding: 14px 22px;
+/* Disposizione: otto disegnini dello schermo col banner al suo posto */
+.disp-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 700px) { .disp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.disp-opt {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 10px 8px 8px; border: 1px solid var(--c-line); border-radius: 8px;
+  background: var(--c-surface, #fff); color: var(--c-text-mute); font-size: 12px; cursor: pointer;
+  transition: border-color .15s, color .15s, background .15s;
 }
-.category-row.has-border { border-bottom: 1px solid var(--c-line-soft); }
-.cat-dot { width: 8px; height: 8px; border-radius: 2px; }
-.cat-name { font-weight: 600; font-size: 14px; color: var(--c-navy); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.cat-desc { font-size: 12px; color: var(--c-text-mute); margin-top: 2px; }
-.cat-count { font-size: 12px; font-family: var(--c-mono); color: var(--c-text-mute); }
+.disp-opt svg { width: 100%; max-width: 110px; height: auto; }
+.disp-opt:hover:not(:disabled) { border-color: var(--c-text-faint); color: var(--c-text); }
+.disp-opt.is-on { border-color: var(--c-red); color: var(--c-navy); background: var(--c-red-soft); }
+.disp-opt:focus-visible { outline: 2px solid var(--c-red); outline-offset: 2px; }
+.disp-opt:disabled { opacity: .55; cursor: not-allowed; }
+.disp-schermo { fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .55; }
+.disp-banner { fill: currentColor; opacity: .18; stroke: currentColor; stroke-width: 1.2; }
+.disp-opt.is-on .disp-banner { fill: var(--c-red); opacity: .35; stroke: var(--c-red); }
+.disp-righe { stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; opacity: .7; }
+
+/* Categorie e servizi */
+.srv-cat { border-bottom: 1px solid var(--c-line-soft); padding: 10px 22px 6px; }
+.srv-cat-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.srv-cat-nome { font-weight: 600; font-size: 14px; color: var(--c-navy); }
+.srv-cat-conto { margin-left: auto; font-size: 12px; font-family: var(--c-mono); color: var(--c-text-mute); }
+.srv-vuoto { font-size: 12px; color: var(--c-text-faint); padding: 2px 0 6px; }
+.srv-row { display: grid; grid-template-columns: auto minmax(0, 1fr) 150px 34px; gap: 12px; align-items: center; padding: 5px 0; }
+.srv-nome { min-width: 0; display: flex; flex-direction: column; }
+.srv-nome b { font-size: 13px; font-weight: 600; color: var(--c-text); }
+.srv-domini { font-size: 11.5px; color: var(--c-text-mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.srv-togli { padding: 0; width: 34px; height: 30px; display: inline-flex; align-items: center; justify-content: center; }
+.srv-togli svg { width: 15px; height: 15px; }
+.srv-nuovo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 150px auto; gap: 8px; align-items: center; padding: 12px 22px; }
+@media (max-width: 760px) {
+  .srv-row { grid-template-columns: auto minmax(0, 1fr) 34px; }
+  .srv-row .srv-cat-sel { grid-column: 2 / 3; }
+  .srv-nuovo { grid-template-columns: 1fr; }
+}
 .cat-required { font-size: 9px; padding: 1px 5px; }
 .cat-required .dot { width: 5px; height: 5px; }
 .cookie-confirm {

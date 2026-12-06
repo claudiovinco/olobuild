@@ -345,6 +345,9 @@ trait Olobuild_Builder_Settings_Trait {
                     // Posizione come la rende il banner (render_frontend): tutto ciò che non è
                     // 'top' sta in basso. Un vecchio 'bottom_left' o 'center' appare «In basso».
                     $opts['position'] = ( 'top' === $opts['position'] ) ? 'top' : 'bottom';
+                    // La disposizione come la disegna il banner (anche dalle chiavi storiche) e i servizi risolti.
+                    $opts['disposizione'] = Olobuild_Cookie_Consent::disposizione( $opts );
+                    $opts['servizi']      = Olobuild_Cookie_Consent::servizi( $opts );
                     // Le lingue del sito (OLOlang): i testi del banner si scrivono anche per ognuna.
                     $opts['lingue'] = class_exists( 'Olobuild_Redazione_Lingue' ) ? Olobuild_Redazione_Lingue::per_la_redazione() : null;
                     return rest_ensure_response( $opts );

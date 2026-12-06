@@ -662,8 +662,13 @@ export const SETTINGS_FIELD_INDEX = {
 		},
 		{
 			"kind": "section",
-			"label": "Categorie di cookie",
-			"hint": "Le categorie mostrate nel pannello di preferenze."
+			"label": "Disposizione del banner",
+			"hint": "Striscia: tutta la larghezza, in alto o in basso. Card: un riquadro staccato dal bordo con titolo, testo e pulsanti. Notifica: una striscia piccola, testo e pulsanti in una riga. Sul telefono card e notifica si allargano in basso."
+		},
+		{
+			"kind": "section",
+			"label": "Categorie e servizi",
+			"hint": "Nella finestra delle preferenze il visitatore accetta ogni categoria, oppure i singoli servizi elencati sotto. Accendi solo i servizi che il sito usa davvero: quelli spenti non compaiono e seguono la loro categoria. Un video o una mappa bloccati si sbloccano col consenso al loro servizio."
 		},
 		{
 			"kind": "section",
@@ -674,12 +679,6 @@ export const SETTINGS_FIELD_INDEX = {
 			"kind": "field",
 			"label": "Lingua",
 			"hint": "Nelle altre lingue, un testo vuoto resta quello della lingua principale.",
-			"section": "Testi del banner"
-		},
-		{
-			"kind": "field",
-			"label": "Posizione",
-			"hint": "",
 			"section": "Testi del banner"
 		}
 	],

@@ -3,6 +3,13 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1522 - 2026-12-06 (Banner dei cookie: 8 disposizioni e consenso servizio per servizio)
+- Banner dei cookie, Impostazioni › Cookie: la posizione si sceglie fra 8 disposizioni, ognuna col suo disegnino: striscia in alto o in basso, card a sinistra, al centro o a destra, notifica a sinistra, al centro o a destra. La card è un riquadro staccato dal bordo con titolo, testo e pulsanti; la notifica è una striscia piccola con testo e pulsanti in una riga. Sul telefono card e notifica si allargano in basso. Chi aveva il vecchio «Box laterale» si ritrova la card a sinistra, e i banner in alto o in basso restano com'erano.
+- Finestra delle preferenze: sotto ogni categoria compaiono i servizi che il sito usa (YouTube, Vimeo, Google Maps, Google Analytics e gli altri accesi nelle Impostazioni), ognuno con la sua spunta. La spunta della categoria accende o spegne tutti i suoi servizi, ed è mezza piena se ne sono accesi solo alcuni. C'è anche «Rifiuta tutti», accanto ad «Accetta tutti» e «Salva».
+- Impostazioni › Cookie, «Categorie e servizi»: si sceglie quali servizi elencare e in quale categoria stanno, e se ne aggiungono altri col nome e i loro domini. Un video o una mappa bloccati si sbloccano col consenso al loro servizio: «Accetta e carica» su un video YouTube accetta YouTube, non tutta la categoria. Video e mappe ora stanno fra le «Preferenze», non più fra gli «Analitici». I consensi già dati dai visitatori restano validi.
+- «Anteprima banner» delle Impostazioni ora funziona: apre il sito col banner nella disposizione scelta, anche prima di salvare e anche col banner spento (lo vede solo chi amministra).
+- Pagine dei software in stile OLOX: i titoli e i numeri grandi usano il carattere dei titoli del tema, non più il Fraunces fisso.
+
 ## v1.4.1521 - 2026-12-06 (Tema Combinazione: la cassaforte si apre per bene)
 - Tema Combinazione, apertura della home: manopola e ruota della cassaforte girano insieme allo sportello mentre si apre, invece di scivolare di lato da sole; sul telefono restavano sospese sopra la foto della valigetta. Sul telefono la ruota ora sta dentro lo sportello.
 
