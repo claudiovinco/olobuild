@@ -1617,6 +1617,8 @@ class Olobuild_Cookie_Consent {
             .olo-cc-btn{width:100%;text-align:center}
             .olo-cc-modal{width:95%;padding:20px}
             .olo-cc-modal-btns .olo-cc-save{margin-left:0}
+            .olo-cc-notifica .olo-cc-btns{flex:1 1 100%;flex-direction:row}
+            .olo-cc-notifica .olo-cc-btn{flex:1 1 auto;width:auto}
         }
         </style>
         <?php // phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped ?>
