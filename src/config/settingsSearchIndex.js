@@ -633,50 +633,50 @@ export const SETTINGS_FIELD_INDEX = {
 	"cookie": [
 		{
 			"kind": "section",
-			"label": "Stato e modalità",
+			"label": "Stato e consenso",
 			"hint": "Il banner viene mostrato al primo accesso e ai visitatori che non hanno ancora scelto."
 		},
 		{
 			"kind": "field",
 			"label": "Cookie banner",
 			"hint": "Disattiva solo se il sito non usa cookie non-essenziali.",
-			"section": "Stato e modalità"
+			"section": "Stato e consenso"
 		},
 		{
 			"kind": "field",
 			"label": "Blocca script fino al consenso",
 			"hint": "Gli script noti di statistiche e marketing (Google Analytics, Meta Pixel, Hotjar…) non partono finché il visitatore non accetta la loro categoria o il loro servizio.",
-			"section": "Stato e modalità"
+			"section": "Stato e consenso"
 		},
 		{
 			"kind": "field",
 			"label": "Blocca video e mappe fino al consenso",
 			"hint": "Video di YouTube e Vimeo, mappe e contenuti incorporati dei servizi esterni mostrano un riquadro «Accetta e carica» finché il visitatore non accetta il loro servizio.",
-			"section": "Stato e modalità"
+			"section": "Stato e consenso"
 		},
 		{
 			"kind": "field",
 			"label": "Google Consent Mode v2",
 			"hint": "Dice a Google Analytics, Google Ads e Tag Manager cosa ha accettato il visitatore: parte tutto «negato» e cambia con la sua scelta. Serve se usi i servizi di Google.",
-			"section": "Stato e modalità"
+			"section": "Stato e consenso"
 		},
 		{
 			"kind": "field",
 			"label": "Durata del consenso",
 			"hint": "Per quanti giorni il browser ricorda la scelta del visitatore.",
-			"section": "Stato e modalità"
+			"section": "Stato e consenso"
 		},
 		{
 			"kind": "field",
 			"label": "Chiedi di nuovo dopo",
 			"hint": "Passati tanti mesi dalla scelta, il banner ricompare al visitatore. 0 = mai, fino alla fine della durata del consenso.",
-			"section": "Stato e modalità"
+			"section": "Stato e consenso"
 		},
 		{
 			"kind": "field",
 			"label": "Chiedi di nuovo a tutti",
 			"hint": "Da usare quando cambi l'informativa o aggiungi un servizio: dopo «Salva impostazioni» il banner ricompare a ogni visitatore, anche a chi aveva già scelto.",
-			"section": "Stato e modalità"
+			"section": "Stato e consenso"
 		},
 		{
 			"kind": "section",

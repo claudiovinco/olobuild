@@ -680,7 +680,8 @@ class Olobuild_Video_Tile extends Olobuild_Tile_Base {
         $end   = ! empty( $s['end_time'] )   ? absint( $s['end_time'] )   : 0;
 
         // YouTube
-        if ( preg_match( '/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]+)/', $url, $matches ) ) {
+        // Anche gli indirizzi /shorts/, /embed/ e /live/ (come la copertina automatica).
+        if ( preg_match( '/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/', $url, $matches ) ) {
             $params = [];
             if ( $autoplay || $cover ) $params[] = 'autoplay=1';
             if ( $muted || $cover )    $params[] = 'mute=1';

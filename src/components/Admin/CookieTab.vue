@@ -17,14 +17,14 @@
     {{ t('Lettura delle impostazioni cookie non riuscita') }} ({{ loadError }}). {{ t('Ricarica la pagina: finché i dati non arrivano la scheda non si può modificare.') }}
   </div>
 
-  <!-- Stato e modalità -->
+  <!-- Stato e consenso -->
   <div class="cfg-card">
     <div class="cfg-card-head">
       <div class="head-ic">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="14" r="4"/><path d="m11 12 9-9 3 3-3 3-2-2-2 2-2-2-3 3"/></svg>
       </div>
       <div>
-        <h3>{{ t('Stato e modalità') }} <InfoTip :titolo="t('Stato e modalità')" :testo="t('Il banner viene mostrato al primo accesso e ai visitatori che non hanno ancora scelto.')" /></h3>
+        <h3>{{ t('Stato e consenso') }} <InfoTip :titolo="t('Stato e consenso')" :testo="t('Il banner viene mostrato al primo accesso e ai visitatori che non hanno ancora scelto.')" /></h3>
       </div>
     </div>
     <div class="cfg-card-body tight">
