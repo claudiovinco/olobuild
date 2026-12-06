@@ -60,7 +60,7 @@
       </div>
       <div class="cfg-row">
         <div class="label-col"><label>{{ t('Campi') }}</label><InfoTip :titolo="t('Campi')" :testo="[t('Compaiono nella scheda di ogni articolo, nel riquadro Dettagli.'), ((categorie.post || []).length) ? t('Un campo può valere solo in alcune categorie, sottocategorie comprese.') : '']" /></div>
-        <div class="control-col"><CfgCampi :campi="articoli.campi" :formati="formati" :reti="reti" :categorie="categorie.post || []" /></div>
+        <div class="control-col"><CfgCampi :campi="articoli.campi" :formati="formati" :reti="reti" :categorie="categorie.post || []" :collegabili="collegabili" /></div>
       </div>
     </div>
   </div>
@@ -161,14 +161,14 @@
       </div>
       <div class="cfg-row">
         <div class="label-col"><label>{{ t('Campi') }}</label><InfoTip :titolo="t('Campi')" :testo="[t('Compaiono nella scheda di ogni contenuto, nel riquadro Dettagli, e nella Sorgente dinamica come «Campi dei contenuti».'), ((categorie[tipo.chiave] || []).length) ? t('Un campo può valere solo in alcune categorie, sottocategorie comprese.') : '']" /></div>
-        <div class="control-col"><CfgCampi :campi="tipo.campi" :formati="formati" :reti="reti" :categorie="categorie[tipo.chiave] || []" /></div>
+        <div class="control-col"><CfgCampi :campi="tipo.campi" :formati="formati" :reti="reti" :categorie="categorie[tipo.chiave] || []" :collegabili="collegabili" /></div>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, watch, nextTick, inject, onMounted, onBeforeUnmount } from 'vue';
+import { ref, computed, watch, nextTick, inject, onMounted, onBeforeUnmount } from 'vue';
 import { t } from '@/i18n';
 import InfoTip from '@/components/Builder/InfoTip.vue';
 import CfgNumber from './controls/CfgNumber.vue';
@@ -197,6 +197,12 @@ const SCHEDA = [
 ];
 
 const articoli = ref({ nome: '', singolare: '', editor: 'blocchi', campi: [] });
+// I tipi a cui un campo «Collegamento» può puntare, coi loro campi (per scegliere il campo di ritorno).
+const collegabili = computed(() => [
+  { value: 'post', label: articoli.value.nome || t('Articoli'), campi: articoli.value.campi || [] },
+  { value: 'page', label: t('Pagine'), campi: [] },
+  ...tipi.value.filter((x) => x.chiave && x.nome).map((x) => ({ value: x.chiave, label: x.nome, campi: x.campi || [] })),
+]);
 const tipi = ref([]);
 const icone = ref([]);
 const formati = ref([]);

@@ -424,13 +424,16 @@ class Olobuild_Portfolio_Tile extends Olobuild_Tile_Base {
             $taxonomy  = sanitize_key( $s['taxonomy'] ?: 'category' );
             $per_page  = max( 1, min( 50, absint( $s['posts_per_page'] ) ) );
 
-            $query = new WP_Query( [
+            $q_args = [
                 'post_type'      => $post_type,
                 'posts_per_page' => $per_page,
                 'post_status'    => 'publish',
                 'orderby'        => 'date',
                 'order'          => 'DESC',
-            ] );
+            ];
+            // Filtro per data (Olobuild_Filtro_Date, come la Query Loop).
+            Olobuild_Filtro_Date::applica( $q_args, $s );
+            $query = new WP_Query( $q_args );
             if ( $query->have_posts() ) {
                 while ( $query->have_posts() ) {
                     $query->the_post();

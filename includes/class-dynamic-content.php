@@ -931,6 +931,9 @@ class Olobuild_Dynamic_Content {
         // l'ordine scelti qui; tipo e tassonomia non contano. Fuori da un archivio (il builder) gli ultimi del tipo.
         if ( ! empty( $query_config['segui_archivio'] ) && class_exists( 'Olobuild_Archive_Integration' ) ) {
             $archivio = Olobuild_Archive_Integration::argomenti_dell_archivio();
+            if ( ! empty( $query_config['senza_sottocategorie'] ) ) {
+                $archivio = Olobuild_Archive_Integration::senza_sottocategorie( $archivio );
+            }
             $ordine   = [ 'orderby' => $args['orderby'], 'order' => $args['order'] ];
             if ( is_array( $archivio ) && isset( $archivio['s'] ) && 'date' === $ordine['orderby'] ) {
                 $ordine = []; // nella ricerca resta la pertinenza
@@ -956,6 +959,22 @@ class Olobuild_Dynamic_Content {
         // non contano). Con 1 elemento è il prossimo spettacolo, che cambia da solo quando quello prima è andato in scena.
         if ( ! empty( $query_config['solo_in_arrivo'] ) && class_exists( 'Olobuild_Spettacoli' ) && Olobuild_Spettacoli::TIPO === $args['post_type'] ) {
             return Olobuild_Spettacoli::in_arrivo( max( 1, $args['posts_per_page'] ) );
+        }
+
+        // «Solo quelli collegati» (1.4.1524): i contenuti scelti nel campo Collegamento del contenuto che la pagina mostra
+        // (i relatori di un evento), nell'ordine in cui sono stati scelti. Nessun collegamento = nessuna voce.
+        if ( ! empty( $query_config['collegati'] ) ) {
+            $qui = (int) get_queried_object_id();
+            $qui = $qui ? $qui : (int) get_the_ID();
+            $ids = array_values( array_filter( array_map( 'absint', explode( ',', (string) get_post_meta( $qui, sanitize_key( (string) $query_config['collegati'] ), true ) ) ) ) );
+            if ( ! $ids ) {
+                return [];
+            }
+            $args['post__in']  = $ids;
+            $args['post_type'] = 'any';
+            if ( 'date' === $args['orderby'] ) {
+                $args['orderby'] = 'post__in';
+            }
         }
 
         // Ordine per un campo del contenuto («campo:data», 17 nov 2026): gli spettacoli di una stagione per la loro data,
@@ -995,6 +1014,11 @@ class Olobuild_Dynamic_Content {
         // restavano col colore della slide modello.
         if ( ! empty( $query_config['solo_con_foto'] ) ) {
             $args['meta_query'] = [ [ 'key' => '_thumbnail_id', 'compare' => 'EXISTS' ] ]; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- volume limitato (posts_per_page)
+        }
+
+        // Filtro per data (ultimi / prossimi giorni, un periodo, da oggi in poi…), lo stesso della Query Loop.
+        if ( class_exists( 'Olobuild_Filtro_Date' ) ) {
+            Olobuild_Filtro_Date::applica( $args, $query_config );
         }
 
         $query = new WP_Query( $args );

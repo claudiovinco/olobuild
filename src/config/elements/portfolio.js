@@ -1,4 +1,4 @@
-import { textEffectsFields, textEffectsDefaults, borderFields, borderDefault, borderHoverDefault, borderEffectDefaults, withHover, wowEffectsFields, wowEffectsDefaults } from './_shared';
+import { textEffectsFields, textEffectsDefaults, borderFields, borderDefault, borderHoverDefault, borderEffectDefaults, withHover, wowEffectsFields, wowEffectsDefaults, filtroDateFields, filtroDateDefaults } from './_shared';
 import { shadowField, focalField } from './_shared.js';
 import { ratioOptions, ADATTAMENTI } from './_imageFrame.js';
 import { demo } from '../demoMedia.js';
@@ -23,6 +23,7 @@ export default {
   icon: 'dashicons-portfolio',
   category: 'dynamic',
   defaults: {
+    ...filtroDateDefaults,
     bg: { type: 'none' },
     typography_preset: '',
     preset: 'editorial-magazine',
@@ -149,6 +150,7 @@ export default {
       condition: { field: 'source', op: 'in', value: ['posts', 'custom_taxonomy'] } },
     { key: 'posts_per_page', label: t('Numero articoli'), type: 'range', min: 1, max: 50, step: 1,
       condition: { field: 'source', op: 'in', value: ['posts', 'custom_taxonomy'] } },
+    ...filtroDateFields({ field: 'source', op: 'eq', value: 'posts' }),
 
     { key: 'items', label: t('Progetti'), type: 'content-items', supportsDynamic: true,
       condition: { field: 'source', op: 'eq', value: 'manual' },

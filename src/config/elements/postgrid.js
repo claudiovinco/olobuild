@@ -1,4 +1,4 @@
-import { textEffectsFields, textEffectsDefaults, borderFields, borderDefault, borderHoverDefault, borderEffectDefaults, withHover } from './_shared';
+import { textEffectsFields, textEffectsDefaults, borderFields, borderDefault, borderHoverDefault, borderEffectDefaults, withHover, filtroDateFields, filtroDateDefaults } from './_shared';
 import { imageFrameFields } from './_imageFrame.js';
 import { t } from '@/i18n';
 
@@ -18,6 +18,8 @@ export default {
     typography_preset: '',
     preset: 'custom',
     segui_archivio: false,
+    senza_sottocategorie: false,
+    ...filtroDateDefaults,
     ...textEffectsDefaults,
     text_effect_target: 'title',
     post_type: 'post',
@@ -128,6 +130,9 @@ export default {
     { type: 'separator', label: t('Query') },
     { key: 'segui_archivio', label: t("Segui l'archivio aperto"), type: 'toggle',
       description: t("Nel template di un archivio (una categoria con le sue sottocategorie, un tag, un autore, il blog, la ricerca) la griglia mostra i contenuti di quella pagina; con la tile Paginazione le pagine si sfogliano. Restano il numero, l'ordine e l'aspetto della griglia; tipo e filtro meta qui non servono. Nel builder, fuori da un archivio, si vedono gli ultimi contenuti.") },
+    { key: 'senza_sottocategorie', label: t('Senza sottocategorie'), type: 'toggle',
+      condition: { field: 'segui_archivio', op: 'eq', value: true },
+      description: t('Nell’archivio di una categoria mostra solo i contenuti di quella categoria, non anche delle sue sottocategorie.') },
     { key: 'post_type', label: t('Tipo di contenuto'), type: 'select', optionsSource: 'postTypes', options: [],
       condition: { field: 'segui_archivio', op: 'neq', value: true } },
     { key: 'posts_per_page', label: t('Max articoli'), type: 'range', min: 1, max: 50, step: 1 },
@@ -147,6 +152,8 @@ export default {
     { key: 'meta_filter_key', label: t('Filtro meta — chiave'), type: 'select', optionsSource: 'metaKeys', optionsDependOn: 'post_type', options: [],
       condition: { field: 'segui_archivio', op: 'neq', value: true } },
     { key: 'meta_filter_value', label: t('Filtro meta — valore'), type: 'select', optionsSource: 'metaValues', optionsDependOn: ['post_type', 'meta_filter_key'], options: [], condition: [{ field: 'meta_filter_key', not_in: [''] }, { field: 'segui_archivio', op: 'neq', value: true }] },
+
+    ...filtroDateFields({ field: 'segui_archivio', op: 'neq', value: true }),
 
     { type: 'separator', label: t('Filtri tassonomia') },
     { key: 'taxonomy', label: t('Tassonomia'), type: 'select', optionsSource: 'taxonomies' },

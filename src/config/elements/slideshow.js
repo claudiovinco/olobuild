@@ -39,6 +39,7 @@ export default {
     // Opacità del velo (0-100): prima fissa a 0,45 nel renderer, che la usa ancora come
     // riserva quando la chiave manca.
     overlay_opacity: '45',
+    overlay_sfumatura: '',
     text_color: '',
     transition: 'slide',
     shadow: 'none',
@@ -141,6 +142,13 @@ export default {
       condition: { field: 'object_fit', op: 'neq', value: 'fill' } },
     { key: 'overlay_color', label: t('Colore overlay'), type: 'color' },
     { key: 'overlay_opacity', label: t('Opacità overlay'), type: 'range', min: 0, max: 100, step: 5 },
+    { key: 'overlay_sfumatura', label: t('Sfumatura overlay'), type: 'select', options: [
+      { value: '', label: t('Nessuna: colore pieno') },
+      { value: 'dal_basso', label: t('Dal basso') },
+      { value: 'dall_alto', label: t('Dall’alto') },
+      { value: 'da_sinistra', label: t('Da sinistra') },
+      { value: 'da_destra', label: t('Da destra') },
+    ] },
     { key: 'text_color', label: t('Colore testo'), type: 'color' },
 
     ...shadowField,

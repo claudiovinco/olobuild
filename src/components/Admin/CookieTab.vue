@@ -157,6 +157,17 @@
         </div>
       </div>
       <div class="cfg-row">
+        <div class="label-col">
+          <label>{{ t('Finestra delle preferenze') }}</label>
+          <InfoTip :titolo="t('Finestra delle preferenze')" :testo="t('Elenco: categorie e servizi tutti in vista. A interruttori: ogni categoria ha un interruttore e i suoi servizi si aprono da «Servizi». A fisarmonica: si vedono solo i nomi delle categorie, e descrizione e servizi si aprono con la freccia.')" />
+        </div>
+        <div class="control-col">
+          <div class="cfg-segment">
+            <button v-for="f in FINESTRE" :key="f.v" :class="{ 'is-on': form.finestra === f.v }" :disabled="!loaded" @click="set('finestra', f.v)">{{ t(f.label) }}</button>
+          </div>
+        </div>
+      </div>
+      <div class="cfg-row">
         <div class="label-col"><label>{{ t('Raggio') }}</label></div>
         <div class="control-col">
           <CfgNumber :model-value="form.border_radius" :min="0" :max="30" suffix="px" :disabled="!loaded" @update:model-value="set('border_radius', $event)" />
@@ -336,6 +347,7 @@ const INIZIALE_FORM = {
   reshow_days: 0,
   banner_version: 1,
   disposizione: 'striscia-basso',
+  finestra: 'elenco',
   bg_color: '#ffffff',
   text_color: '#1f2937',
   btn_primary_bg: '#2563eb',
@@ -349,6 +361,11 @@ const INIZIALE_FORM = {
   privacy_url: '',
   cookie_policy_url: '',
 };
+const FINESTRE = [
+  { v: 'elenco', label: 'Elenco' },
+  { v: 'interruttori', label: 'A interruttori' },
+  { v: 'fisarmonica', label: 'A fisarmonica' },
+];
 const BOOLEANI = ['enabled', 'auto_block', 'block_iframes', 'gcm_enabled', 'overlay', 'show_reject_all', 'show_preferences'];
 const COLORI = [
   { k: 'bg_color', label: 'Sfondo', base: '#ffffff' },

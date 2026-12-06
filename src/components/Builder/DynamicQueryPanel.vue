@@ -96,11 +96,24 @@
           </label>
           <InfoTip :titolo="TITOLO_ARCHIVIO" :testo="TESTO_ARCHIVIO" />
         </div>
+        <div v-if="localQuery.segui_archivio" class="dqp-toggle-row">
+          <label class="dqp-toggle-label">
+            <FieldToggle type="button" role="switch" :aria-checked="localQuery.senza_sottocategorie ? 'true' : 'false'" :model-value="!!localQuery.senza_sottocategorie" @update:model-value="updateQuery('senza_sottocategorie', !!$event)" />
+            <span>{{ t('Senza sottocategorie') }}</span>
+          </label>
+          <InfoTip :titolo="t('Senza sottocategorie')" :testo="t('Nell’archivio di una categoria mostra solo i contenuti di quella categoria, non anche delle sue sottocategorie.')" />
+        </div>
 
         <!-- Tipo di contenuto -->
         <div v-if="!localQuery.segui_archivio" class="dqp-field">
           <label class="dqp-label">{{ t('Tipo di contenuto') }}</label>
           <FieldSelect ui="dropdown" :model-value="localQuery.post_type" :options="postTypes" @update:model-value="updateQuery('post_type', $event)" />
+        </div>
+
+        <!-- Solo i contenuti collegati (campo Collegamento del contenuto della pagina) -->
+        <div v-if="!localQuery.segui_archivio && campiCollegamento.length" class="dqp-field">
+          <label class="dqp-label" style="display:flex;align-items:center;gap:4px;">{{ t('Solo quelli collegati') }}<InfoTip :titolo="t('Solo quelli collegati')" :testo="TESTO_COLLEGATI" /></label>
+          <FieldSelect ui="dropdown" :model-value="localQuery.collegati || ''" :options="campiCollegamento" @update:model-value="updateQuery('collegati', $event)" />
         </div>
 
         <!-- Posts per page -->
@@ -163,6 +176,59 @@
             </label>
           </div>
         </div>
+
+        <!-- Filtro per data (Olobuild_Filtro_Date, lo stesso della Query Loop) -->
+        <template v-if="!localQuery.segui_archivio && !inArrivoAcceso">
+          <div class="dqp-field">
+            <label class="dqp-label" style="display:flex;align-items:center;gap:4px;">{{ t('Filtra per data') }}<InfoTip :titolo="t('Filtra per data')" :testo="TESTO_DATE" /></label>
+            <FieldSelect ui="dropdown" :model-value="modoDate" :options="MODI_DATE" @update:model-value="setModoDate($event)" />
+          </div>
+          <template v-if="modoDate !== ''">
+            <div class="dqp-field">
+              <label class="dqp-label">{{ t('Data') }}</label>
+              <FieldSelect ui="dropdown" :model-value="campoDate" :options="campiDate" @update:model-value="setCampoDate($event)" />
+            </div>
+            <div v-if="campoDate === 'meta'" class="dqp-row">
+              <div class="dqp-field dqp-field--half">
+                <label class="dqp-label">{{ t('Nome del campo') }}</label>
+                <input class="dqp-input" type="text" :value="localQuery.date_meta_key || ''" :placeholder="t('data_evento')" @change="updateQuery('date_meta_key', $event.target.value.trim())" />
+              </div>
+              <div class="dqp-field dqp-field--half">
+                <label class="dqp-label">{{ t('Formato') }}</label>
+                <FieldSelect ui="dropdown" :model-value="localQuery.date_meta_formato || 'Ymd'" :options="FORMATI_DATE" @update:model-value="updateQuery('date_meta_formato', $event)" />
+              </div>
+            </div>
+            <div v-if="modoDate === 'fisse'" class="dqp-row">
+              <div class="dqp-field dqp-field--half">
+                <label class="dqp-label">{{ t('Dal') }}</label>
+                <input class="dqp-input" type="date" :value="localQuery.date_after || ''" @change="updateQuery('date_after', $event.target.value)" />
+              </div>
+              <div class="dqp-field dqp-field--half">
+                <label class="dqp-label">{{ t('Al') }}</label>
+                <input class="dqp-input" type="date" :value="localQuery.date_before || ''" @change="updateQuery('date_before', $event.target.value)" />
+              </div>
+            </div>
+            <div v-if="modoDate === 'ultimi' || modoDate === 'prossimi'" class="dqp-row">
+              <div class="dqp-field dqp-field--half" style="display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;">
+                <label class="dqp-label" style="margin:0;">{{ t('Quanti') }}</label>
+                <NumberScrubber :modelValue="localQuery.date_quanti || 30" :min="1" :max="999" :step="1" :defaultValue="30" emitAs="number" :ariaLabel="t('Quanti')" @update:modelValue="updateQuery('date_quanti', $event || 30)" />
+              </div>
+              <div class="dqp-field dqp-field--half">
+                <FieldSelect ui="dropdown" :model-value="localQuery.date_unita || 'day'" :options="UNITA_DATE" @update:model-value="updateQuery('date_unita', $event)" />
+              </div>
+            </div>
+            <div v-if="modoDate === 'ultimi' || modoDate === 'prossimi'" class="dqp-toggle-row">
+              <label class="dqp-toggle-label">
+                <FieldToggle type="button" role="switch" :aria-checked="localQuery.date_oggi !== false ? 'true' : 'false'" :model-value="localQuery.date_oggi !== false" @update:model-value="updateQuery('date_oggi', !!$event)" />
+                <span>{{ t('Compreso oggi') }}</span>
+              </label>
+            </div>
+            <div v-if="modoDate === 'periodo'" class="dqp-field">
+              <label class="dqp-label">{{ t('Periodo') }}</label>
+              <FieldSelect ui="dropdown" :model-value="localQuery.date_periodo || 'questo-mese'" :options="PERIODI_DATE" @update:model-value="updateQuery('date_periodo', $event)" />
+            </div>
+          </template>
+        </template>
       </template>
 
       <!-- Primo risultato della query (o le foto di un esempio): dice subito se la sorgente trova qualcosa -->
@@ -616,6 +682,81 @@ watch(
   { immediate: true },
 );
 onBeforeUnmount(() => clearTimeout(attesaPrimo));
+
+// I campi Collegamento dei Tipi di contenuto: le voci diventano i contenuti collegati a quello della pagina.
+const campiCollegamento = computed(() => {
+  const campi = (sources.value?.campi?.fields || []).filter((c) => c && c.genere === 'relazione');
+  if (!campi.length) return [];
+  return [{ value: '', label: t('No, tutti quelli del tipo') }, ...campi.map((c) => ({ value: c.key, label: c.label }))];
+});
+const TESTO_COLLEGATI = [
+  t('Nel modello di un contenuto (per esempio un evento) le voci sono i contenuti scelti nel suo campo Collegamento (i relatori), nell’ordine in cui li hai scelti.'),
+  t('Se il contenuto non ne ha, l’elemento non compare.'),
+];
+
+// Filtro per data: '' = nessuno; 'fisse' = fra due date; il resto come la Query Loop (Olobuild_Filtro_Date).
+const MODI_DATE = [
+  { value: '', label: t('Nessun filtro') },
+  { value: 'fisse', label: t('Fra due date') },
+  { value: 'ultimi', label: t('Gli ultimi…') },
+  { value: 'prossimi', label: t('I prossimi…') },
+  { value: 'periodo', label: t('Un periodo del calendario') },
+  { value: 'da_oggi', label: t('Da oggi in poi') },
+  { value: 'fino_oggi', label: t('Fino a oggi') },
+];
+const UNITA_DATE = [
+  { value: 'day', label: t('Giorni') }, { value: 'week', label: t('Settimane') },
+  { value: 'month', label: t('Mesi') }, { value: 'year', label: t('Anni') },
+];
+const PERIODI_DATE = [
+  { value: 'scorso-settimana', label: t('La settimana scorsa') }, { value: 'questo-settimana', label: t('Questa settimana') }, { value: 'prossimo-settimana', label: t('La settimana prossima') },
+  { value: 'scorso-mese', label: t('Il mese scorso') }, { value: 'questo-mese', label: t('Questo mese') }, { value: 'prossimo-mese', label: t('Il mese prossimo') },
+  { value: 'scorso-anno', label: t('L’anno scorso') }, { value: 'questo-anno', label: t('Quest’anno') }, { value: 'prossimo-anno', label: t('L’anno prossimo') },
+];
+const FORMATI_DATE = [
+  { value: 'Ymd', label: t('Data di ACF (20261231)') },
+  { value: 'Y-m-d', label: t('Data (2026-12-31)') },
+  { value: 'Y-m-d H:i:s', label: t('Data e ora') },
+  { value: 'timestamp', label: t('Timestamp') },
+];
+const TESTO_DATE = [
+  t('Mostra solo i contenuti con la data nell’intervallo scelto: gli ultimi o i prossimi giorni, un periodo del calendario, da oggi in poi…'),
+  t('Gli intervalli contano da oggi, e la lista si aggiorna da sola ogni giorno. Per gli eventi scegli la data dell’evento e «Da oggi in poi».'),
+];
+const modoDate = computed(() => {
+  const m = String(localQuery.value.date_modo || '');
+  if (m) return m;
+  return (localQuery.value.date_after || localQuery.value.date_before) ? 'fisse' : '';
+});
+function setModoDate(v) {
+  localQuery.value.date_modo = v;
+  if (v === '') { localQuery.value.date_after = ''; localQuery.value.date_before = ''; }
+  emitQuery();
+}
+// I campi data del tipo di contenuto (salvati AAAA-MM-GG) si scelgono per nome; «Altro campo» per quelli di ACF.
+const campiData = computed(() => campiOrdinabili.value.filter((c) => c.genere === 'data'));
+const campiDate = computed(() => [
+  { value: 'post_date', label: t('Pubblicazione') },
+  { value: 'post_modified', label: t('Ultima modifica') },
+  ...campiData.value.map((c) => ({ value: 'campo:' + c.key, label: String(c.label).split(' › ').pop() })),
+  { value: 'meta', label: t('Altro campo data') },
+]);
+const campoDate = computed(() => {
+  const c = String(localQuery.value.date_campo || 'post_date');
+  if (c !== 'meta') return c;
+  const k = localQuery.value.date_meta_key;
+  return (localQuery.value.date_meta_formato === 'Y-m-d' && campiData.value.some((x) => x.key === k)) ? 'campo:' + k : 'meta';
+});
+function setCampoDate(v) {
+  if (String(v).startsWith('campo:')) {
+    localQuery.value.date_campo = 'meta';
+    localQuery.value.date_meta_key = String(v).slice(6);
+    localQuery.value.date_meta_formato = 'Y-m-d';
+  } else {
+    localQuery.value.date_campo = v;
+  }
+  emitQuery();
+}
 
 function updateQuery(key, value) {
   localQuery.value[key] = value;

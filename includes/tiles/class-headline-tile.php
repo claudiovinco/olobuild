@@ -225,6 +225,24 @@ class Olobuild_Headline_Tile extends Olobuild_Tile_Base {
         }
         $heading_extra = $has_gradient ? ' olo-hl-grad' : '';
 
+        // Icona o immagine accanto al titolo (1.4.1524): prima del testo, dopo, o sopra. L'immagine vince sull'icona.
+        $hl_img = $s['immagine'] ?? '';
+        if ( is_array( $hl_img ) ) {
+            $hl_img = $hl_img['url'] ?? '';
+        }
+        $hl_img   = is_string( $hl_img ) ? trim( $hl_img ) : '';
+        $hl_icona = trim( (string) ( $s['icona'] ?? '' ) );
+        $hl_pos   = in_array( $s['icona_posizione'] ?? 'prima', [ 'prima', 'dopo', 'sopra' ], true ) ? $s['icona_posizione'] : 'prima';
+        $hl_media = '';
+        if ( '' !== $hl_img ) {
+            $hl_media = '<img class="olo-hl-media" src="' . esc_url( $hl_img ) . '" alt="" loading="lazy" decoding="async">';
+        } elseif ( '' !== $hl_icona ) {
+            $hl_media = '<span class="olo-hl-media" aria-hidden="true">' . $this->render_icon_html( $hl_icona, 1 ) . '</span>';
+        }
+        if ( '' !== $hl_media ) {
+            $heading_text = 'dopo' === $hl_pos ? $heading_text . $hl_media : $hl_media . $heading_text;
+        }
+
         // Decoration color fallback (token-first sul primario brand)
         $dec_css = $dec_clr ?: 'var(--olo-color-primary, #e1474f)';
 
@@ -264,6 +282,22 @@ class Olobuild_Headline_Tile extends Olobuild_Tile_Base {
         </style>
         <?php // phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped ?>
         <?php endif; ?>
+        <?php if ( '' !== $hl_media ) :
+            $hl_dim = max( 0.5, min( 6, (float) ( $s['icona_dimensione'] ?? 1 ) ) );
+            $hl_gap = max( 0, min( 3, (float) ( $s['icona_spazio'] ?? 0.35 ) ) );
+            $hl_col = $this->safe_color_css( (string) ( $s['icona_colore'] ?? '' ) );
+            $hl_css = '.' . $uid . ' .olo-hl-media{display:inline-block;vertical-align:middle;line-height:0;'
+                . ( 'sopra' === $hl_pos ? 'display:block;margin:0 auto ' . $hl_gap . 'em;width:max-content;' : ( 'dopo' === $hl_pos ? 'margin-left:' . $hl_gap . 'em;' : 'margin-right:' . $hl_gap . 'em;' ) )
+                . ( $hl_col ? 'color:' . $hl_col . ';' : '' ) . '}'
+                . '.' . $uid . ' img.olo-hl-media{height:' . $hl_dim . 'em;width:auto;max-width:100%}'
+                . '.' . $uid . ' span.olo-hl-media svg{width:' . $hl_dim . 'em;height:' . $hl_dim . 'em}';
+            if ( 'sopra' === $hl_pos && 'left' === ( $s['alignment'] ?? '' ) ) {
+                $hl_css .= '.' . $uid . ' .olo-hl-media{margin-left:0}';
+            } elseif ( 'sopra' === $hl_pos && 'right' === ( $s['alignment'] ?? '' ) ) {
+                $hl_css .= '.' . $uid . ' .olo-hl-media{margin-right:0}';
+            }
+            echo '<style>' . $hl_css . '</style>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS da numeri limitati, posizione da elenco fisso e colore safe_color_css()
+        endif; ?>
         <div class="olo-headline <?php echo esc_attr( $uid ); ?> <?php echo $align_class; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- literal prefix + esc_attr()'d alignment, assembled above ?>" style="display:block;width:100%;">
             <?php if ( $s['decoration'] === 'line' ) : ?>
                 <?php

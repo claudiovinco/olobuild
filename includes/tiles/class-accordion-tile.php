@@ -767,12 +767,12 @@ class Olobuild_Accordion_Tile extends Olobuild_Tile_Base {
 
         // YouTube
         if ( preg_match( '/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/', $url, $m ) ) {
-            return '<iframe src="https://www.youtube-nocookie.com/embed/' . esc_attr( $m[1] ) . '" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+            return '<iframe' . Olobuild_Video_Clic::attr( 'https://www.youtube-nocookie.com/embed/' . $m[1], $url ) . ' frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
         }
 
         // Vimeo
         if ( preg_match( '/vimeo\.com\/(\d+)/', $url, $m ) ) {
-            return '<iframe src="https://player.vimeo.com/video/' . esc_attr( $m[1] ) . '?dnt=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+            return '<iframe' . Olobuild_Video_Clic::attr( 'https://player.vimeo.com/video/' . $m[1] . '?dnt=1', $url ) . ' frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
         }
 
         // Direct video file

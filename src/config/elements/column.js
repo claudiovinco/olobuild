@@ -26,6 +26,9 @@ export default {
     flex_row_gap: '',
     sticky: false,
     sticky_offset: 50,
+    riempi_colonna: '',
+    sfondo_scorrendo: '',
+    sfondo_scorrendo_tratto: 'entra',
   },
 
   // ─── CONTENUTO ─────────────────────────────────────────────
@@ -65,5 +68,20 @@ export default {
     { key: 'grid_width_large', label: t('Larghezza schermo grande'), type: 'select', options: columnWidthOptions, soloGriglia: true },
 
     ...flexContainerFields,
+    { type: 'separator', label: t('Spazio della colonna') },
+    { key: 'riempi_colonna', label: t('Elementi'), type: 'select', options: [
+      { value: '', label: t('Uno sotto l’altro, in alto') },
+      { value: 'ultimo_in_fondo', label: t('L’ultimo in fondo alla colonna') },
+      { value: 'allunga_ultimo', label: t('L’ultimo allungato fino in fondo') },
+      { value: 'allunga_tutti', label: t('Tutti allungati, a pari altezza') },
+    ], description: t('Con colonne affiancate di altezza diversa: per esempio il pulsante di una card in fondo, alla stessa altezza nelle colonne vicine. La colonna è alta quanto la riga (Allineamento verticale della riga: Stretch).') },
+    { type: 'separator', label: t('Sfondo mentre scorri') },
+    { key: 'sfondo_scorrendo', label: t('Colore mentre scorri'), type: 'color',
+      description: t('Lo sfondo passa a questo colore mentre si scorre la pagina. Funziona su Chrome, Edge e Safari recenti; negli altri browser lo sfondo resta quello di sempre.') },
+    { key: 'sfondo_scorrendo_tratto', label: t('Quando'), type: 'select', options: [
+      { value: 'entra', label: t('Mentre entra, e resta') },
+      { value: 'ritorna', label: t('A metà, e torna mentre esce') },
+    ], show: (s) => !!s.sfondo_scorrendo },
+
   ],
 };

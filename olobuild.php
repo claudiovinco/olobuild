@@ -3,7 +3,7 @@
  * Plugin Name: Olobuild
  * Plugin URI:  https://olotheme.com
  * Description: Professional holonic page builder for WordPress with a drag & drop tile grid system.
- * Version:     1.4.1523
+ * Version:     1.4.1524
  * Author:      Claudio Vinco
  * Author URI:  https://clod.eu
  * Text Domain: olobuild
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'OLOBUILD_VERSION', '1.4.1523' );
+define( 'OLOBUILD_VERSION', '1.4.1524' );
 define( 'OLOBUILD_PATH', plugin_dir_path( __FILE__ ) );
 define( 'OLOBUILD_URL', plugin_dir_url( __FILE__ ) );
 
@@ -501,6 +501,8 @@ Olobuild_Demo_Temi::avvia();
 require_once OLOBUILD_PATH . 'includes/class-database.php';
 require_once OLOBUILD_PATH . 'includes/class-tile-manager.php';
 require_once OLOBUILD_PATH . 'includes/class-rest-api.php';
+require_once OLOBUILD_PATH . 'includes/class-filtro-date.php';
+require_once OLOBUILD_PATH . 'includes/class-video-clic.php';
 require_once OLOBUILD_PATH . 'includes/class-dynamic-content.php';
 require_once OLOBUILD_PATH . 'includes/class-style-system.php';
 require_once OLOBUILD_PATH . 'includes/class-font-host.php';

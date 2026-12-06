@@ -150,6 +150,7 @@ class Olobuild_Cookie_Consent {
             'position'            => 'bottom',    // bottom | top (storico)
             'disposizione'        => '',          // una di DISPOSIZIONI; vuoto = dalle chiavi storiche
             'servizi'             => [],          // scelte salvate sui servizi (vedi servizi())
+            'finestra'            => 'elenco',    // finestra delle preferenze: elenco | interruttori | fisarmonica
             'show_reject_all'     => true,
             'show_preferences'    => true,
             'auto_block'          => true,
@@ -355,6 +356,7 @@ class Olobuild_Cookie_Consent {
         if ( ! in_array( $clean['position'], [ 'top', 'bottom' ], true ) ) {
             $clean['position'] = 'bottom';
         }
+        $clean['finestra']     = in_array( $input['finestra'] ?? '', [ 'elenco', 'interruttori', 'fisarmonica' ], true ) ? $input['finestra'] : 'elenco';
         $disp                  = sanitize_key( (string) ( $input['disposizione'] ?? '' ) );
         $clean['disposizione'] = in_array( $disp, self::DISPOSIZIONI, true ) ? $disp : '';
 
@@ -1593,6 +1595,23 @@ class Olobuild_Cookie_Consent {
         .olo-cc-servizi label{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}
         .olo-cc-servizi .olo-cc-check{width:15px;height:15px}
         .olo-cc-modal-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px}
+        .olo-cc-cat-riga{display:flex;align-items:center;gap:8px}
+        .olo-cc-cat-riga .olo-cc-cat-head{flex:1 1 auto;margin-bottom:4px}
+        .olo-cc-apri{display:inline-flex;align-items:center;gap:4px;padding:4px 6px;border:0;background:none;color:inherit;font:inherit;font-size:12px;opacity:.75;cursor:pointer;border-radius:6px}
+        .olo-cc-apri:hover{opacity:1}
+        .olo-cc-apri:focus-visible{outline:2px solid <?php echo $btnPBg; ?>;outline-offset:2px}
+        .olo-cc-apri svg{transition:transform .2s}
+        .olo-cc-apri[aria-expanded="true"] svg{transform:rotate(180deg)}
+        .olo-cc-finestra-fisarmonica .olo-cc-cat{padding:10px 0}
+        .olo-cc-finestra-interruttori .olo-cc-cat-desc{margin-left:0}
+        .olo-cc-finestra-interruttori .olo-cc-servizi{margin-left:0}
+        .olo-cc-finestra-interruttori .olo-cc-cat-head .olo-cc-check{-webkit-appearance:none;appearance:none;order:3;width:36px;height:20px;border-radius:20px;background:#cfd4dc;position:relative;transition:background .2s}
+        .olo-cc-finestra-interruttori .olo-cc-cat-head .olo-cc-check::before{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+        .olo-cc-finestra-interruttori .olo-cc-cat-head .olo-cc-check:checked{background:<?php echo $btnPBg; ?>}
+        .olo-cc-finestra-interruttori .olo-cc-cat-head .olo-cc-check:checked::before{transform:translateX(16px)}
+        .olo-cc-finestra-interruttori .olo-cc-cat-head .olo-cc-check:indeterminate{background:color-mix(in srgb,<?php echo $btnPBg; ?> 50%,#cfd4dc)}
+        .olo-cc-finestra-interruttori .olo-cc-cat-head .olo-cc-check:indeterminate::before{transform:translateX(8px)}
+        .olo-cc-finestra-interruttori .olo-cc-cat-required{order:2}
         .olo-cc-modal-btns .olo-cc-save{margin-left:auto}
         .olo-cc-cat-required{font-size:11px;background:<?php echo $btnSBg; ?>;color:<?php echo $btnSTx; ?>;padding:2px 8px;border-radius:10px;font-weight:600}
 
@@ -1658,7 +1677,8 @@ class Olobuild_Cookie_Consent {
         </div>
 
         <!-- Preferences Modal -->
-        <div class="olo-cc-modal" id="olo-cc-modal" role="dialog" aria-label="<?php esc_attr_e( 'Preferenze cookie', 'olobuild' ); ?>">
+        <?php $finestra = in_array( $opts['finestra'] ?? '', [ 'interruttori', 'fisarmonica' ], true ) ? $opts['finestra'] : 'elenco'; ?>
+        <div class="olo-cc-modal olo-cc-finestra-<?php echo esc_attr( $finestra ); ?>" id="olo-cc-modal" role="dialog" aria-label="<?php esc_attr_e( 'Preferenze cookie', 'olobuild' ); ?>">
             <button class="olo-cc-modal-close" id="olo-cc-modal-close" aria-label="<?php esc_attr_e( 'Chiudi', 'olobuild' ); ?>">&times;</button>
             <div class="olo-cc-modal-title"><?php echo esc_html( $opts['preferences_text'] ); ?></div>
             <p style="opacity:0.7;margin-bottom:16px"><?php esc_html_e( 'Scegli quali categorie di cookie accettare. Puoi modificare le tue preferenze in qualsiasi momento.', 'olobuild' ); ?></p>
@@ -1670,6 +1690,13 @@ class Olobuild_Cookie_Consent {
             } ) );
             ?>
             <div class="olo-cc-cat">
+                <?php
+                // Finestra «a interruttori»: i servizi stanno dietro «Servizi (N)». «A fisarmonica»: descrizione e servizi
+                // dietro la freccia della categoria. «Elenco»: tutto in vista, come prima.
+                $corpo_id = 'olo-cc-corpo-' . $cat['id'];
+                $con_apri = ( 'fisarmonica' === $finestra ) || ( 'interruttori' === $finestra && $elencati );
+                ?>
+                <div class="olo-cc-cat-riga">
                 <label class="olo-cc-cat-head">
                     <?php if ( $cat['required'] ) : ?>
                         <input type="checkbox" class="olo-cc-check" checked disabled />
@@ -1681,7 +1708,18 @@ class Olobuild_Cookie_Consent {
                         <span class="olo-cc-cat-required"><?php esc_html_e( 'Sempre attivo', 'olobuild' ); ?></span>
                     <?php endif; ?>
                 </label>
+                <?php if ( $con_apri ) : ?>
+                    <button type="button" class="olo-cc-apri" aria-expanded="false" aria-controls="<?php echo esc_attr( $corpo_id ); ?>"<?php echo 'fisarmonica' === $finestra ? ' aria-label="' . esc_attr( sprintf( __( 'Dettagli: %s', 'olobuild' ), $cat['label'] ) ) . '"' : ''; ?>>
+                        <?php if ( 'interruttori' === $finestra ) : ?>
+                            <?php /* translators: %d: numero di servizi */ echo esc_html( sprintf( __( 'Servizi (%d)', 'olobuild' ), count( $elencati ) ) ); ?>
+                        <?php endif; ?>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                <?php endif; ?>
+                </div>
+                <?php if ( 'fisarmonica' === $finestra ) : ?><div class="olo-cc-corpo" id="<?php echo esc_attr( $corpo_id ); ?>" hidden><?php endif; ?>
                 <div class="olo-cc-cat-desc"><?php echo esc_html( $cat['desc'] ); ?></div>
+                <?php if ( 'interruttori' === $finestra && $elencati ) : ?><div class="olo-cc-corpo" id="<?php echo esc_attr( $corpo_id ); ?>" hidden><?php endif; ?>
                 <?php if ( $elencati ) : ?>
                 <ul class="olo-cc-servizi">
                     <?php foreach ( $elencati as $sv ) : ?>
@@ -1696,6 +1734,7 @@ class Olobuild_Cookie_Consent {
                     <?php endforeach; ?>
                 </ul>
                 <?php endif; ?>
+                <?php if ( ( 'interruttori' === $finestra && $elencati ) || 'fisarmonica' === $finestra ) : ?></div><?php endif; ?>
             </div>
             <?php endforeach; ?>
 
@@ -2113,6 +2152,17 @@ class Olobuild_Cookie_Consent {
                     on('olo-cc-save-prefs', self.savePrefs);
                     on('olo-cc-modal-accept-all', self.acceptAll);
                     on('olo-cc-modal-reject-all', self.rejectAll);
+
+                    // Finestra a interruttori o a fisarmonica: la freccia apre e chiude i servizi (o tutta la categoria).
+                    document.addEventListener('click', function(e){
+                        var b = e.target.closest ? e.target.closest('.olo-cc-apri') : null;
+                        if(!b){ return; }
+                        var corpo = document.getElementById(b.getAttribute('aria-controls'));
+                        if(!corpo){ return; }
+                        var aperto = b.getAttribute('aria-expanded') === 'true';
+                        b.setAttribute('aria-expanded', aperto ? 'false' : 'true');
+                        corpo.hidden = aperto;
+                    });
 
                     // Spunta della categoria = tutti i suoi servizi; un servizio = la categoria si riallinea.
                     var modale = document.getElementById('olo-cc-modal');

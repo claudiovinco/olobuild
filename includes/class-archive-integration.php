@@ -172,6 +172,43 @@ class Olobuild_Archive_Integration {
     }
 
     /**
+     * «Senza sottocategorie»: nell'archivio di una categoria (o di un'altra tassonomia a livelli) i contenuti di quella
+     * sola, non anche delle sue figlie come fa WordPress. Lavora sugli argomenti, così vale anche per «Carica altro».
+     *
+     * @param array $args Argomenti di WP_Query dell'archivio (argomenti_dell_archivio() o variabili_pulite()).
+     * @return array
+     */
+    public static function senza_sottocategorie( $args ) {
+        if ( ! is_array( $args ) ) {
+            return $args;
+        }
+        $termine = null;
+        if ( ! empty( $args['category_name'] ) ) {
+            $slug    = basename( (string) $args['category_name'] );
+            $termine = get_term_by( 'slug', $slug, 'category' );
+            unset( $args['category_name'] );
+        } elseif ( ! empty( $args['cat'] ) && ctype_digit( (string) $args['cat'] ) ) {
+            $termine = get_term( (int) $args['cat'], 'category' );
+            unset( $args['cat'] );
+        } else {
+            foreach ( get_taxonomies( [ 'hierarchical' => true, 'public' => true ], 'objects' ) as $tax ) {
+                $qv = $tax->query_var;
+                if ( $qv && ! empty( $args[ $qv ] ) && 'category' !== $tax->name ) {
+                    $termine = get_term_by( 'slug', basename( (string) $args[ $qv ] ), $tax->name );
+                    unset( $args[ $qv ] );
+                    break;
+                }
+            }
+        }
+        if ( ! ( $termine instanceof WP_Term ) ) {
+            return $args;
+        }
+        // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- archivio di un solo termine senza le figlie; volume limitato (posts_per_page).
+        $args['tax_query'] = [ [ 'taxonomy' => $termine->taxonomy, 'field' => 'term_id', 'terms' => [ (int) $termine->term_id ], 'include_children' => false ] ];
+        return $args;
+    }
+
+    /**
      * Le sole variabili pubbliche che descrivono un elenco (niente singolo contenuto, anteprima, pagina o feed), anche
      * quando arrivano dal browser («Carica altro»): un archivio si può sempre aprire dall'indirizzo, niente di più.
      *

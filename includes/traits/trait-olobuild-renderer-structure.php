@@ -231,6 +231,7 @@ trait Olobuild_Renderer_Structure_Trait {
 
         // Custom CSS per sezione (campo settings.custom_css)
         $this->collect_custom_css( $s, $css_id, $hover_css_rules );
+        $this->css_sfondo_scorrendo( $s, $css_id, $hover_css_rules );
 
         // Scroll snap: add full-screen height + snap alignment
         if ( $scroll_snap ) {
@@ -1883,6 +1884,28 @@ trait Olobuild_Renderer_Structure_Trait {
     /**
      * Render a Column using UIkit width classes.
      */
+    /**
+     * «Colore mentre scorri» di sezioni e colonne (1.4.1524): lo sfondo passa al colore scelto mentre la sezione entra
+     * nella finestra (e resta), oppure a metà del passaggio e torna mentre esce. Animazione legata allo scorrimento
+     * (animation-timeline: view()): Chrome, Edge e Safari recenti; negli altri browser lo sfondo resta quello di sempre.
+     */
+    private function css_sfondo_scorrendo( $s, $css_id, &$hover_css_rules ) {
+        $col = trim( (string) ( $s['sfondo_scorrendo'] ?? '' ) );
+        if ( '' === $col ) {
+            return;
+        }
+        $col = Olobuild_Tile_Utils::safe_color( $col );
+        if ( '' === $col ) {
+            return;
+        }
+        $id  = esc_attr( $css_id );
+        $k   = 'olo-sfs-' . preg_replace( '/[^a-zA-Z0-9_-]/', '', $css_id );
+        $va  = 'ritorna' === ( $s['sfondo_scorrendo_tratto'] ?? '' );
+        $hover_css_rules[] = '@keyframes ' . $k . '{' . ( $va ? '50%' : 'to' ) . '{background-color:' . $col . '}}'
+            . '@supports (animation-timeline:view()){#' . $id . '{animation:' . $k . ' linear both;animation-timeline:view();animation-range:'
+            . ( $va ? 'cover 0% cover 100%' : 'entry 0% cover 45%' ) . '}}';
+    }
+
     private function render_column_node( $node, $manager, $template_id, &$hover_css_rules, &$tile_counter, $parent_is_grid = false ) {
         $s        = $node['settings'] ?? [];
         $style    = $node['style'] ?? [];
@@ -2011,6 +2034,25 @@ trait Olobuild_Renderer_Structure_Trait {
 
         // Custom CSS per colonna (campo settings.custom_css)
         $this->collect_custom_css( $s, $col_css_id, $hover_css_rules );
+        $this->css_sfondo_scorrendo( $s, $col_css_id, $hover_css_rules );
+
+        // «Spazio della colonna» (1.4.1524): l'ultimo elemento in fondo, oppure allungato fino in fondo, o tutti
+        // allungati. La colonna diventa una pila verticale alta quanto la riga (righe con «Allineamento verticale» Stretch).
+        $riempi = (string) ( $s['riempi_colonna'] ?? '' );
+        if ( in_array( $riempi, [ 'ultimo_in_fondo', 'allunga_ultimo', 'allunga_tutti' ], true ) ) {
+            $c      = '#' . esc_attr( $col_css_id );
+            $figlio = ':not(style):not(script):not(.uk-position-cover):not(video):not(.olo-col-dentro)';
+            $hover_css_rules[] = $c . '{display:flex;flex-direction:column}' . $c . ' > .olo-col-dentro{flex:1 1 auto;display:flex;flex-direction:column}';
+            $ultimo = $c . ' > ' . $figlio . ':last-child,' . $c . ' > .olo-col-dentro > :not(style):not(script):last-child';
+            if ( 'ultimo_in_fondo' === $riempi ) {
+                $hover_css_rules[] = $ultimo . '{margin-top:auto}';
+            } else {
+                $chi = 'allunga_tutti' === $riempi ? $c . ' > ' . $figlio . ',' . $c . ' > .olo-col-dentro > :not(style):not(script)' : $ultimo;
+                // L'elemento si allunga, e dentro di lui la tile (il suo primo blocco) prende tutto lo spazio.
+                $dentro = implode( ',', array_map( function ( $x ) { return trim( $x ) . ' > :not(style):not(script)'; }, explode( ',', $chi ) ) );
+                $hover_css_rules[] = $chi . '{flex:1 1 auto;display:flex;flex-direction:column}' . $dentro . '{flex:1 1 auto}';
+            }
+        }
 
         // Entrance animation — stesso blocco della sezione: prima la colonna si
         // fermava alla classe e ignorava durata, ritardo, curva e intensita'.
@@ -2058,7 +2100,7 @@ trait Olobuild_Renderer_Structure_Trait {
 
         // Column children content (z-index above bg if needed)
         if ( $has_col_bg_image || $has_col_bg_video || $has_col_overlay ) {
-            $html .= '<div style="position: relative; z-index: 1">';
+            $html .= '<div class="olo-col-dentro" style="position: relative; z-index: 1">';
         }
         // Le tile «in linea» (Avanzate → Larghezza) sono inline-block: si allineavano solo col testo della colonna, che
         // nessun controllo imposta, e «Allineamento» al centro o a destra non le spostava (21 nov 2026, il pulsante della

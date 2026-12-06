@@ -52,6 +52,23 @@
           <span class="cfg-input"><input type="text" :value="c.aiuto" maxlength="300" :placeholder="t('Facoltativo: compare sotto il campo')" @input="set(c, 'aiuto', $event.target.value)" /></span>
         </label>
 
+        <template v-if="c.tipo === 'relazione'">
+          <div class="cc-voce">
+            <span class="cc-lbl">{{ t('Collega a') }}</span>
+            <CfgSelect :model-value="c.collega || 'post'" :options="collegabili.map((x) => ({ value: x.value, label: x.label }))" @update:model-value="set(c, 'collega', $event); set(c, 'inverso', '')" />
+          </div>
+          <div class="cc-voce">
+            <span class="cc-lbl">{{ t('Quanti') }}</span>
+            <div class="cfg-segment" role="group" :aria-label="t('Quanti')">
+              <button type="button" :class="{ 'is-on': !c.multipla }" :aria-pressed="!c.multipla ? 'true' : 'false'" @click="set(c, 'multipla', false)">{{ t('Uno') }}</button>
+              <button type="button" :class="{ 'is-on': !!c.multipla }" :aria-pressed="c.multipla ? 'true' : 'false'" @click="set(c, 'multipla', true)">{{ t('Più di uno') }}</button>
+            </div>
+          </div>
+          <div class="cc-voce is-intera">
+            <span class="cc-lbl">{{ t('Nei due sensi') }} <InfoTip :titolo="t('Nei due sensi')" :testo="t('Scegli il campo Collegamento dell’altro tipo che punta a questo: quando colleghi un contenuto, anche l’altro si aggiorna da solo (l’evento sceglie i relatori, e ogni relatore sa a quali eventi partecipa).')" /></span>
+            <CfgSelect :model-value="c.inverso || ''" :options="opzioniInverso(c)" @update:model-value="set(c, 'inverso', $event)" />
+          </div>
+        </template>
         <label v-if="c.tipo === 'scelta'" class="cc-voce is-intera">
           <span class="cc-lbl">{{ t('Scelte') }}</span>
           <span class="cfg-textarea"><textarea rows="3" :value="c.opzioni" :placeholder="t('Una scelta per riga')" @input="set(c, 'opzioni', $event.target.value)"></textarea></span>
@@ -118,6 +135,7 @@
 import { reactive, nextTick } from 'vue';
 import { t } from '@/i18n';
 import CfgSelect from './CfgSelect.vue';
+import InfoTip from '@/components/Builder/InfoTip.vue';
 
 /** I campi di un tipo di contenuto (Olobuild_Tipi_Contenuto::normalizza_campi): si modificano sul posto. */
 const props = defineProps({
@@ -127,6 +145,8 @@ const props = defineProps({
   categorie: { type: Array, default: () => [] },
   // Le reti di OLOsocial ([{ value, label }], Olobuild_Tipi_Contenuto::RETI_SOCIALI), per i «Testo per i social».
   reti: { type: Array, default: () => [] },
+  // I tipi a cui può puntare un «Collegamento» ([{ value, label, campi }]).
+  collegabili: { type: Array, default: () => [] },
 });
 const emit = defineEmits(['cambia']);
 
@@ -146,6 +166,7 @@ const TIPI = [
   { value: 'testo_social', label: t('Testo per i social') },
   { value: 'allegati', label: t('Allegati') },
   { value: 'video', label: t('Video') },
+  { value: 'relazione', label: t('Collegamento ad altri contenuti') },
 ];
 // L'icona di ogni tipo, nella riga del campo.
 const ICONE = {
@@ -164,12 +185,20 @@ const ICONE = {
   testo_social: '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 13.3 7.6 4M15.8 6.7l-7.6 4"/>',
   allegati: '<path d="m20.5 11.5-8.4 8.4a5.5 5.5 0 0 1-7.8-7.8l8.8-8.8a3.7 3.7 0 0 1 5.2 5.2l-8.8 8.8a1.8 1.8 0 0 1-2.6-2.6l8.1-8.1"/>',
   video: '<rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/>',
+  relazione: '<circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.6 10.6 15.4 7.4M8.6 13.4l6.8 3.2"/>',
 };
 const LARGHEZZE = [
   { value: 'piena', label: 'Intera' },
   { value: 'meta', label: 'Metà' },
   { value: 'terzo', label: 'Un terzo' },
 ];
+
+// I campi Collegamento del tipo collegato, per tenere il legame nei due sensi.
+function opzioniInverso(c) {
+  const tipo = props.collegabili.find((x) => x.value === (c.collega || 'post'));
+  const campi = (tipo ? tipo.campi : []).filter((x) => x.tipo === 'relazione' && x.chiave && x !== c);
+  return [{ value: '', label: t('No, solo da questa parte') }, ...campi.map((x) => ({ value: x.chiave, label: x.etichetta || x.chiave }))];
+}
 
 let prossimo = 1;
 function nuovoId() { prossimo += 1; return 'c' + Date.now().toString(36) + prossimo; }

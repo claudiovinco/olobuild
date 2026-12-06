@@ -28,6 +28,9 @@ export default {
     ],
     menu_id: 0,
     menu_depth: 'top',
+    disposizione: 'a_capo',
+    icona_posizione: 'prima',
+    icona_dimensione: 1.1,
     parent_item: '0',
     style: 'default',
     divider: false,
@@ -88,6 +91,8 @@ export default {
       itemFields: [
         { key: 'title', label: t('Etichetta'), type: 'text' },
         { key: 'content', label: t('URL'), type: 'link', placeholder: t('https://...') },
+        { key: 'icona', label: t('Icona'), type: 'icon' },
+        { key: 'immagine', label: t('Immagine'), type: 'image' },
       ],
       newItemDefaults: { title: t('Nuovo elemento'), content: '#' },
       show: s => s.source === 'manual',
@@ -149,7 +154,17 @@ export default {
       { value: 'right', label: t('Destra') },
       { value: 'stretch', label: t('Distribuito') },
     ]},
+    { key: 'disposizione', label: t('Quando non ci stanno'), type: 'select', options: [
+      { value: 'a_capo', label: t('Vanno a capo') },
+      { value: 'scorre', label: t('Restano in una riga che scorre') },
+    ], description: t('In una riga che scorre le voci si scorrono di lato (col dito o con la rotella) e i bordi sfumano dove ce ne sono altre.') },
     { key: 'gap', label: t('Gap'), type: 'range', min: 0, max: 32, step: 2 },
+    { key: 'icona_posizione', label: t('Icona'), type: 'select', options: [
+      { value: 'prima', label: t('Prima dell’etichetta') },
+      { value: 'sopra', label: t('Sopra l’etichetta') },
+    ], show: (s) => Array.isArray(s.items) && s.items.some((i) => i && (i.icona || i.immagine)) },
+    { key: 'icona_dimensione', label: t('Dimensione icona'), type: 'range', min: 0.6, max: 4, step: 0.1, unit: 'em',
+      show: (s) => Array.isArray(s.items) && s.items.some((i) => i && (i.icona || i.immagine)) },
     { key: 'tile_padding', label: t('Padding'), type: 'spacing', max: 24 },
     withHover({ key: 'border_radius', label: t('Raggio'), type: 'border-radius' }),
 

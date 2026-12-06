@@ -97,6 +97,21 @@ class Olobuild_Subnav_Tile extends Olobuild_Tile_Base {
 
         // CSS
         $css = "#{$uid}{display:flex;flex-wrap:wrap;align-items:center;gap:{$gap}px;justify-content:{$justify};list-style:none;padding:0;margin:0}";
+        // «In una riga che scorre» (1.4.1524): niente a capo, si scorre di lato e i bordi sfumano dove c'è altro.
+        $scorre = 'scorre' === ( $s['disposizione'] ?? '' );
+        if ( $scorre ) {
+            $css .= "#{$uid}{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}"
+                . "#{$uid}::-webkit-scrollbar{display:none}#{$uid} > li{flex:0 0 auto;scroll-snap-align:start}#{$uid} a{white-space:nowrap}"
+                . "#{$uid}.is-dopo{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent)}"
+                . "#{$uid}.is-prima{-webkit-mask-image:linear-gradient(to right,transparent,#000 40px);mask-image:linear-gradient(to right,transparent,#000 40px)}"
+                . "#{$uid}.is-prima.is-dopo{-webkit-mask-image:linear-gradient(to right,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to right,transparent,#000 40px,#000 calc(100% - 40px),transparent)}";
+        }
+        // Icona o immagine accanto all'etichetta delle voci.
+        $ico_dim = max( 0.6, min( 4, (float) ( $s['icona_dimensione'] ?? 1.1 ) ) );
+        $ico_pos = 'sopra' === ( $s['icona_posizione'] ?? '' ) ? 'sopra' : 'prima';
+        $css .= "#{$uid} a{display:inline-flex;align-items:center;gap:.45em" . ( 'sopra' === $ico_pos ? ';flex-direction:column;gap:.3em' : '' ) . "}"
+            . "#{$uid} .olo-sn-ico{display:inline-flex;line-height:0}#{$uid} .olo-sn-ico svg{width:{$ico_dim}em;height:{$ico_dim}em}"
+            . "#{$uid} img.olo-sn-ico{width:auto;height:{$ico_dim}em;border-radius:.2em}";
         $css .= "#{$uid} a{display:inline-block;padding:{$item_pad['top']}px {$item_pad['right']}px {$item_pad['bottom']}px {$item_pad['left']}px;border-radius:{$radius};font-size:{$fs}px;font-weight:{$fw};text-transform:{$tt};color:{$link_c};text-decoration:none;transition:all .2s ease";
         // «Durata» dello Sfondo in hover: si aggiunge ad `all .2s` solo se salvata (HTML invariato senza)
         $bg_dur = Olobuild_Tile_Utils::durata_hover( $s, 'bg_color_hover_duration', '' );
@@ -160,7 +175,7 @@ class Olobuild_Subnav_Tile extends Olobuild_Tile_Base {
         echo '<style>' . $css . '</style>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- inline CSS built exclusively from values sanitized above: safe_color_css()'d colors, intval()'d sizes, esc_attr()'d font props, whitelist-mapped alignment, Olobuild_Tile_Utils radius helpers; $uid is internally generated
         ?>
         <nav aria-label="<?php echo esc_attr( olobuild_t( 'Sotto-navigazione' ) ); ?>">
-        <ul id="<?php echo esc_attr( $uid ); ?>">
+        <ul id="<?php echo esc_attr( $uid ); ?>"<?php echo $scorre ? ' data-olo-sn-scorre' : ''; ?>>
             <?php foreach ( $items as $idx => $item ) :
                 $url   = $item['url'] ?: '#';
                 $label = $item['label'] ?: '';
@@ -174,11 +189,20 @@ class Olobuild_Subnav_Tile extends Olobuild_Tile_Base {
                 if ( $idx > 0 && $divider ) {
                     echo '<li class="olo-sn-div" aria-hidden="true"></li>';
                 }
+                $media = '';
+                if ( ! empty( $item['immagine'] ) ) {
+                    $media = '<img class="olo-sn-ico" src="' . esc_url( $item['immagine'] ) . '" alt="" loading="lazy" decoding="async">';
+                } elseif ( ! empty( $item['icona'] ) ) {
+                    $media = '<span class="olo-sn-ico" aria-hidden="true">' . $this->render_icon_html( $item['icona'], 1 ) . '</span>';
+                }
             ?>
-            <li><a<?php echo $cls . $aria_current; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $cls and $aria_current are fixed internal literals (' class="olo-sn-active"' / ' aria-current="page"' or '') ?> href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $label ); ?></a></li>
+            <li><a<?php echo $cls . $aria_current; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $cls and $aria_current are fixed internal literals (' class="olo-sn-active"' / ' aria-current="page"' or '') ?> href="<?php echo esc_url( $url ); ?>"><?php echo $media; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- img con esc_url() o icona da render_icon_html() ?><span><?php echo esc_html( $label ); ?></span></a></li>
             <?php endforeach; ?>
         </ul>
         </nav>
+        <?php if ( $scorre ) : ?>
+        <script>(function(){var u=document.getElementById(<?php echo wp_json_encode( $uid ); ?>);if(!u){return;}function f(){var m=u.scrollWidth-u.clientWidth;u.classList.toggle('is-prima',u.scrollLeft>2);u.classList.toggle('is-dopo',u.scrollLeft<m-2);}u.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',f);f();var a=u.querySelector('.olo-sn-active');if(a&&a.parentNode.offsetLeft>u.clientWidth){u.scrollLeft=a.parentNode.offsetLeft-24;f();}})();</script>
+        <?php endif; ?>
         <?php
                 // Border system
         $border_css        = $this->build_border_css( $s['border'] ?? [] );
@@ -299,9 +323,15 @@ class Olobuild_Subnav_Tile extends Olobuild_Tile_Base {
         $items = [];
         foreach ( $raw as $item ) {
             if ( is_array( $item ) ) {
+                $img = $item['immagine'] ?? '';
+                if ( is_array( $img ) ) {
+                    $img = $img['url'] ?? '';
+                }
                 $items[] = [
-                    'label' => $item['title'] ?? ( $item['label'] ?? '' ),
-                    'url'   => $item['content'] ?? ( $item['url'] ?? '#' ),
+                    'label'    => $item['title'] ?? ( $item['label'] ?? '' ),
+                    'url'      => $item['content'] ?? ( $item['url'] ?? '#' ),
+                    'icona'    => trim( (string) ( $item['icona'] ?? '' ) ),
+                    'immagine' => is_string( $img ) ? trim( $img ) : '',
                 ];
             }
         }

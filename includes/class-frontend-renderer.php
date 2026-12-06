@@ -335,6 +335,25 @@ class Olobuild_Frontend_Renderer {
         return $d ? $d->getTimestamp() : 0;
     }
 
+    /** La data scritta in un campo (AAAAMMGG, AAAA-MM-GG, con l'ora, timestamp), nel fuso del sito; null se non si legge. */
+    private static function data_di_campo( $v ) {
+        $v = is_scalar( $v ) ? trim( (string) $v ) : '';
+        if ( '' === $v ) return null;
+        $tz = wp_timezone();
+        if ( preg_match( '/^\d{8}$/', $v ) ) {
+            $d = date_create_immutable_from_format( '!Ymd', $v, $tz );
+        } elseif ( preg_match( '/^\d{9,11}$/', $v ) ) {
+            $d = ( new DateTimeImmutable( '@' . $v ) )->setTimezone( $tz );
+        } else {
+            try {
+                $d = new DateTimeImmutable( $v, $tz );
+            } catch ( Exception $e ) {
+                $d = false;
+            }
+        }
+        return $d ?: null;
+    }
+
     /** Il timestamp della prossima mezzanotte del sito, o del primo giorno del mese prossimo. */
     private static function prossimo( $quale ) {
         try {
@@ -502,6 +521,12 @@ class Olobuild_Frontend_Renderer {
             case 'custom_field_equals':
             case 'custom_field_not_empty':
             case 'custom_field_empty':
+            case 'custom_field_contains':
+            case 'custom_field_greater':
+            case 'custom_field_less':
+            case 'custom_field_date_past':
+            case 'custom_field_date_future':
+            case 'custom_field_date_today':
                 // La condizione 2 ha le sue chiavi (cond_2_custom_field_key…): prima leggeva quelle della 1.
                 $cf_pre   = 'cond_' . ( '' !== $prefix ? $prefix . '_' : '' );
                 $cf_key   = $settings[ $cf_pre . 'custom_field_key' ] ?? ( $settings['cond_custom_field_key'] ?? '' );
@@ -509,9 +534,33 @@ class Olobuild_Frontend_Renderer {
                 global $post;
                 if ( ! is_a( $post, 'WP_Post' ) ) return false;
                 $cf_raw = get_post_meta( $post->ID, $cf_key, true );
+                $cf_value = (string) ( $settings[ $cf_pre . 'custom_field_value' ] ?? ( $settings['cond_custom_field_value'] ?? '' ) );
                 if ( 'custom_field_equals' === $cond_type ) {
-                    $cf_value = $settings[ $cf_pre . 'custom_field_value' ] ?? ( $settings['cond_custom_field_value'] ?? '' );
                     return $cf_raw === $cf_value;
+                }
+                if ( 'custom_field_contains' === $cond_type ) {
+                    return '' !== $cf_value && is_scalar( $cf_raw ) && false !== mb_stripos( (string) $cf_raw, $cf_value );
+                }
+                if ( 'custom_field_greater' === $cond_type || 'custom_field_less' === $cond_type ) {
+                    if ( ! is_numeric( $cf_raw ) || ! is_numeric( $cf_value ) ) return false;
+                    return 'custom_field_greater' === $cond_type ? (float) $cf_raw > (float) $cf_value : (float) $cf_raw < (float) $cf_value;
+                }
+                // Le date di un campo (la data di un evento, la scadenza di un'offerta): AAAAMMGG di ACF, AAAA-MM-GG,
+                // con l'ora, o un timestamp. «Già passata» e «Da venire» cambiano a quell'ora; «Oggi» a mezzanotte.
+                if ( 0 === strpos( $cond_type, 'custom_field_date_' ) ) {
+                    $quando = self::data_di_campo( $cf_raw );
+                    if ( ! $quando ) return false;
+                    $ora      = new DateTimeImmutable( 'now', wp_timezone() );
+                    $con_ora  = '00:00:00' !== $quando->format( 'H:i:s' );
+                    if ( 'custom_field_date_today' === $cond_type ) {
+                        self::cache_fino_a( self::prossimo( 'tomorrow' ), 'Campo data: oggi' );
+                        return $quando->format( 'Y-m-d' ) === $ora->format( 'Y-m-d' );
+                    }
+                    // Senza ora, una data è «passata» dal giorno dopo: l'evento di oggi è ancora da venire.
+                    $limite = $con_ora ? $quando : $quando->modify( '+1 day' );
+                    self::cache_fino_a( $limite->getTimestamp(), 'Campo data' );
+                    $passata = $ora >= $limite;
+                    return 'custom_field_date_past' === $cond_type ? $passata : ! $passata;
                 }
                 // «Campo pieno» / «Campo vuoto» (1.4.937): un titolo che si mostra solo se il campo sotto ha qualcosa
                 // (l'autore di un canto, le fonti della scheda). Spazi e tag vuoti contano come vuoto.

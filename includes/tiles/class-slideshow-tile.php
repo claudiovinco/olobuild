@@ -155,7 +155,14 @@ class Olobuild_Slideshow_Tile extends Olobuild_Tile_Base {
                         <?php else : ?>
                             <div style="position:absolute;inset:0;background:#1F2937;" uk-cover></div>
                         <?php endif; ?>
-                        <?php $sl_bg = $this->safe_color_css( $s['overlay_color'] ); $sl_fg = $this->safe_color_css( $s['text_color'] ); ?>
+                        <?php
+                        $sl_bg = $this->safe_color_css( $s['overlay_color'] ); $sl_fg = $this->safe_color_css( $s['text_color'] );
+                        // «Sfumatura» del velo (1.4.1524): il colore pieno da un lato che sfuma verso il trasparente.
+                        $sl_dir = [ 'dal_basso' => 'to top', 'dall_alto' => 'to bottom', 'da_sinistra' => 'to right', 'da_destra' => 'to left' ][ $s['overlay_sfumatura'] ?? '' ] ?? '';
+                        if ( $sl_bg && $sl_dir ) {
+                            $sl_bg = 'linear-gradient(' . $sl_dir . ',' . $sl_bg . ' 0%,transparent 75%)';
+                        }
+                        ?>
                         <div class="uk-position-cover" style="<?php if ( $sl_bg ) echo 'background:' . $sl_bg . ';'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- colour validated by safe_color_css() whitelist ?>opacity:<?php echo esc_attr( (string) $ov_opacity ); ?>;"></div>
                         <?php
                         list( $sst_cls, $sst_data ) = $this->tfx_attrs( $s, 'title', $slide['title'] ?? '' );

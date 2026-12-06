@@ -147,6 +147,7 @@ export default {
       { value: 'codes', label: t('Codici (IT/EN/DE)') },
       { value: 'names', label: t('Nomi (Italiano/English)') },
       { value: 'flags_text', label: t('Bandiere + codice') },
+      { value: 'globe', label: t('Mondo + codice') },
     ]},
     // Senza casella la voce è la sola bandiera (o il testo), senza sfondo né bordo.
     { key: 'item_box', label: t('Casella'), type: 'select', options: [

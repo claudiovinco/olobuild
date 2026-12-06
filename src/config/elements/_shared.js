@@ -707,8 +707,15 @@ const conditionTypeOptions = [
   { value: 'custom_field_equals', label: t('Campo personalizzato uguale a...') },
   { value: 'custom_field_not_empty', label: t('Campo personalizzato pieno') },
   { value: 'custom_field_empty', label: t('Campo personalizzato vuoto') },
+  { value: 'custom_field_contains', label: t('Campo personalizzato contiene...') },
+  { value: 'custom_field_greater', label: t('Campo personalizzato maggiore di...') },
+  { value: 'custom_field_less', label: t('Campo personalizzato minore di...') },
+  { value: 'custom_field_date_future', label: t('Data del campo: da venire') },
+  { value: 'custom_field_date_today', label: t('Data del campo: oggi') },
+  { value: 'custom_field_date_past', label: t('Data del campo: già passata') },
 ];
-const CON_CAMPO = ['custom_field_equals', 'custom_field_not_empty', 'custom_field_empty'];
+const CON_CAMPO = ['custom_field_equals', 'custom_field_not_empty', 'custom_field_empty', 'custom_field_contains', 'custom_field_greater', 'custom_field_less', 'custom_field_date_future', 'custom_field_date_today', 'custom_field_date_past'];
+const CON_VALORE = ['custom_field_equals', 'custom_field_contains', 'custom_field_greater', 'custom_field_less'];
 const MESI = [
     { value: '1', label: t('Gennaio') }, { value: '2', label: t('Febbraio') }, { value: '3', label: t('Marzo') },
     { value: '4', label: t('Aprile') }, { value: '5', label: t('Maggio') }, { value: '6', label: t('Giugno') },
@@ -761,7 +768,7 @@ export const conditionFieldsEnhanced = [
   { key: 'cond_custom_field_key', label: t('Nome campo'), type: 'text', placeholder: t('meta_key'),
     condition: { field: 'cond_type', op: 'in', value: CON_CAMPO } },
   { key: 'cond_custom_field_value', label: t('Valore campo'), type: 'text', placeholder: t('valore'),
-    condition: { field: 'cond_type', op: 'eq', value: 'custom_field_equals' } },
+    condition: { field: 'cond_type', op: 'in', value: CON_VALORE } },
   { key: 'cond_2_type', label: t('Condizione 2'), type: 'select', options: conditionTypeOptions },
   { key: 'cond_2_role', label: t('Ruolo richiesto (cond. 2)'), type: 'text', placeholder: t('administrator'),
     condition: { field: 'cond_2_type', op: 'eq', value: 'role' } },
@@ -800,7 +807,7 @@ export const conditionFieldsEnhanced = [
   { key: 'cond_2_custom_field_key', label: t('Nome campo (cond. 2)'), type: 'text', placeholder: t('meta_key'),
     condition: { field: 'cond_2_type', op: 'in', value: CON_CAMPO } },
   { key: 'cond_2_custom_field_value', label: t('Valore campo (cond. 2)'), type: 'text', placeholder: t('valore'),
-    condition: { field: 'cond_2_type', op: 'eq', value: 'custom_field_equals' } },
+    condition: { field: 'cond_2_type', op: 'in', value: CON_VALORE } },
 ];
 
 export const conditionDefaultsEnhanced = {
@@ -1158,3 +1165,68 @@ export const widgetTemplateField = {
   optionsSource: 'widgetTemplates',
   description: t('Seleziona un template di tipo Widget per inserirlo prima del contenuto della scheda. Crea i widget in Gestione Template → tab Widget.'),
 };
+
+// Filtro per data delle liste di contenuti (Olobuild_Filtro_Date): Query Loop, Post Grid, Portfolio. `base` è la
+// condizione della sorgente (per esempio «non segue l'archivio»): vale per tutto il gruppo.
+export const filtroDateDefaults = {
+  date_modo: '',
+  date_campo: 'post_date',
+  date_meta_key: '',
+  date_meta_formato: 'Ymd',
+  date_after: '',
+  date_before: '',
+  date_quanti: 30,
+  date_unita: 'day',
+  date_oggi: true,
+  date_periodo: 'questo-mese',
+};
+export function filtroDateFields(base = null) {
+  const e = (c) => (base ? [base, c] : c);
+  return [
+    { type: 'separator', label: t('Filtro per data'), condition: base },
+    { key: 'date_modo', label: t('Mostra'), type: 'select', options: [
+      { value: '', label: t('Fra due date') },
+      { value: 'ultimi', label: t('Gli ultimi…') },
+      { value: 'prossimi', label: t('I prossimi…') },
+      { value: 'periodo', label: t('Un periodo del calendario') },
+      { value: 'da_oggi', label: t('Da oggi in poi') },
+      { value: 'fino_oggi', label: t('Fino a oggi') },
+    ], condition: base, description: t('Fra due date: lasciale vuote per non filtrare. «Gli ultimi…» e «I prossimi…» contano da oggi, e la lista si aggiorna da sola ogni giorno. Per gli eventi scegli il campo con la data dell’evento e «Da oggi in poi».') },
+    { key: 'date_campo', label: t('Data'), type: 'select', options: [
+      { value: 'post_date', label: t('Pubblicazione') },
+      { value: 'post_modified', label: t('Ultima modifica') },
+      { value: 'meta', label: t('Un campo data') },
+    ], condition: base },
+    { key: 'date_meta_key', label: t('Nome del campo'), type: 'text', placeholder: t('data_evento, inizio…'),
+      condition: e({ field: 'date_campo', op: 'eq', value: 'meta' }) },
+    { key: 'date_meta_formato', label: t('Formato del campo'), type: 'select', options: [
+      { value: 'Ymd', label: t('Data di ACF (20261231)') },
+      { value: 'Y-m-d', label: t('Data (2026-12-31)') },
+      { value: 'Y-m-d H:i:s', label: t('Data e ora (2026-12-31 18:00:00)') },
+      { value: 'timestamp', label: t('Timestamp') },
+    ], condition: e({ field: 'date_campo', op: 'eq', value: 'meta' }) },
+    { key: 'date_after', label: t('Dal'), type: 'date', condition: e({ field: 'date_modo', op: 'eq', value: '' }) },
+    { key: 'date_before', label: t('Al'), type: 'date', condition: e({ field: 'date_modo', op: 'eq', value: '' }) },
+    { key: 'date_quanti', label: t('Quanti'), type: 'number', min: 1, max: 999, step: 1,
+      condition: e({ field: 'date_modo', op: 'in', value: ['ultimi', 'prossimi'] }) },
+    { key: 'date_unita', label: t('Unità'), type: 'select', options: [
+      { value: 'day', label: t('Giorni') },
+      { value: 'week', label: t('Settimane') },
+      { value: 'month', label: t('Mesi') },
+      { value: 'year', label: t('Anni') },
+    ], condition: e({ field: 'date_modo', op: 'in', value: ['ultimi', 'prossimi'] }) },
+    { key: 'date_oggi', label: t('Compreso oggi'), type: 'toggle',
+      condition: e({ field: 'date_modo', op: 'in', value: ['ultimi', 'prossimi'] }) },
+    { key: 'date_periodo', label: t('Periodo'), type: 'select', options: [
+      { value: 'scorso-settimana', label: t('La settimana scorsa') },
+      { value: 'questo-settimana', label: t('Questa settimana') },
+      { value: 'prossimo-settimana', label: t('La settimana prossima') },
+      { value: 'scorso-mese', label: t('Il mese scorso') },
+      { value: 'questo-mese', label: t('Questo mese') },
+      { value: 'prossimo-mese', label: t('Il mese prossimo') },
+      { value: 'scorso-anno', label: t('L’anno scorso') },
+      { value: 'questo-anno', label: t('Quest’anno') },
+      { value: 'prossimo-anno', label: t('L’anno prossimo') },
+    ], condition: e({ field: 'date_modo', op: 'eq', value: 'periodo' }) },
+  ];
+}

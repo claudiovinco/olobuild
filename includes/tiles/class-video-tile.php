@@ -447,26 +447,7 @@ class Olobuild_Video_Tile extends Olobuild_Tile_Base {
      * di Google o di Vimeo prima del clic. Se la copia non riesce resta l'indirizzo originale.
      */
     private function copertina_locale( $remota, $nome ) {
-        $up = wp_upload_dir();
-        if ( ! empty( $up['error'] ) ) {
-            return $remota;
-        }
-        $dir  = trailingslashit( $up['basedir'] ) . 'olobuild-cache/copertine-video';
-        $file = $dir . '/' . sanitize_file_name( $nome ) . '.jpg';
-        $url  = trailingslashit( $up['baseurl'] ) . 'olobuild-cache/copertine-video/' . rawurlencode( sanitize_file_name( $nome ) ) . '.jpg';
-        if ( file_exists( $file ) && filesize( $file ) > 0 ) {
-            return $url;
-        }
-        $r = wp_remote_get( $remota, [ 'timeout' => 6 ] );
-        if ( is_wp_error( $r ) || 200 !== (int) wp_remote_retrieve_response_code( $r ) ) {
-            return $remota;
-        }
-        $corpo = wp_remote_retrieve_body( $r );
-        if ( strlen( $corpo ) < 500 || ! wp_mkdir_p( $dir ) ) {
-            return $remota;
-        }
-        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- copia della copertina nella cache dei caricamenti, come gli altri file di olobuild-cache.
-        return false !== file_put_contents( $file, $corpo ) ? $url : $remota;
+        return Olobuild_Video_Clic::copia_locale( $remota, $nome );
     }
 
     private function get_auto_thumbnail( $url ) {

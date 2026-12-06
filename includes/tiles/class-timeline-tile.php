@@ -271,7 +271,8 @@ class Olobuild_Timeline_Tile extends Olobuild_Tile_Base {
             return '';
         }
         if ( $src[0] === 'iframe' ) {
-            return '<iframe src="' . esc_url( $src[1] ) . '" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"' . $pos_style . '></iframe>';
+            // Al clic (Olobuild_Video_Clic): prima del clic la copertina, nessuna richiesta a Google o a Vimeo.
+            return '<iframe' . Olobuild_Video_Clic::attr( $src[1], $url ) . ' frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"' . $pos_style . '></iframe>';
         }
         return '<video controls preload="metadata"' . $pos_style . '><source src="' . esc_url( $src[1] ) . '" type="video/mp4"></video>';
     }

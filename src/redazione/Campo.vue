@@ -30,6 +30,19 @@
       <InfoTip v-if="campo.aiuto" :testo="campo.aiuto" :titolo="campo.etichetta" />
     </span>
 
+    <select
+      v-else-if="campo.tipo === 'relazione'"
+      :id="id"
+      :multiple="!!campo.multipla"
+      :size="campo.multipla ? 6 : undefined"
+      :disabled="spento"
+      class="orz-relazione"
+      @change="mandaRelazione($event.target)"
+    >
+      <option v-if="!campo.multipla" value="">—</option>
+      <option v-for="o in (campo.scelte || [])" :key="o.id" :value="String(o.id)" :selected="scelti.includes(String(o.id))">{{ o.titolo }}</option>
+    </select>
+
     <CampoMedia
       v-else-if="['immagine', 'galleria', 'allegati'].includes(campo.tipo)"
       :model-value="modelValue"
@@ -99,6 +112,12 @@ const opzioni = computed(() => String(props.campo.opzioni || '').split('\n').fil
   return p < 0 ? { valore: riga, etichetta: riga } : { valore: riga.slice(0, p), etichetta: riga.slice(p + 1) };
 }));
 const tipoInput = computed(() => ({ numero: 'number', data: 'date', ora: 'time', link: 'url' })[props.campo.tipo] || 'text');
+
+// «Collegamento»: gli id scelti, separati da virgole (come li salva Olobuild_Tipi_Contenuto).
+const scelti = computed(() => String(props.modelValue || '').split(',').filter(Boolean));
+function mandaRelazione(sel) {
+  manda(Array.from(sel.selectedOptions).map((o) => o.value).filter(Boolean).join(','));
+}
 
 function manda(v) {
   emit('update:modelValue', v == null ? '' : String(v));

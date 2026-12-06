@@ -3,6 +3,21 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1524 - 2026-12-06 (Collegamenti fra contenuti, filtro per data ovunque, colonne e sfondi che cambiano scorrendo)
+- Tipi di contenuto, nuovo campo «Collegamento ad altri contenuti»: un contenuto sceglie altri contenuti (un evento i suoi relatori, un progetto il suo cliente), uno o più di uno. «Nei due sensi»: scegliendo il campo dell'altro tipo, il legame si aggiorna da solo anche dall'altra parte. Si sceglie nella scheda di WordPress e nella Redazione.
+- Contenuti dinamici e collegamenti: nei campi da mostrare ci sono anche quelli del contenuto collegato (titolo, link, immagine, estratto e i suoi campi), anche su più livelli. Nella «Sorgente dinamica», «Solo quelli collegati» fa vedere i contenuti collegati a quello della pagina, nell'ordine in cui sono stati scelti.
+- Filtro per data anche nella «Sorgente dinamica» (le liste, gli slider e le card riempite da un tipo di contenuto), in Post Grid e in Portfolio: fra due date, gli ultimi o i prossimi giorni, settimane, mesi o anni, un periodo del calendario, da oggi in poi, fino a oggi; sulla pubblicazione, sull'ultima modifica o su un campo data.
+- Archivi: con «Segui l'archivio aperto», «Senza sottocategorie» mostra solo i contenuti della categoria aperta, non anche delle sue figlie (Query Loop, Post Grid, Sorgente dinamica).
+- Condizioni di visualizzazione su un campo: oltre a «uguale», «contiene», «maggiore di», «minore di», e per le date «da venire», «oggi», «già passata» (la pagina in cache cambia da sola a quell'ora).
+- Video caricati al clic anche in Video playlist, Accordion e Timeline: prima del clic c'è la copertina (copiata sul sito), nessuna richiesta a YouTube o a Vimeo; con il banner dei cookie il clic vale come consenso a quel servizio.
+- Titolo: un'icona o una piccola immagine prima, dopo o sopra il testo, con dimensione, distanza e colore.
+- Sottomenu: icona o immagine per ogni voce (prima o sopra l'etichetta) e «Restano in una riga che scorre», con i bordi che sfumano dove ci sono altre voci.
+- Colonne, «Spazio della colonna»: l'ultimo elemento in fondo (il pulsante delle card alla stessa altezza), l'ultimo allungato fino in fondo, o tutti allungati a pari altezza.
+- Sezioni e colonne, «Colore mentre scorri»: lo sfondo passa a un altro colore mentre la sezione entra nella finestra, oppure a metà e torna mentre esce (Chrome, Edge e Safari recenti).
+- Banner dei cookie, «Finestra delle preferenze»: oltre all'elenco, a interruttori (i servizi dietro «Servizi») o a fisarmonica (descrizione e servizi dietro la freccia).
+- Selettore lingua: stile «Mondo + codice», con l'icona del mondo.
+- Slideshow: «Sfumatura overlay», il velo che parte pieno da un lato e sfuma.
+
 ## v1.4.1523 - 2026-12-06 (Cookie: comandi veri; filtro per data; video al clic in un solo gesto)
 - Impostazioni › Cookie: tolti tre comandi che non facevano niente («Modalità», il vecchio «Blocca script» e «Re-richiedi consenso dopo»). Al loro posto ci sono quelli che il banner usa davvero: blocco degli script e di video e mappe, Google Consent Mode v2, durata del consenso, «Chiedi di nuovo dopo» (ora funziona: il banner ricompare dopo i mesi scelti) e «Chiedi di nuovo a tutti», da usare quando cambi l'informativa.
 - Impostazioni › Cookie, nuove sezioni: «Aspetto del banner» (colori, raggio, sfondo scuro dietro, pulsanti «Rifiuta tutti» e «Personalizza»), gli indirizzi delle pagine dell'informativa privacy e della cookie policy, e la «Tabella dei cookie» che il visitatore vede nella finestra delle preferenze. Prima stavano in una pagina che non si apriva più.

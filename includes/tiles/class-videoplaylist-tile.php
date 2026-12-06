@@ -282,10 +282,10 @@ class Olobuild_Videoplaylist_Tile extends Olobuild_Tile_Base {
                 var info = parseVideoUrl(url);
                 var titleAttr = ' title="' + escAttr(title || 'Video') + '"';
                 if(info.type === 'youtube'){
-                    return '<iframe src="https://www.youtube-nocookie.com/embed/' + info.id + '?autoplay=1"' + titleAttr + ' frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+                    return '<iframe data-olo-clic="1" src="https://www.youtube-nocookie.com/embed/' + info.id + '?autoplay=1"' + titleAttr + ' frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
                 }
                 if(info.type === 'vimeo'){
-                    return '<iframe src="https://player.vimeo.com/video/' + info.id + '?autoplay=1&dnt=1"' + titleAttr + ' frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+                    return '<iframe data-olo-clic="1" src="https://player.vimeo.com/video/' + info.id + '?autoplay=1&dnt=1"' + titleAttr + ' frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
                 }
                 return '<video controls autoplay><source src="' + info.id + '" type="video/mp4"></video>';
             }
@@ -408,12 +408,13 @@ class Olobuild_Videoplaylist_Tile extends Olobuild_Tile_Base {
 
         // YouTube
         if ( preg_match( '/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/', $url, $m ) ) {
-            return '<iframe src="https://www.youtube-nocookie.com/embed/' . esc_attr( $m[1] ) . '"' . $title_attr . ' frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+            // Al clic (Olobuild_Video_Clic): prima del clic la copertina, nessuna richiesta a Google.
+            return '<iframe' . Olobuild_Video_Clic::attr( 'https://www.youtube-nocookie.com/embed/' . $m[1], $url, $title ) . $title_attr . ' frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
         }
 
         // Vimeo
         if ( preg_match( '/vimeo\.com\/(\d+)/', $url, $m ) ) {
-            return '<iframe src="https://player.vimeo.com/video/' . esc_attr( $m[1] ) . '?dnt=1"' . $title_attr . ' frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+            return '<iframe' . Olobuild_Video_Clic::attr( 'https://player.vimeo.com/video/' . $m[1] . '?dnt=1', $url, $title ) . $title_attr . ' frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
         }
 
         // Direct file

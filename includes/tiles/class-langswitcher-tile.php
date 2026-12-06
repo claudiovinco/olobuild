@@ -141,6 +141,10 @@ class Olobuild_LangSwitcher_Tile extends Olobuild_Tile_Base {
         );
 
         $wrapper_class = 'olsb-switcher olsb-style--' . $style . ' olsb-layout--' . $layout;
+        // «Mondo + codice» si veste come «Codici»: stesse regole, più l'icona del mondo.
+        if ( 'globe' === $style ) {
+            $wrapper_class .= ' olsb-style--codes';
+        }
         if ( $layout === 'floating' ) {
             $wrapper_class .= ' olsb-float--' . sanitize_key( $s['floating_pos'] );
         }
@@ -416,7 +420,7 @@ class Olobuild_LangSwitcher_Tile extends Olobuild_Tile_Base {
         if ( in_array( $style_attr, [ 'flags', 'flags_text', 'flags_circle' ], true ) ) {
             $this->render_flag( $code, $lang['name'], $s );
         }
-        if ( $style_attr === 'codes' || $style_attr === 'flags_text' ) {
+        if ( $style_attr === 'codes' || $style_attr === 'flags_text' || $style_attr === 'globe' ) {
             echo '<span class="olsb-code">' . esc_html( strtoupper( $code ) ) . '</span>';
         }
         if ( $style_attr === 'names' ) {
@@ -428,8 +432,16 @@ class Olobuild_LangSwitcher_Tile extends Olobuild_Tile_Base {
         }
     }
 
+    /** L'icona del mondo dello stile «Mondo» (SVG fisso, colore del testo). */
+    private static function icona_mondo() {
+        return '<svg class="olsb-mondo" width="1.15em" height="1.15em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="flex:0 0 auto"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
+    }
+
     private function render_inline( $languages, $current, $flags, $s, $wrapper_class, $css_vars ) {
         echo '<div class="' . esc_attr( $wrapper_class ) . '" style="' . $css_vars . '">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $css_vars is sprintf()-built in render() from %d integers, the absint()-based Olobuild_Tile_Utils::border_radius() value and safe_color_css() whitelisted colors only
+        if ( 'globe' === $s['style'] ) {
+            echo '<span class="olsb-item olsb-mondo-voce" aria-hidden="true">' . self::icona_mondo() . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG fisso
+        }
         foreach ( $languages as $lang ) {
             $code   = $lang['code'];
             $url    = $this->lang_url( $lang );
@@ -537,6 +549,10 @@ class Olobuild_LangSwitcher_Tile extends Olobuild_Tile_Base {
         echo '<div class="olsb-dropdown">';
 
         echo '<button type="button" class="olsb-trigger" aria-haspopup="true" aria-expanded="false">';
+        // Stile «Mondo»: nel pulsante l'icona del mondo davanti al codice della lingua corrente.
+        if ( 'globe' === $s['style'] ) {
+            echo self::icona_mondo(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG fisso
+        }
         $this->render_item_content( $current_lang, $flags, $s );
         if ( ! empty( $s['show_dropdown_arrow'] ) ) {
             echo '<svg class="olsb-arrow" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';

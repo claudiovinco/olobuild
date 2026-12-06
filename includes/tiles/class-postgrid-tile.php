@@ -174,10 +174,16 @@ class Olobuild_PostGrid_Tile extends Olobuild_Tile_Base {
             }
         }
 
+        // Filtro per data (Olobuild_Filtro_Date, come la Query Loop).
+        Olobuild_Filtro_Date::applica( $query_args, $s );
+
         // «Segui l'archivio aperto»: i contenuti della pagina d'archivio, col numero e l'ordine della griglia (la query
         // principale prende lo stesso numero, così la tile Paginazione sfoglia le stesse pagine). Il filtro meta no.
         if ( ! empty( $s['segui_archivio'] ) && class_exists( 'Olobuild_Archive_Integration' ) ) {
             $archivio = Olobuild_Archive_Integration::argomenti_dell_archivio();
+            if ( ! empty( $s['senza_sottocategorie'] ) ) {
+                $archivio = Olobuild_Archive_Integration::senza_sottocategorie( $archivio );
+            }
             $ordine   = [ 'orderby' => $query_args['orderby'], 'order' => $query_args['order'] ];
             if ( is_array( $archivio ) && isset( $archivio['s'] ) && 'date' === $ordine['orderby'] ) {
                 $ordine = []; // nella ricerca resta la pertinenza

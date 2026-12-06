@@ -696,6 +696,12 @@ export const SETTINGS_FIELD_INDEX = {
 		},
 		{
 			"kind": "field",
+			"label": "Finestra delle preferenze",
+			"hint": "Elenco: categorie e servizi tutti in vista. A interruttori: ogni categoria ha un interruttore e i suoi servizi si aprono da «Servizi». A fisarmonica: si vedono solo i nomi delle categorie, e descrizione e servizi si aprono con la freccia.",
+			"section": "Aspetto del banner"
+		},
+		{
+			"kind": "field",
 			"label": "Raggio",
 			"hint": "Scurisce la pagina finché il visitatore non sceglie.",
 			"section": "Aspetto del banner"

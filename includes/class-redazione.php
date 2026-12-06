@@ -236,6 +236,13 @@ class Olobuild_Redazione {
         $tax_cat = Olobuild_Tipi_Contenuto::tassonomia_categorie( $k );
         $campi   = array_map( function ( $c ) use ( $tax_cat ) {
             $c['tutteCategorie'] = ( '' !== $tax_cat && ! empty( $c['categorie'] ) ) ? Olobuild_Tipi_Contenuto::con_figlie( $tax_cat, $c['categorie'] ) : [];
+            // «Collegamento»: i contenuti che si possono scegliere (id e titolo).
+            if ( 'relazione' === $c['tipo'] ) {
+                $c['scelte'] = [];
+                foreach ( Olobuild_Tipi_Contenuto::collegabili( $c ) as $pid => $titolo ) {
+                    $c['scelte'][] = [ 'id' => (int) $pid, 'titolo' => html_entity_decode( $titolo, ENT_QUOTES, 'UTF-8' ) ];
+                }
+            }
             return $c;
         }, $t['campi'] );
         return [

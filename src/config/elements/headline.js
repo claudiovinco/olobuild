@@ -22,6 +22,12 @@ export default {
     accent_color: '',
     accent_italic: false,
     subtitle: '',
+    icona: '',
+    immagine: '',
+    icona_posizione: 'prima',
+    icona_dimensione: 1,
+    icona_spazio: 0.35,
+    icona_colore: '',
     tag: 'h2',
     heading_font: 'inherit',
     alignment: 'center',
@@ -72,6 +78,9 @@ export default {
     { key: 'accent_text', label: t('Testo accento'), type: 'text',
       description: t('Se compare nel titolo, la prima occorrenza viene colorata (es. il "." di clod.eu).') },
     { key: 'subtitle', label: t('Sottotitolo'), type: 'textarea' },
+    { key: 'icona', label: t('Icona'), type: 'icon' },
+    { key: 'immagine', label: t('Immagine'), type: 'image',
+      description: t('Un’icona o una piccola immagine (un logo, un simbolo) accanto al titolo. Se ci sono tutte e due vale l’immagine.') },
   ],
 
   // ─── STILE ─────────────────────────────────────────────────
@@ -143,6 +152,15 @@ export default {
 
     { key: 'accent_italic', label: t('Accento in corsivo'), type: 'toggle',
       condition: { field: 'accent_text', operator: '!=', value: '' } },
+    { type: 'separator', label: t('Icona') },
+    { key: 'icona_posizione', label: t('Posizione'), type: 'select', options: [
+      { value: 'prima', label: t('Prima del testo') },
+      { value: 'dopo', label: t('Dopo il testo') },
+      { value: 'sopra', label: t('Sopra il testo') },
+    ], show: (s) => !!(s.icona || s.immagine) },
+    { key: 'icona_dimensione', label: t('Dimensione'), type: 'range', min: 0.5, max: 6, step: 0.1, unit: 'em', show: (s) => !!(s.icona || s.immagine) },
+    { key: 'icona_spazio', label: t('Gap'), type: 'range', min: 0, max: 3, step: 0.05, unit: 'em', show: (s) => !!(s.icona || s.immagine) },
+    { key: 'icona_colore', label: t('Colore icona'), type: 'color', show: (s) => !!s.icona && !s.immagine },
     { type: 'separator', label: t('Decorazione') },
     { key: 'decoration', label: t('Tipo'), type: 'select', options: [
       { value: 'none', label: t('Nessuna') },

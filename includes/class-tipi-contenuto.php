@@ -24,7 +24,7 @@ class Olobuild_Tipi_Contenuto {
     /** Impronta di tipi, indirizzi e tassonomie con cui sono state scritte le regole di riscrittura. */
     const OPZIONE_REGOLE = 'olobuild_tipi_regole';
 
-    const TIPI_CAMPO = [ 'testo', 'testo_lungo', 'formattato', 'numero', 'data', 'ora', 'link', 'scelta', 'sino', 'immagine', 'galleria', 'foto_social', 'testo_social', 'allegati', 'video' ];
+    const TIPI_CAMPO = [ 'testo', 'testo_lungo', 'formattato', 'numero', 'data', 'ora', 'link', 'scelta', 'sino', 'immagine', 'galleria', 'foto_social', 'testo_social', 'allegati', 'video', 'relazione' ];
 
     /**
      * A quali reti va un campo «Testo per i social» (OLOsocial): 'tutte' o un elenco di reti di RETI_SOCIALI. Valgono
@@ -268,6 +268,12 @@ class Olobuild_Tipi_Contenuto {
                 'reti'      => self::reti_campo( $c['reti'] ?? 'tutte' ),
                 // Vuoto = in tutti i contenuti del tipo; altrimenti solo in quelli di queste categorie (o delle figlie).
                 'categorie' => $categorie,
+                // «Collegamento» (1.4.1524): i contenuti di un altro tipo legati a questo (un evento e i suoi relatori).
+                // collega = tipo dei contenuti collegati; multipla = più di uno; inverso = il campo dell'altro tipo che
+                // tiene il legame al contrario, aggiornato da solo (relazione nei due sensi).
+                'collega'   => 'relazione' === $tipo ? substr( sanitize_key( (string) ( $c['collega'] ?? 'post' ) ), 0, 20 ) : '',
+                'multipla'  => 'relazione' === $tipo && ! empty( $c['multipla'] ),
+                'inverso'   => 'relazione' === $tipo ? substr( sanitize_key( (string) ( $c['inverso'] ?? '' ) ), 0, 40 ) : '',
             ];
         }
         return array_slice( $out, 0, 60 );
@@ -609,6 +615,20 @@ class Olobuild_Tipi_Contenuto {
                     . esc_html( 'allegati' === $c['tipo'] ? __( 'Aggiungi allegati', 'olobuilder' ) : ( $multi ? __( 'Aggiungi foto', 'olobuilder' ) : __( 'Scegli la foto', 'olobuilder' ) ) )
                     . '</button></div>';
                 break;
+            case 'relazione':
+                $scelti = array_filter( array_map( 'absint', explode( ',', $v ) ) );
+                echo '<select id="' . esc_attr( $id ) . '" name="' . esc_attr( $nome ) . ( $c['multipla'] ? '[]" multiple size="6"' : '"' ) . ' class="olo-tc-relazione">';
+                if ( ! $c['multipla'] ) {
+                    echo '<option value="">—</option>';
+                }
+                foreach ( self::collegabili( $c, $post ? (int) $post->ID : 0 ) as $pid => $titolo ) {
+                    echo '<option value="' . (int) $pid . '"' . ( in_array( (int) $pid, $scelti, true ) ? ' selected' : '' ) . '>' . esc_html( $titolo ) . '</option>';
+                }
+                echo '</select>';
+                if ( $c['multipla'] ) {
+                    echo '<p class="description">' . esc_html__( 'Ctrl o Cmd + clic per sceglierne più di uno.', 'olobuilder' ) . '</p>';
+                }
+                break;
             case 'video':
                 // Un video della libreria (il suo ID) o un link: YouTube, Vimeo o un file .mp4 su un altro sito.
                 $aid = ctype_digit( $v ) ? (int) $v : 0;
@@ -689,7 +709,12 @@ class Olobuild_Tipi_Contenuto {
     /** I campi del tipo $t con i valori di $in (chiave => valore), ripuliti; un campo vuoto si toglie. Anche dalla Redazione. */
     public static function salva_campi( $post_id, $t, $in ) {
         foreach ( $t['campi'] as $c ) {
-            $v = self::pulisci( $c, $in[ $c['chiave'] ] ?? '' );
+            $grezzo = $in[ $c['chiave'] ] ?? '';
+            if ( 'relazione' === $c['tipo'] && is_array( $grezzo ) ) {
+                $grezzo = implode( ',', array_map( 'absint', $grezzo ) );
+            }
+            $prima = 'relazione' === $c['tipo'] ? (string) get_post_meta( $post_id, $c['chiave'], true ) : '';
+            $v     = self::pulisci( $c, $grezzo );
             // La data finale mai prima di quella iniziale: se viene prima, non si salva.
             if ( '' !== $v && ! empty( $c['dopo'] ) ) {
                 $inizio = self::pulisci( [ 'tipo' => 'data' ], $in[ $c['dopo'] ] ?? get_post_meta( $post_id, $c['dopo'], true ) );
@@ -701,6 +726,60 @@ class Olobuild_Tipi_Contenuto {
                 delete_post_meta( $post_id, $c['chiave'] );
             } else {
                 update_post_meta( $post_id, $c['chiave'], wp_slash( $v ) );
+            }
+            if ( 'relazione' === $c['tipo'] ) {
+                self::sincronizza( (int) $post_id, $c, $prima, $v );
+            }
+        }
+    }
+
+    /** I contenuti che un campo «Collegamento» può scegliere (id => titolo), tranne il contenuto stesso. */
+    public static function collegabili( $c, $escluso = 0 ) {
+        $tipo = '' !== (string) ( $c['collega'] ?? '' ) ? (string) $c['collega'] : 'post';
+        if ( ! post_type_exists( $tipo ) ) {
+            return [];
+        }
+        $out = [];
+        foreach ( get_posts( [ 'post_type' => $tipo, 'post_status' => [ 'publish', 'future', 'draft', 'private' ], 'numberposts' => 500, 'orderby' => 'title', 'order' => 'ASC', 'exclude' => $escluso ? [ $escluso ] : [], 'suppress_filters' => false ] ) as $p ) {
+            $out[ (int) $p->ID ] = '' !== $p->post_title ? $p->post_title : sprintf( __( '(senza titolo, n. %d)', 'olobuilder' ), $p->ID );
+        }
+        return $out;
+    }
+
+    /**
+     * Relazione nei due sensi: quando un contenuto collega (o scollega) altri contenuti, il campo «inverso» di quelli
+     * si aggiorna da solo (il relatore sa a quali eventi partecipa). Scrive il meta direttamente, senza rifare il
+     * salvataggio dell'altro contenuto.
+     */
+    public static function sincronizza( $post_id, $c, $prima, $dopo ) {
+        $inverso = (string) ( $c['inverso'] ?? '' );
+        if ( '' === $inverso ) {
+            return;
+        }
+        $vecchi = array_filter( array_map( 'absint', explode( ',', (string) $prima ) ) );
+        $nuovi  = array_filter( array_map( 'absint', explode( ',', (string) $dopo ) ) );
+        // Il campo dall'altra parte: se è «uno solo», il nuovo legame prende il posto di quello di prima.
+        $solo_uno = false;
+        $altro    = self::del_tipo( (string) ( $c['collega'] ?? '' ) );
+        foreach ( $altro ? $altro['campi'] : [] as $x ) {
+            if ( $x['chiave'] === $inverso && 'relazione' === $x['tipo'] ) {
+                $solo_uno = empty( $x['multipla'] );
+            }
+        }
+        foreach ( array_unique( array_merge( $vecchi, $nuovi ) ) as $altro_id ) {
+            $lista = array_filter( array_map( 'absint', explode( ',', (string) get_post_meta( $altro_id, $inverso, true ) ) ) );
+            $ha    = in_array( $post_id, $lista, true );
+            if ( in_array( $altro_id, $nuovi, true ) && ! $ha ) {
+                $lista = $solo_uno ? [ $post_id ] : array_merge( $lista, [ $post_id ] );
+            } elseif ( ! in_array( $altro_id, $nuovi, true ) && $ha ) {
+                $lista = array_values( array_diff( $lista, [ $post_id ] ) );
+            } else {
+                continue;
+            }
+            if ( $lista ) {
+                update_post_meta( $altro_id, $inverso, implode( ',', array_unique( $lista ) ) );
+            } else {
+                delete_post_meta( $altro_id, $inverso );
             }
         }
     }
@@ -755,6 +834,16 @@ class Olobuild_Tipi_Contenuto {
                     }
                 }
                 return empty( $out['sorgente'] ) ? '' : (string) wp_json_encode( $out );
+            case 'relazione':
+                $tipo = '' !== (string) ( $c['collega'] ?? '' ) ? (string) $c['collega'] : 'post';
+                $ids  = [];
+                foreach ( array_filter( array_map( 'absint', explode( ',', $v ) ) ) as $pid ) {
+                    if ( get_post_type( $pid ) === $tipo ) {
+                        $ids[] = $pid;
+                    }
+                }
+                $ids = array_values( array_unique( $ids ) );
+                return implode( ',', empty( $c['multipla'] ) ? array_slice( $ids, 0, 1 ) : array_slice( $ids, 0, 200 ) );
             case 'video':
                 $v = trim( $v );
                 if ( ctype_digit( $v ) ) {
@@ -838,6 +927,22 @@ class Olobuild_Tipi_Contenuto {
                 // solo quelli che hanno un ordine (date, ore, numeri, testi, scelte).
                 $voci[] = [ 'key' => $c['chiave'], 'label' => $nome . ' › ' . $c['etichetta'], 'type' => $tipo, 'post_type' => $t['chiave'],
                     'genere' => $c['tipo'] ];
+                // Un collegamento porta con sé i campi del contenuto collegato (il primo): titolo, link, immagine, estratto
+                // e i campi del suo tipo. Su più livelli si scrive la catena a mano («a>b>campo»).
+                if ( 'relazione' === $c['tipo'] ) {
+                    $base = $nome . ' › ' . $c['etichetta'] . ' › ';
+                    foreach ( [ 'titolo' => [ __( 'Titolo', 'olobuilder' ), 'text' ], 'link' => [ __( 'Link', 'olobuilder' ), 'url' ], 'immagine' => [ __( 'Immagine in evidenza', 'olobuilder' ), 'image' ], 'estratto' => [ __( 'Estratto', 'olobuilder' ), 'text' ] ] as $k => $x ) {
+                        $voci[] = [ 'key' => $c['chiave'] . '>' . $k, 'label' => $base . $x[0], 'type' => $x[1], 'post_type' => $t['chiave'], 'genere' => 'collegato' ];
+                    }
+                    $altro = self::del_tipo( (string) $c['collega'] );
+                    foreach ( $altro ? $altro['campi'] : [] as $ac ) {
+                        if ( in_array( $ac['tipo'], [ 'foto_social', 'relazione' ], true ) ) {
+                            continue;
+                        }
+                        $at      = in_array( $ac['tipo'], [ 'immagine', 'galleria' ], true ) ? 'image' : ( in_array( $ac['tipo'], [ 'link', 'video' ], true ) ? 'url' : ( 'formattato' === $ac['tipo'] ? 'html' : 'text' ) );
+                        $voci[]  = [ 'key' => $c['chiave'] . '>' . $ac['chiave'], 'label' => $base . $ac['etichetta'], 'type' => $at, 'post_type' => $t['chiave'], 'genere' => 'collegato' ];
+                    }
+                }
             }
         }
         return $voci;
@@ -872,6 +977,27 @@ class Olobuild_Tipi_Contenuto {
      */
     public static function campo( $campo, $post_id = 0 ) {
         $post_id = $post_id ? (int) $post_id : (int) get_the_ID();
+        // Attraverso un collegamento: «relatori>titolo», «evento>luogo>indirizzo»… (anche su più livelli): il primo
+        // contenuto collegato, poi il suo campo. titolo, link, immagine ed estratto sono quelli di WordPress.
+        if ( false !== strpos( (string) $campo, '>' ) ) {
+            list( $rel, $resto ) = explode( '>', (string) $campo, 2 );
+            $primo = absint( strtok( (string) get_post_meta( $post_id, sanitize_key( $rel ), true ), ',' ) );
+            if ( ! $primo || 'publish' !== get_post_status( $primo ) ) {
+                return '';
+            }
+            switch ( $resto ) {
+                case 'titolo':
+                    return get_the_title( $primo );
+                case 'link':
+                    return (string) get_permalink( $primo );
+                case 'immagine':
+                    return (string) get_the_post_thumbnail_url( $primo, 'large' );
+                case 'estratto':
+                    return (string) get_the_excerpt( $primo );
+                default:
+                    return self::campo( $resto, $primo );
+            }
+        }
         list( $chiave, $formato ) = array_pad( explode( ':', (string) $campo, 2 ), 2, '' );
         $t = self::del_tipo( get_post_type( $post_id ) );
         $c = null;
@@ -912,6 +1038,14 @@ class Olobuild_Tipi_Contenuto {
             case 'video':
                 // L'indirizzo che la tile Video sa mostrare: il file (.mp4) o il link di YouTube e Vimeo.
                 return self::indirizzo_video( $v );
+            case 'relazione':
+                $nomi = [];
+                foreach ( array_filter( array_map( 'absint', explode( ',', (string) $v ) ) ) as $pid ) {
+                    if ( 'publish' === get_post_status( $pid ) ) {
+                        $nomi[] = get_the_title( $pid );
+                    }
+                }
+                return implode( ', ', $nomi );
             default:
                 return (string) $v;
         }
