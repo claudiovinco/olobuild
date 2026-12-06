@@ -70,9 +70,9 @@
 .oloxp .k{font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700; letter-spacing:.26em;
   text-transform:uppercase; color:var(--c); display:flex; align-items:center; gap:12px; margin-bottom:24px;}
 .oloxp .k::before{content:""; width:34px; height:1px; background:var(--c); flex-shrink:0;}
-.oloxp h1.d{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-weight:400; font-size:clamp(44px,5.6vw,88px);
+.oloxp h1.d{font-family:var(--olo-font-family-heading,sans-serif); font-weight:400; font-size:clamp(44px,5.6vw,88px);
   line-height:.96; letter-spacing:-.032em; margin:0 0 24px; text-wrap:balance;}
-.oloxp h2.d{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-weight:400; font-size:clamp(32px,3.8vw,56px);
+.oloxp h2.d{font-family:var(--olo-font-family-heading,sans-serif); font-weight:400; font-size:clamp(32px,3.8vw,56px);
   line-height:1.02; letter-spacing:-.026em; margin:0 0 18px; text-wrap:balance;}
 .oloxp h1.d em, .oloxp h2.d em, .oloxp .em{font-style:italic; color:var(--c);}
 .oloxp .sub{font-size:16px; line-height:1.62; color:var(--dim); max-width:52ch; margin:0 0 30px; text-wrap:pretty;}
@@ -101,7 +101,7 @@
 .oloxp .dstats{display:flex; gap:0; flex-wrap:wrap; border-top:1px solid var(--line); margin-top:56px;}
 .oloxp .dstat{flex:1 1 150px; padding:20px 24px 0 0; border-right:1px dashed var(--line); margin-right:24px;}
 .oloxp .dstat:last-child{border-right:none; margin-right:0;}
-.oloxp .dstat b{display:block; font-family:var(--olo-font-family-heading,'Fraunces',serif); font-weight:500; font-size:32px; letter-spacing:-.02em; line-height:1;}
+.oloxp .dstat b{display:block; font-family:var(--olo-font-family-heading,sans-serif); font-weight:500; font-size:32px; letter-spacing:-.02em; line-height:1;}
 .oloxp .dstat b em{font-style:italic; color:var(--c);}
 .oloxp .dstat span{display:block; margin-top:7px; font-family:'JetBrains Mono',monospace;
   font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint);}
@@ -114,7 +114,7 @@
 
 /* generic dark card */
 .oloxp .dcard{background:var(--bg-2); border:1px solid var(--line); border-radius:12px; padding:26px;}
-.oloxp .dcard h3{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-weight:500; font-size:21px; letter-spacing:-.015em; margin:0 0 10px;}
+.oloxp .dcard h3{font-family:var(--olo-font-family-heading,sans-serif); font-weight:500; font-size:21px; letter-spacing:-.015em; margin:0 0 10px;}
 .oloxp .dcard h3 em{font-style:italic; color:var(--c);}
 .oloxp .dcard p{font-size:13.5px; line-height:1.6; color:var(--dim); margin:0; text-wrap:pretty;}
 .oloxp .dcard p strong{color:var(--paper);}
@@ -142,7 +142,7 @@
 .oloxp .dnext{border-top:1px solid var(--line);}
 .oloxp .dnext .wrap{display:flex; align-items:center; justify-content:space-between; gap:24px; padding-top:36px; padding-bottom:36px;}
 .oloxp .dnext .lbl{font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--faint);}
-.oloxp .dnext a.nx{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-weight:500; font-size:28px; letter-spacing:-.02em;}
+.oloxp .dnext a.nx{font-family:var(--olo-font-family-heading,sans-serif); font-weight:500; font-size:28px; letter-spacing:-.02em;}
 .oloxp .dnext a.nx em{font-style:italic; color:var(--nc,var(--c));}
 .oloxp .dnext a.nx:hover{color:var(--nc,var(--c));}
 .oloxp .dfoot{border-top:1px solid var(--line); background:var(--bg-2);}
@@ -212,8 +212,8 @@
 .oloxp .toc .tspec{margin-top:14px; border-left-color:var(--c); color:var(--c);}
 .oloxp .ch{padding:50px 0 56px; border-bottom:1px dashed var(--line); scroll-margin-top:90px;}
 .oloxp .ch:first-child{padding-top:0;}
-.oloxp .ch .chno{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-style:italic; font-weight:300; font-size:52px; color:color-mix(in srgb, var(--c) 55%, transparent); line-height:1; display:block; margin-bottom:14px;}
-.oloxp .ch h2{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-weight:400; font-size:clamp(26px,3vw,40px); letter-spacing:-.022em; line-height:1.05; margin:0 0 18px; text-wrap:balance;}
+.oloxp .ch .chno{font-family:var(--olo-font-family-heading,sans-serif); font-style:italic; font-weight:300; font-size:52px; color:color-mix(in srgb, var(--c) 55%, transparent); line-height:1; display:block; margin-bottom:14px;}
+.oloxp .ch h2{font-family:var(--olo-font-family-heading,sans-serif); font-weight:400; font-size:clamp(26px,3vw,40px); letter-spacing:-.022em; line-height:1.05; margin:0 0 18px; text-wrap:balance;}
 .oloxp .ch h2 em{font-style:italic; color:var(--c);}
 .oloxp .ch p{font-size:15px; line-height:1.7; color:var(--dim); max-width:68ch; margin:0 0 16px; text-wrap:pretty;}
 .oloxp .ch p strong{color:var(--paper); font-weight:600;}
@@ -239,7 +239,7 @@
 .oloxp .spec-close{scroll-margin-top:90px; margin-top:60px; border:1px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius:16px; overflow:hidden;
   background:linear-gradient(180deg, color-mix(in srgb, var(--c) 9%, var(--bg-2)), var(--bg-2) 30%);}
 .oloxp .spec-close .sc-head{padding:34px 34px 26px; border-bottom:1px solid var(--line); display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap;}
-.oloxp .spec-close .sc-head h2{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-weight:400; font-size:clamp(28px,3.4vw,44px); letter-spacing:-.024em; margin:0;}
+.oloxp .spec-close .sc-head h2{font-family:var(--olo-font-family-heading,sans-serif); font-weight:400; font-size:clamp(28px,3.4vw,44px); letter-spacing:-.024em; margin:0;}
 .oloxp .spec-close .sc-head h2 em{font-style:italic; color:var(--c);}
 .oloxp .spec-close .sc-head .vv{font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--faint); text-align:right;}
 .oloxp .spec-close .sc-head .vv b{color:var(--c); display:block; font-size:13px; margin-bottom:4px;}
@@ -275,7 +275,7 @@
 .oloxp .ox-hwall i.k1{background:rgba(232,69,61,.85); border-color:transparent;}
 .oloxp .ox-hwall i.k2{background:rgba(232,69,61,.28);}
 .oloxp .ox-hwall .count{position:absolute; bottom:-46px; right:0; font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.18em; color:var(--c);}
-.oloxp .ox-hwall .count b{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-size:44px; font-weight:500; color:var(--paper); margin-right:8px;}
+.oloxp .ox-hwall .count b{font-family:var(--olo-font-family-heading,sans-serif); font-size:44px; font-weight:500; color:var(--paper); margin-right:8px;}
 @media (prefers-reduced-motion: reduce){ .oloxp-live .ox-hwall i{opacity:1; transform:none; animation:none;} }
 
 /* ASSEMBLER (sticky) */
@@ -314,7 +314,7 @@
 .oloxp .asm-copy .step{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.24em;
   text-transform:uppercase; color:var(--faint); margin-bottom:18px;}
 .oloxp .asm-copy .step b{color:var(--c);}
-.oloxp .asm-copy .stepname{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-size:clamp(28px,3vw,44px); font-weight:400;
+.oloxp .asm-copy .stepname{font-family:var(--olo-font-family-heading,sans-serif); font-size:clamp(28px,3vw,44px); font-weight:400;
   letter-spacing:-.02em; line-height:1.05; min-height:2.2em;}
 .oloxp .asm-copy .stepname em{font-style:italic; color:var(--c);}
 .oloxp .asm-hint{margin-top:26px; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.2em;
@@ -325,9 +325,9 @@
 .oloxp .brickcard{flex:1 1 260px; background:var(--bg-2); border:1px solid var(--line); border-radius:10px;
   padding:20px 22px; position:relative; overflow:hidden;}
 .oloxp .brickcard::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--c); opacity:.7;}
-.oloxp .brickcard .n{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-style:italic; font-weight:300; font-size:38px;
+.oloxp .brickcard .n{font-family:var(--olo-font-family-heading,sans-serif); font-style:italic; font-weight:300; font-size:38px;
   color:color-mix(in srgb, var(--c) 90%, transparent); line-height:1; float:right; margin-left:14px;}
-.oloxp .brickcard h3{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-weight:500; font-size:19px; margin:0 0 6px; letter-spacing:-.01em;}
+.oloxp .brickcard h3{font-family:var(--olo-font-family-heading,sans-serif); font-weight:500; font-size:19px; margin:0 0 6px; letter-spacing:-.01em;}
 .oloxp .brickcard p{font-size:12.5px; line-height:1.5; color:var(--dim); margin:0;}
 @media (prefers-reduced-motion: no-preference){
   .oloxp-live .brickcard{opacity:0; transform:translateX(var(--fx,-60px)) rotate(var(--fr,-2deg));
@@ -339,7 +339,7 @@
 .oloxp .slabs{display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:end;}
 @media(max-width:860px){ .oloxp .slabs{grid-template-columns:1fr;} }
 .oloxp .slab{background:var(--bg-2); border:1px solid var(--line); border-radius:14px; padding:34px 30px; position:relative;}
-.oloxp .slab .price{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-weight:500; font-size:54px; letter-spacing:-.03em; line-height:1; margin:14px 0 6px;}
+.oloxp .slab .price{font-family:var(--olo-font-family-heading,sans-serif); font-weight:500; font-size:54px; letter-spacing:-.03em; line-height:1; margin:14px 0 6px;}
 .oloxp .slab .price em{font-style:italic; color:var(--c);}
 .oloxp .slab .per{font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--faint); margin-bottom:22px;}
 .oloxp .slab ul{list-style:none; margin:0 0 28px; padding:0; display:flex; flex-direction:column; gap:10px;}
@@ -369,14 +369,14 @@
 .oloxp .pin{position:absolute; left:50%; top:50%; width:12px; height:12px; border-radius:50%; background:var(--c); transform:translate(-50%,-50%);}
 .oloxp .clocklbl{position:absolute; bottom:-52px; left:50%; transform:translateX(-50%); text-align:center; white-space:nowrap;
   font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.2em; color:var(--c);}
-.oloxp .clocklbl b{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-size:40px; font-weight:500; letter-spacing:0; color:var(--paper); display:block;}
+.oloxp .clocklbl b{font-family:var(--olo-font-family-heading,sans-serif); font-size:40px; font-weight:500; letter-spacing:0; color:var(--paper); display:block;}
 
 /* GIORNATA STICKY */
 .oloxp .ox-dayrail{height:380vh;}
 .oloxp .ox-dayview{position:sticky; top:0; height:100vh; overflow:hidden; display:flex; align-items:center;}
 .oloxp .day-grid{display:grid; grid-template-columns:.8fr 1.2fr; gap:5vw; width:100%; align-items:center;}
 @media(max-width:960px){ .oloxp .day-grid{grid-template-columns:1fr; gap:36px;} }
-.oloxp .daytime{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-weight:400; font-size:clamp(64px,8vw,130px); letter-spacing:-.03em; line-height:1;}
+.oloxp .daytime{font-family:var(--olo-font-family-heading,sans-serif); font-weight:400; font-size:clamp(64px,8vw,130px); letter-spacing:-.03em; line-height:1;}
 .oloxp .daytime em{font-style:italic; color:var(--c);}
 .oloxp .dayocc{margin-top:18px; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--faint);}
 .oloxp .dayocc b{color:var(--c); font-size:15px;}
@@ -384,7 +384,7 @@
 .oloxp .slot{display:flex; align-items:center; gap:16px; border:1px solid var(--line); border-radius:9px;
   background:var(--bg-2); padding:12px 18px; position:relative; overflow:hidden;}
 .oloxp .slot .hh{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.12em; color:var(--faint); width:52px; flex-shrink:0;}
-.oloxp .slot .what{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-size:17px; letter-spacing:-.01em;}
+.oloxp .slot .what{font-family:var(--olo-font-family-heading,sans-serif); font-size:17px; letter-spacing:-.01em;}
 .oloxp .slot .who{margin-left:auto; font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--faint); letter-spacing:.08em;}
 .oloxp .slot .stamp{position:absolute; right:14px; top:50%; transform:translateY(-50%) rotate(-8deg) scale(2.6); opacity:0;
   font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:700; letter-spacing:.22em; text-transform:uppercase;
@@ -406,7 +406,7 @@
 .oloxp .ticket .rip{border-top:1.5px dashed var(--line-2); margin:16px -24px 14px;}
 .oloxp .ticket .tk{font-family:'JetBrains Mono',monospace; font-size:9.5px; font-weight:700; letter-spacing:.22em;
   text-transform:uppercase; color:var(--c); margin-bottom:10px; display:block;}
-.oloxp .ticket h3{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-weight:500; font-size:22px; margin:0 0 8px; letter-spacing:-.015em;}
+.oloxp .ticket h3{font-family:var(--olo-font-family-heading,sans-serif); font-weight:500; font-size:22px; margin:0 0 8px; letter-spacing:-.015em;}
 .oloxp .ticket p{font-size:13px; line-height:1.55; color:var(--dim); margin:0;}
 .oloxp .ticket .code{font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:.3em; color:var(--faint);
   display:flex; justify-content:space-between; align-items:center;}
@@ -428,7 +428,7 @@
 /* ============================================================================
    PAGINA OLOLANG
    ============================================================================ */
-.oloxp .scramble{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-style:italic; color:var(--c); display:inline-block; min-width:6.2ch;}
+.oloxp .scramble{font-family:var(--olo-font-family-heading,sans-serif); font-style:italic; color:var(--c); display:inline-block; min-width:6.2ch;}
 .oloxp .console{background:var(--bg-2); border:1px solid var(--line); border-radius:12px; overflow:hidden;
   width:min(100%,520px); box-shadow:0 40px 90px -40px rgba(232,64,154,.3);}
 .oloxp .console .cbar{display:flex; align-items:center; gap:8px; padding:11px 16px; border-bottom:1px solid var(--line);
@@ -448,9 +448,9 @@
 .oloxp .fliprow{display:grid; grid-template-columns:1fr auto 1fr; gap:22px; align-items:center;
   border:1px solid var(--line); border-radius:10px; background:var(--bg-2); padding:18px 24px;}
 @media(max-width:760px){ .oloxp .fliprow{grid-template-columns:1fr; gap:8px; text-align:center;} }
-.oloxp .fliprow .src{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-size:clamp(17px,2vw,23px); letter-spacing:-.01em;}
+.oloxp .fliprow .src{font-family:var(--olo-font-family-heading,sans-serif); font-size:clamp(17px,2vw,23px); letter-spacing:-.01em;}
 .oloxp .fliprow .arrow{font-family:'JetBrains Mono',monospace; color:var(--c); font-weight:700;}
-.oloxp .fliprow .dst{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-style:italic; font-size:clamp(17px,2vw,23px); color:var(--c); text-align:right;}
+.oloxp .fliprow .dst{font-family:var(--olo-font-family-heading,sans-serif); font-style:italic; font-size:clamp(17px,2vw,23px); color:var(--c); text-align:right;}
 @media(max-width:760px){ .oloxp .fliprow .dst{text-align:center;} }
 .oloxp .fliprow .lab{display:block; font-family:'JetBrains Mono',monospace; font-size:9px; font-style:normal; letter-spacing:.22em;
   text-transform:uppercase; color:var(--faint); margin-bottom:5px;}
@@ -490,14 +490,14 @@
 .oloxp .term .ok{color:var(--tutor);} .oloxp .term .bad{color:var(--build);} .oloxp .term .cy{color:var(--c);}
 .oloxp .term .cursor{display:inline-block; width:8px; height:13px; background:var(--c); vertical-align:-2px; animation:oloxblink 1s steps(1) infinite;}
 @keyframes oloxblink{50%{opacity:0;}}
-.oloxp .bigcounter{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-weight:500; font-size:clamp(64px,9vw,150px); letter-spacing:-.04em; line-height:1; color:var(--paper);}
+.oloxp .bigcounter{font-family:var(--olo-font-family-heading,sans-serif); font-weight:500; font-size:clamp(64px,9vw,150px); letter-spacing:-.04em; line-height:1; color:var(--paper);}
 .oloxp .bigcounter em{font-style:italic; color:var(--c);}
 .oloxp .redgrid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px;}
 @media(max-width:860px){ .oloxp .redgrid{grid-template-columns:1fr;} }
 .oloxp .redcard{position:relative; background:var(--bg-2); border:1px solid var(--line); border-radius:12px; padding:28px; overflow:hidden;}
 .oloxp .redcard .kk{display:block; font-family:'JetBrains Mono',monospace; font-size:9.5px; font-weight:700;
   letter-spacing:.2em; text-transform:uppercase; color:var(--c); margin-bottom:14px;}
-.oloxp .redcard h3{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-weight:500; font-size:24px; margin:0 0 10px; letter-spacing:-.015em;}
+.oloxp .redcard h3{font-family:var(--olo-font-family-heading,sans-serif); font-weight:500; font-size:24px; margin:0 0 10px; letter-spacing:-.015em;}
 .oloxp .redcard p{font-size:13.5px; line-height:1.6; color:var(--dim); margin:0;}
 .oloxp .redcard p strong{color:var(--paper);}
 .oloxp .redcard .veil{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:12px;
@@ -511,7 +511,7 @@
 }
 @media (prefers-reduced-motion: reduce){ .oloxp .redcard .veil{display:none;} }
 .oloxp .zerozero{display:flex; align-items:baseline; gap:26px; flex-wrap:wrap;}
-.oloxp .zerozero .zz{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-weight:500; font-size:clamp(60px,8vw,120px); letter-spacing:-.04em; color:var(--c); line-height:1;}
+.oloxp .zerozero .zz{font-family:var(--olo-font-family-heading,sans-serif); font-weight:500; font-size:clamp(60px,8vw,120px); letter-spacing:-.04em; color:var(--c); line-height:1;}
 
 /* ============================================================================
    PAGINA OLOTOUR
@@ -531,7 +531,7 @@
 .oloxp .degbox{right:26px; bottom:22px; z-index:70; font-family:'JetBrains Mono',monospace;
   font-size:11px; letter-spacing:.2em; color:var(--tour); text-align:right; pointer-events:none; position:absolute;}
 .oloxp-live .degbox{position:fixed;}
-.oloxp .degbox b{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-size:34px; font-weight:500; letter-spacing:0; color:var(--paper); display:block;}
+.oloxp .degbox b{font-family:var(--olo-font-family-heading,sans-serif); font-size:34px; font-weight:500; letter-spacing:0; color:var(--paper); display:block;}
 .oloxp .compassbar{left:0; right:0; top:58px; z-index:70; overflow:hidden; pointer-events:none; position:absolute;
   font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:.5em; color:color-mix(in srgb, var(--tour) 65%, transparent);
   text-transform:uppercase; white-space:nowrap; padding:8px 0; border-bottom:1px solid color-mix(in srgb, var(--tour) 16%, transparent);}
@@ -548,7 +548,7 @@
 @keyframes oloxping{0%{box-shadow:0 0 0 0 color-mix(in srgb, var(--c, var(--tour)) 55%, transparent);}70%{box-shadow:0 0 0 16px color-mix(in srgb, var(--c, var(--tour)) 0%, transparent);}100%{box-shadow:0 0 0 0 color-mix(in srgb, var(--c, var(--tour)) 0%, transparent);}}
 .oloxp .rooms{display:flex; align-items:center; gap:0; flex-wrap:wrap;}
 .oloxp .room{flex:1 1 200px; background:var(--bg-2); border:1px solid var(--line); border-radius:12px; padding:24px 22px; position:relative; z-index:1;}
-.oloxp .room h3{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-weight:500; font-size:20px; margin:0 0 8px; letter-spacing:-.01em;}
+.oloxp .room h3{font-family:var(--olo-font-family-heading,sans-serif); font-weight:500; font-size:20px; margin:0 0 8px; letter-spacing:-.01em;}
 .oloxp .room p{font-size:12.5px; line-height:1.5; color:var(--dim); margin:0;}
 .oloxp .room .rn{font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:.24em; text-transform:uppercase; color:var(--c); display:block; margin-bottom:10px;}
 .oloxp .corridor{flex:0 0 54px; height:2px; background:repeating-linear-gradient(90deg, var(--c) 0 7px, transparent 7px 13px); position:relative;}
@@ -565,7 +565,7 @@
 @media(max-width:900px){ .oloxp .hs-grid{grid-template-columns:1fr;} }
 .oloxp .hs{border:1px solid var(--line); border-radius:12px; background:rgba(18,21,29,.82); backdrop-filter:blur(6px); padding:26px;}
 .oloxp .hs .dot{width:15px; height:15px; border-radius:50%; background:var(--c); margin-bottom:16px; animation:oloxping 2.4s ease-out infinite;}
-.oloxp .hs h3{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-weight:500; font-size:21px; margin:0 0 8px; letter-spacing:-.015em;}
+.oloxp .hs h3{font-family:var(--olo-font-family-heading,sans-serif); font-weight:500; font-size:21px; margin:0 0 8px; letter-spacing:-.015em;}
 .oloxp .hs h3 em{font-style:italic; color:var(--c);}
 .oloxp .hs p{font-size:13.5px; line-height:1.6; color:var(--dim); margin:0;}
 .oloxp .hs p strong{color:var(--paper);}
@@ -594,7 +594,7 @@
   display:flex; flex-direction:column; align-items:center; justify-content:center; transform:rotate(-6deg);
   font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700; letter-spacing:.2em; text-transform:uppercase;
   box-shadow:0 30px 70px -20px rgba(56,193,114,.5);}
-.oloxp .medal .inner b{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-size:64px; font-weight:500; letter-spacing:-.02em; line-height:1;}
+.oloxp .medal .inner b{font-family:var(--olo-font-family-heading,sans-serif); font-size:64px; font-weight:500; letter-spacing:-.02em; line-height:1;}
 .oloxp .medal .orbit{position:absolute; inset:-8px; border-radius:50%; animation:oloxorbit 18s linear infinite;}
 .oloxp .medal .orbit i{position:absolute; top:-5px; left:50%; width:10px; height:10px; border-radius:50%; background:var(--tutor);}
 @keyframes oloxorbit{to{transform:rotate(360deg);}}
@@ -609,7 +609,7 @@
   background:var(--bg-2); border:2px solid var(--c); color:var(--c); display:flex; align-items:center; justify-content:center;
   font-size:15px; font-weight:700; z-index:1; transition:all .4s;}
 .oloxp .lez .box{background:var(--bg-2); border:1px solid var(--line); border-radius:12px; padding:22px 26px; position:relative; overflow:hidden;}
-.oloxp .lez h3{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-weight:500; font-size:21px; margin:0 0 7px; letter-spacing:-.015em;}
+.oloxp .lez h3{font-family:var(--olo-font-family-heading,sans-serif); font-weight:500; font-size:21px; margin:0 0 7px; letter-spacing:-.015em;}
 .oloxp .lez p{font-size:13.5px; line-height:1.6; color:var(--dim); margin:0;}
 .oloxp .lez .xp{position:absolute; top:16px; right:18px; font-family:'JetBrains Mono',monospace; font-size:10px;
   font-weight:700; letter-spacing:.14em; color:var(--c);}
@@ -626,7 +626,7 @@
   .oloxp .lez.unlocked .node, .oloxp:not(.oloxp-live) .lez .node{color:oklch(from var(--c) clamp(.16, (.62 - l) * 1000, .98) 0 0);}
 }
 .oloxp .quiz{max-width:640px; margin:0 auto; background:var(--bg-2); border:1px solid var(--line); border-radius:14px; padding:34px;}
-.oloxp .quiz .q{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-size:24px; letter-spacing:-.015em; margin:0 0 22px;}
+.oloxp .quiz .q{font-family:var(--olo-font-family-heading,sans-serif); font-size:24px; letter-spacing:-.015em; margin:0 0 22px;}
 .oloxp .quiz .q em{font-style:italic; color:var(--c);}
 .oloxp .ans{display:flex; flex-direction:column; gap:10px;}
 .oloxp .ans button{text-align:left; font-family:'Inter',sans-serif; font-size:14.5px; color:var(--paper);
@@ -721,7 +721,7 @@ body:has(.oloxp-live .dfoot) .oloxp-live.oloxp-home .credits{display:none;}
   background:var(--bg-2); border:1px solid rgba(232,69,61,.5); border-radius:16px; padding:34px 36px;
   box-shadow:0 60px 120px -40px rgba(0,0,0,.9);}
 .oloxp-home .opcard .k{margin-bottom:18px;}
-.oloxp-home .opcard h3{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-weight:400; font-size:clamp(26px,3vw,36px); letter-spacing:-.02em; line-height:1.05; margin:0 0 14px;}
+.oloxp-home .opcard h3{font-family:var(--olo-font-family-heading,sans-serif); font-weight:400; font-size:clamp(26px,3vw,36px); letter-spacing:-.02em; line-height:1.05; margin:0 0 14px;}
 .oloxp-home .opcard h3 em{font-style:italic; color:var(--olo);}
 .oloxp-home .opcard p{font-size:14.5px; line-height:1.65; color:var(--dim); margin:0 0 14px; text-wrap:pretty;}
 .oloxp-home .opcard p strong{color:var(--paper);}
@@ -730,7 +730,7 @@ body:has(.oloxp-live .dfoot) .oloxp-live.oloxp-home .credits{display:none;}
 .oloxp-home .battles{display:flex; flex-direction:column; gap:9px; margin-top:20px;}
 .oloxp-home .battle{display:flex; align-items:center; gap:14px; flex-wrap:wrap; border:1px solid var(--panelline);
   border-radius:10px; background:var(--bg); padding:12px 16px;}
-.oloxp-home .battle .bq{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-size:15.5px; letter-spacing:-.01em; flex:1 1 180px;}
+.oloxp-home .battle .bq{font-family:var(--olo-font-family-heading,sans-serif); font-size:15.5px; letter-spacing:-.01em; flex:1 1 180px;}
 .oloxp-home .battle .bc{display:flex; gap:5px; flex-wrap:wrap;}
 .oloxp-home .battle .bc i{font-style:normal; font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:700;
   letter-spacing:.04em; padding:4px 10px; border-radius:100px; color:#0C0E13; background:var(--pc);}
@@ -745,10 +745,10 @@ body:has(.oloxp-live .dfoot) .oloxp-live.oloxp-home .credits{display:none;}
   display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:5vw; align-items:center;}
 .oloxp-home .panel .idx{position:absolute; top:20px; right:28px; font-family:'JetBrains Mono',monospace;
   font-size:11px; letter-spacing:.24em; color:var(--faint);}
-.oloxp-home .panel .bigno{position:absolute; bottom:-6vh; left:2vw; font-family:var(--olo-font-family-heading,'Fraunces',serif); font-weight:700;
+.oloxp-home .panel .bigno{position:absolute; bottom:-6vh; left:2vw; font-family:var(--olo-font-family-heading,sans-serif); font-weight:700;
   font-size:36vh; line-height:1; color:transparent; -webkit-text-stroke:1px rgba(250,247,242,.07); pointer-events:none; user-select:none;}
 .oloxp-home .k{margin-bottom:26px;}
-.oloxp-home .panel h2{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-weight:400; font-size:clamp(40px,4.6vw,72px);
+.oloxp-home .panel h2{font-family:var(--olo-font-family-heading,sans-serif); font-weight:400; font-size:clamp(40px,4.6vw,72px);
   line-height:.98; letter-spacing:-.03em; margin:0 0 22px; text-wrap:balance;}
 .oloxp-home .panel h2 em{font-style:italic; color:var(--c,var(--olo));}
 .oloxp-home .panel .sub{font-size:16px; line-height:1.6; color:var(--dim); max-width:46ch; margin:0 0 30px; text-wrap:pretty;}
@@ -770,7 +770,7 @@ body:has(.oloxp-live .dfoot) .oloxp-live.oloxp-home .credits{display:none;}
   .oloxp-home .panel.intro h1{font-size:clamp(40px,7vw,90px);}
   .oloxp-home .panel.intro .sub{margin-bottom:20px;}
 }
-.oloxp-home .panel.intro h1{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-weight:400; font-size:clamp(56px,9vw,150px);
+.oloxp-home .panel.intro h1{font-family:var(--olo-font-family-heading,sans-serif); font-weight:400; font-size:clamp(56px,9vw,150px);
   line-height:.92; letter-spacing:-.04em; margin:0 0 30px; max-width:12ch;}
 .oloxp-home .panel.intro h1 em{font-style:italic; color:var(--olo);}
 .oloxp-home .panel.intro h1 .strike{position:relative; white-space:nowrap;}
@@ -821,7 +821,7 @@ body:has(.oloxp-live .dfoot) .oloxp-live.oloxp-home .credits{display:none;}
 .oloxp-home .imp.gone{animation:none; opacity:0; transform:scale(.5) rotate(10deg); transition:all .25s; pointer-events:none;}
 .oloxp-home .arena .final{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
   background:rgba(12,14,19,.82); font-family:'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:.18em; text-align:center;}
-.oloxp-home .arena .final b{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-size:30px; font-weight:500; letter-spacing:-.01em; text-transform:none; color:var(--booking);}
+.oloxp-home .arena .final b{font-family:var(--olo-font-family-heading,sans-serif); font-size:30px; font-weight:500; letter-spacing:-.01em; text-transform:none; color:var(--booking);}
 .oloxp-home .arena .final span{font-size:10px; color:var(--dim);}
 .oloxp-home .cal .foot{padding:12px 18px; border-top:1px solid var(--panelline); display:flex; justify-content:space-between;
   font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.12em; color:var(--dim);}
@@ -832,11 +832,11 @@ body:has(.oloxp-live .dfoot) .oloxp-live.oloxp-home .credits{display:none;}
   letter-spacing:.14em; text-transform:uppercase; box-shadow:0 18px 40px -14px rgba(61,139,255,.5);}
 .oloxp-home .stub::before{content:""; position:absolute; left:-7px; top:50%; width:14px; height:14px; border-radius:50%;
   background:var(--bg); transform:translateY(-50%);}
-.oloxp-home .stub b{display:block; font-family:var(--olo-font-family-heading,'Fraunces',serif); font-size:22px; font-weight:600; letter-spacing:-.01em; text-transform:none; margin-top:3px;}
+.oloxp-home .stub b{display:block; font-family:var(--olo-font-family-heading,sans-serif); font-size:22px; font-weight:600; letter-spacing:-.01em; text-transform:none; margin-top:3px;}
 
 /* SCENA LANG — quiz lingue */
 .oloxp-home .langbox{width:100%; text-align:center; position:relative;}
-.oloxp-home .hello{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-weight:400; font-style:italic; font-size:clamp(48px,5.4vw,84px);
+.oloxp-home .hello{font-family:var(--olo-font-family-heading,sans-serif); font-weight:400; font-style:italic; font-size:clamp(48px,5.4vw,84px);
   letter-spacing:-.02em; color:var(--paper); min-height:1.2em; line-height:1.1;}
 .oloxp-home .hello .cur{color:var(--lang); border-bottom:3px solid var(--lang); padding-bottom:.04em;}
 .oloxp-home .hello .cur.flash{animation:oloxhelloin .35s cubic-bezier(.2,1.4,.4,1);}
@@ -896,7 +896,7 @@ body:has(.oloxp-live .dfoot) .oloxp-live.oloxp-home .credits{display:none;}
 .oloxp-home .rovl{position:absolute; inset:0; border-radius:50%; background:rgba(12,14,19,.8); z-index:3;
   display:flex; flex-direction:column; gap:10px; align-items:center; justify-content:center; text-align:center;
   font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--dim); padding:10%;}
-.oloxp-home .rovl b{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-size:24px; font-weight:500; letter-spacing:-.01em; text-transform:none; color:var(--secur);}
+.oloxp-home .rovl b{font-family:var(--olo-font-family-heading,sans-serif); font-size:24px; font-weight:500; letter-spacing:-.01em; text-transform:none; color:var(--secur);}
 
 /* SCENA TOUR — oblò con paesaggio */
 .oloxp-home .porthole{width:min(50vh,380px); aspect-ratio:1; border-radius:50%; overflow:hidden; position:relative;
@@ -925,7 +925,7 @@ body:has(.oloxp-live .dfoot) .oloxp-live.oloxp-home .credits{display:none;}
   text-align:center; box-shadow:0 30px 70px -20px rgba(0,0,0,.9);}
 .oloxp-home .tg-card .tg-k{font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:700; letter-spacing:.22em;
   text-transform:uppercase; color:var(--tour); display:block; margin-bottom:10px;}
-.oloxp-home .tg-card .tg-r{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-style:italic; font-size:16.5px; line-height:1.45; color:var(--paper); text-wrap:pretty;}
+.oloxp-home .tg-card .tg-r{font-family:var(--olo-font-family-heading,sans-serif); font-style:italic; font-size:16.5px; line-height:1.45; color:var(--paper); text-wrap:pretty;}
 .oloxp-home .tg-close{position:absolute; top:8px; right:12px; background:none; border:none; color:var(--faint); cursor:pointer; font-size:14px;}
 .oloxp-home .tg-close:hover{color:var(--paper);}
 .oloxp-home .tg-digits{display:flex; gap:10px; justify-content:center; margin:12px 0 14px;}
@@ -940,7 +940,7 @@ body:has(.oloxp-live .dfoot) .oloxp-live.oloxp-home .credits{display:none;}
 .oloxp-home .tg-win{position:absolute; inset:0; z-index:8; border-radius:50%; background:rgba(12,14,19,.85);
   display:flex; flex-direction:column; gap:10px; align-items:center; justify-content:center; text-align:center;
   font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--dim);}
-.oloxp-home .tg-win b{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-size:26px; font-weight:500; letter-spacing:-.01em; text-transform:none; color:var(--tour);}
+.oloxp-home .tg-win b{font-family:var(--olo-font-family-heading,sans-serif); font-size:26px; font-weight:500; letter-spacing:-.01em; text-transform:none; color:var(--tour);}
 
 /* SCENA TUTOR — percorso + quiz drag */
 .oloxp-home .course{width:min(100%,500px);}
@@ -954,9 +954,9 @@ body:has(.oloxp-live .dfoot) .oloxp-live.oloxp-home .credits{display:none;}
   display:flex; flex-direction:column; align-items:center; justify-content:center; transform:rotate(8deg);
   font-family:'JetBrains Mono',monospace; font-size:8.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
   box-shadow:0 16px 36px -12px rgba(56,193,114,.5);}
-.oloxp-home .badge b{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-size:26px; letter-spacing:0;}
+.oloxp-home .badge b{font-family:var(--olo-font-family-heading,sans-serif); font-size:26px; letter-spacing:0;}
 .oloxp-home .tquiz{display:flex; flex-direction:column; gap:18px;}
-.oloxp-home .tq-q{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-size:clamp(18px,1.8vw,24px); line-height:1.5; letter-spacing:-.01em;}
+.oloxp-home .tq-q{font-family:var(--olo-font-family-heading,sans-serif); font-size:clamp(18px,1.8vw,24px); line-height:1.5; letter-spacing:-.01em;}
 .oloxp-home .tq-slot{display:inline-block; min-width:150px; text-align:center; padding:4px 14px; border-radius:100px;
   border:2px dashed rgba(56,193,114,.6); color:var(--tutor); font-family:'JetBrains Mono',monospace;
   font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; vertical-align:middle; transition:all .2s;}
@@ -990,8 +990,8 @@ body:has(.oloxp-live .dfoot) .oloxp-live.oloxp-home .credits{display:none;}
   font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:.24em; text-transform:uppercase; color:var(--faint);}
 .oloxp-home .blinkdot{width:8px; height:8px; border-radius:50%; background:var(--olo); animation:oloxbl 1.2s steps(1) infinite;}
 @keyframes oloxbl{50%{opacity:.15;}}
-.oloxp-home .madlib{font-family:var(--olo-font-family-heading,'Fraunces',serif); font-weight:400; font-size:clamp(19px,1.7vw,26px); line-height:2.05; letter-spacing:-.01em;}
-.oloxp-home .madlib input{font-family:var(--olo-font-family-heading,'Fraunces',serif) !important; font-style:italic !important; font-size:inherit !important;
+.oloxp-home .madlib{font-family:var(--olo-font-family-heading,sans-serif); font-weight:400; font-size:clamp(19px,1.7vw,26px); line-height:2.05; letter-spacing:-.01em;}
+.oloxp-home .madlib input{font-family:var(--olo-font-family-heading,sans-serif) !important; font-style:italic !important; font-size:inherit !important;
   color:var(--olo) !important; line-height:normal !important;
   background:transparent !important; border:none !important; border-bottom:2px dashed rgba(232,69,61,.55) !important;
   outline:none; box-shadow:none !important; border-radius:0 !important; height:auto !important;

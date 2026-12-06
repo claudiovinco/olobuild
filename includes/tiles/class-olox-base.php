@@ -3,8 +3,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 /**
  * Base condivisa della famiglia OLOX (replica pixel-perfect olotheme.com).
- * Enqueue degli asset comuni (olox.css + olox.js + Google Fonts Fraunces/Inter/
- * JetBrains Mono) e helper di render condivisi (wrapper .oloxp, rich text
+ * Enqueue degli asset comuni (olox.css + olox.js + Inter/JetBrains Mono dal sito,
+ * Olobuild_Font_Host) e helper di render condivisi (wrapper .oloxp, rich text
  * limitato per i titoli con <em>, colore prodotto).
  */
 abstract class Olobuild_Olox_Base_Tile extends Olobuild_Tile_Base {
@@ -24,13 +24,17 @@ abstract class Olobuild_Olox_Base_Tile extends Olobuild_Tile_Base {
 
     /** Enqueue asset condivisi della famiglia (idempotente per handle). */
     protected function olox_assets() {
-        wp_enqueue_style(
-            'olox-fonts',
-            'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap',
-            [],
-            null // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google Fonts URL versionato dal provider.
-        );
+        // I caratteri dal sito stesso (Olobuild_Font_Host, uploads/olo-fonts), non da Google: nessuna richiesta del
+        // visitatore a fonts.googleapis.com. Il Fraunces non si carica più (1.4.1526): i titoli usano il carattere dei
+        // titoli del tema (--olo-font-family-heading), e l'utente vuole caratteri senza grazie.
         wp_enqueue_style( 'olox-css', OLOBUILD_URL . 'assets/css/olox.css', [], OLOBUILD_VERSION );
+        static $caratteri = null;
+        if ( null === $caratteri ) {
+            $caratteri = class_exists( 'Olobuild_Font_Host' ) ? Olobuild_Font_Host::get_font_face_css( [ 'Inter', 'JetBrains Mono' ], '400;500;600;700' ) : '';
+            if ( '' !== $caratteri ) {
+                wp_add_inline_style( 'olox-css', $caratteri );
+            }
+        }
         wp_enqueue_script( 'olox-js', OLOBUILD_URL . 'assets/js/olox.js', [], OLOBUILD_VERSION, true );
     }
 
