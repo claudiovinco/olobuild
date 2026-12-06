@@ -2018,6 +2018,10 @@ trait Olobuild_Renderer_Page_Trait {
                   setTimeout(correggi, liscio ? 1500 : 120);
                 }); });
               }
+              /* Per i link che fermano il clic da soli (le ancore nel pannello del Megamenu sul telefono,
+                 6 dic 2026): con scrollIntoView arrivavano prima che le tile sopra crescessero e si
+                 fermavano sezioni prima. */
+              window.oloVaiA = function(target, liscio){ if(target) vaiA(target, liscio !== false); };
               function bersaglioDi(hash){
                 if(!hash) return null;
                 if(hash === '#') return null;

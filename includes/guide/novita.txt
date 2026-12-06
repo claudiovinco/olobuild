@@ -3,6 +3,9 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1526 - 2026-12-06 (Menu del telefono: le ancore arrivano alla sezione giusta)
+- Megamenu sul telefono: le voci che portano a una sezione della stessa pagina (#funzioni, #prezzi…) si fermavano molto prima, anche migliaia di pixel, perché le parti della pagina caricate mentre si scorre crescevano dopo il calcolo. Ora prima compaiono e poi la pagina scorre, tenendo conto della testata fissa, come già succedeva con gli altri link.
+
 ## v1.4.1525 - 2026-12-06 (Condizioni nell'editor e correzioni trovate provando i comandi nuovi)
 - Avanzate › Visibilità condizionale: ora ci sono i comandi per tutte le condizioni che OLObuild sa valutare (giorno della settimana, fascia oraria, mesi, provenienza, browser, carrello, campi del contenuto, comprese le date dei campi), con una seconda condizione, «Tutte e due» o «Almeno una», e «Al contrario: nascondi quando è vera». Prima si potevano usare solo scrivendole nei temi. Valgono per gli elementi, non per sezioni e colonne.
 - Portfolio con «Origine dati: Manuale»: l'elenco dei progetti era sparito dalla 1.4.1524 (era finito dentro la sezione «Filtro per data», che con l'origine manuale si nasconde). Torna al suo posto.

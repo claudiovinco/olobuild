@@ -4518,7 +4518,12 @@ class Olobuild_MegaMenu_Tile extends Olobuild_Tile_Base {
                             e.preventDefault();
                             closeMobile();
                             if (history.pushState) history.pushState(null, "", u.hash);
-                            setTimeout(function() { dest.scrollIntoView({ behavior: "smooth", block: "start" }); }, 30);
+                            /* Con tile pigre nella pagina scorre oloVaiA (le idrata prima e tiene conto della
+                               testata fissa): scrollIntoView si fermava sezioni prima del bersaglio. */
+                            setTimeout(function() {
+                                if (typeof window.oloVaiA === "function") { window.oloVaiA(dest, true); }
+                                else { dest.scrollIntoView({ behavior: "smooth", block: "start" }); }
+                            }, 30);
                             return;
                         }
                     }
