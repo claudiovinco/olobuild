@@ -42,9 +42,9 @@
         <b id="cookie-confirm-title">{{ t('Accendere il banner sul sito pubblico?') }}</b>
         <ul id="cookie-confirm-list">
           <li>{{ t('Il banner compare a ogni visitatore che non ha ancora scelto.') }}</li>
-          <li v-if="runtime.auto_block">{{ t('Gli script noti di analytics e marketing (Google Analytics, Meta Pixel, Hotjar…) non partono finché il visitatore non accetta.') }}</li>
-          <li v-if="runtime.block_iframes">{{ t('Video YouTube e Vimeo, mappe Google e contenuti incorporati di Facebook e Instagram restano bloccati finché il visitatore non accetta.') }}</li>
-          <li>{{ t('Testi in uso:') }} {{ runtime.banner_title ? '«' + runtime.banner_title + '» ' : '' }}{{ runtime.banner_message }}</li>
+          <li v-if="form.auto_block">{{ t('Gli script noti di analytics e marketing (Google Analytics, Meta Pixel, Hotjar…) non partono finché il visitatore non accetta.') }}</li>
+          <li v-if="form.block_iframes">{{ t('Video YouTube e Vimeo, mappe Google e contenuti incorporati di Facebook e Instagram restano bloccati finché il visitatore non accetta.') }}</li>
+          <li>{{ t('Testi in uso:') }} {{ testi.banner_title ? '«' + testi.banner_title + '» ' : '' }}{{ testi.banner_message }}</li>
           <li>{{ t('Vale dopo «Salva impostazioni».') }}</li>
         </ul>
         <div class="cookie-confirm-actions">
@@ -54,33 +54,56 @@
       </div>
       <div class="cfg-row">
         <div class="label-col">
-          <label>{{ t('Modalità') }}</label>
-          <InfoTip :titolo="t('Modalità')" :testo="t('Opt-in è richiesto in UE. Opt-out solo dove ammesso.')" />
+          <label>{{ t('Blocca script fino al consenso') }}</label>
+          <InfoTip :titolo="t('Blocca script fino al consenso')" :testo="t('Gli script noti di statistiche e marketing (Google Analytics, Meta Pixel, Hotjar…) non partono finché il visitatore non accetta la loro categoria o il loro servizio.')" />
         </div>
         <div class="control-col">
-          <div class="cfg-segment">
-            <button :class="{ 'is-on': form.mode === 'optin' }"     :disabled="!loaded" @click="set('mode', 'optin')">{{ t('Opt-in (GDPR)') }}</button>
-            <button :class="{ 'is-on': form.mode === 'optout' }"    :disabled="!loaded" @click="set('mode', 'optout')">{{ t('Opt-out') }}</button>
-            <button :class="{ 'is-on': form.mode === 'notify' }"    :disabled="!loaded" @click="set('mode', 'notify')">{{ t('Solo notifica') }}</button>
-          </div>
+          <button class="cfg-switch" :class="{ 'is-on': form.auto_block }" :disabled="!loaded" @click="set('auto_block', !form.auto_block)" role="switch" :aria-checked="form.auto_block ? 'true' : 'false'" :aria-label="t('Blocca script fino al consenso')"></button>
         </div>
       </div>
       <div class="cfg-row">
         <div class="label-col">
-          <label>{{ t('Blocca script fino al consenso') }}</label>
-          <InfoTip :titolo="t('Blocca script fino al consenso')" :testo="t('Google Analytics, Meta Pixel, ecc. non partono finché l\'utente non accetta.')" />
+          <label>{{ t('Blocca video e mappe fino al consenso') }}</label>
+          <InfoTip :titolo="t('Blocca video e mappe fino al consenso')" :testo="t('Video di YouTube e Vimeo, mappe e contenuti incorporati dei servizi esterni mostrano un riquadro «Accetta e carica» finché il visitatore non accetta il loro servizio.')" />
         </div>
         <div class="control-col">
-          <button class="cfg-switch" :class="{ 'is-on': form.block_scripts }" :disabled="!loaded" @click="set('block_scripts', !form.block_scripts)" role="switch"></button>
+          <button class="cfg-switch" :class="{ 'is-on': form.block_iframes }" :disabled="!loaded" @click="set('block_iframes', !form.block_iframes)" role="switch" :aria-checked="form.block_iframes ? 'true' : 'false'" :aria-label="t('Blocca video e mappe fino al consenso')"></button>
+        </div>
+      </div>
+      <div class="cfg-row">
+        <div class="label-col">
+          <label>{{ t('Google Consent Mode v2') }}</label>
+          <InfoTip :titolo="t('Google Consent Mode v2')" :testo="t('Dice a Google Analytics, Google Ads e Tag Manager cosa ha accettato il visitatore: parte tutto «negato» e cambia con la sua scelta. Serve se usi i servizi di Google.')" />
+        </div>
+        <div class="control-col">
+          <button class="cfg-switch" :class="{ 'is-on': form.gcm_enabled }" :disabled="!loaded" @click="set('gcm_enabled', !form.gcm_enabled)" role="switch" :aria-checked="form.gcm_enabled ? 'true' : 'false'" :aria-label="t('Google Consent Mode v2')"></button>
+        </div>
+      </div>
+      <div class="cfg-row">
+        <div class="label-col">
+          <label>{{ t('Durata del consenso') }}</label>
+          <InfoTip :titolo="t('Durata del consenso')" :testo="t('Per quanti giorni il browser ricorda la scelta del visitatore.')" />
+        </div>
+        <div class="control-col">
+          <CfgNumber :model-value="form.consent_duration" :min="1" :max="730" :suffix="t('giorni')" :disabled="!loaded" @update:model-value="set('consent_duration', $event)" />
+        </div>
+      </div>
+      <div class="cfg-row">
+        <div class="label-col">
+          <label>{{ t('Chiedi di nuovo dopo') }}</label>
+          <InfoTip :titolo="t('Chiedi di nuovo dopo')" :testo="t('Passati tanti mesi dalla scelta, il banner ricompare al visitatore. 0 = mai, fino alla fine della durata del consenso.')" />
+        </div>
+        <div class="control-col">
+          <CfgNumber :model-value="Math.round((form.reshow_days || 0) / 30)" :min="0" :max="36" :suffix="t('mesi')" :disabled="!loaded" @update:model-value="set('reshow_days', ($event || 0) * 30)" />
         </div>
       </div>
       <div class="cfg-row no-divider">
         <div class="label-col">
-          <label>{{ t('Re-richiedi consenso dopo') }}</label>
-          <InfoTip :titolo="t('Re-richiedi consenso dopo')" :testo="t('Mesi dopo i quali il banner ricompare.')" />
+          <label>{{ t('Chiedi di nuovo a tutti') }}</label>
+          <InfoTip :titolo="t('Chiedi di nuovo a tutti')" :testo="t('Da usare quando cambi l\'informativa o aggiungi un servizio: dopo «Salva impostazioni» il banner ricompare a ogni visitatore, anche a chi aveva già scelto.')" />
         </div>
         <div class="control-col">
-          <CfgNumber :model-value="form.reshow_months" :min="1" :max="36" :suffix="t('mesi')" :disabled="!loaded" @update:model-value="set('reshow_months', $event)" />
+          <button type="button" class="cfg-btn cfg-btn-secondary" :disabled="!loaded || versioneAlzata" @click="chiediDiNuovo">{{ versioneAlzata ? t('Fatto: vale dopo il salvataggio') : t('Chiedi di nuovo') }}</button>
         </div>
       </div>
     </div>
@@ -107,6 +130,58 @@
           </svg>
           <span>{{ t(d.label) }}</span>
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aspetto del banner -->
+  <div class="cfg-card">
+    <div class="cfg-card-head">
+      <div class="head-ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 1 0 0 20c1 0 1.5-.8 1.5-1.6 0-.5-.2-.8-.5-1.1-.3-.3-.5-.7-.5-1.1 0-.9.7-1.6 1.6-1.6H16a6 6 0 0 0 6-6c0-4.9-4.5-8.6-10-8.6z"/></svg>
+      </div>
+      <div>
+        <h3>{{ t('Aspetto del banner') }} <InfoTip :titolo="t('Aspetto del banner')" :testo="t('Colori, angoli e pulsanti del banner e della finestra delle preferenze.')" /></h3>
+      </div>
+    </div>
+    <div class="cfg-card-body tight">
+      <div class="cfg-row">
+        <div class="label-col"><label>{{ t('Colori') }}</label></div>
+        <div class="control-col">
+          <div class="cc-colori">
+            <label v-for="c in COLORI" :key="c.k" class="cc-colore">
+              <input type="color" :value="form[c.k] || c.base" :disabled="!loaded" @input="set(c.k, $event.target.value)" :aria-label="t(c.label)" />
+              <span>{{ t(c.label) }}</span>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="cfg-row">
+        <div class="label-col"><label>{{ t('Raggio') }}</label></div>
+        <div class="control-col">
+          <CfgNumber :model-value="form.border_radius" :min="0" :max="30" suffix="px" :disabled="!loaded" @update:model-value="set('border_radius', $event)" />
+        </div>
+      </div>
+      <div class="cfg-row">
+        <div class="label-col">
+          <label>{{ t('Sfondo scuro dietro') }}</label>
+          <InfoTip :titolo="t('Sfondo scuro dietro')" :testo="t('Scurisce la pagina finché il visitatore non sceglie.')" />
+        </div>
+        <div class="control-col">
+          <button class="cfg-switch" :class="{ 'is-on': form.overlay }" :disabled="!loaded" @click="set('overlay', !form.overlay)" role="switch" :aria-checked="form.overlay ? 'true' : 'false'" :aria-label="t('Sfondo scuro dietro')"></button>
+        </div>
+      </div>
+      <div class="cfg-row">
+        <div class="label-col"><label>{{ t('Pulsante «Rifiuta tutti»') }}</label></div>
+        <div class="control-col">
+          <button class="cfg-switch" :class="{ 'is-on': form.show_reject_all }" :disabled="!loaded" @click="set('show_reject_all', !form.show_reject_all)" role="switch" :aria-checked="form.show_reject_all ? 'true' : 'false'" :aria-label="t('Pulsante «Rifiuta tutti»')"></button>
+        </div>
+      </div>
+      <div class="cfg-row no-divider">
+        <div class="label-col"><label>{{ t('Pulsante «Personalizza»') }}</label></div>
+        <div class="control-col">
+          <button class="cfg-switch" :class="{ 'is-on': form.show_preferences }" :disabled="!loaded" @click="set('show_preferences', !form.show_preferences)" role="switch" :aria-checked="form.show_preferences ? 'true' : 'false'" :aria-label="t('Pulsante «Personalizza»')"></button>
+        </div>
       </div>
     </div>
   </div>
@@ -149,6 +224,10 @@
         <CfgSelect class="srv-cat-sel" size="sm" :model-value="nuovo.categoria" :options="opzioniCategoria" :disabled="!loaded" @update:model-value="nuovo.categoria = $event" />
         <button type="button" class="cfg-btn cfg-btn-secondary" :disabled="!loaded || !nuovo.nome.trim()" @click="aggiungiServizio">{{ t('Aggiungi servizio') }}</button>
       </div>
+      <div class="srv-script">
+        <span>{{ t('Google Analytics, Tag Manager, Meta Pixel, Clarity, Hotjar e i tuoi script si inseriscono in Tracking & Analytics: partono solo col consenso del visitatore.') }}</span>
+        <a class="cfg-btn cfg-btn-secondary" href="admin.php?page=olobuilder-settings&amp;tab=analytics">{{ t('Apri Tracking & Analytics') }}</a>
+      </div>
     </div>
   </div>
 
@@ -181,6 +260,45 @@
           <div v-else class="cfg-input"><input :id="'cc-' + campo.k" type="text" :value="testo(campo.k)" :placeholder="segnaposto(campo.k)" :disabled="!loaded" @input="setTesto(campo.k, $event.target.value)" /></div>
         </div>
       </div>
+      <div class="cfg-row">
+        <div class="label-col">
+          <label for="cc-privacy-url">{{ t('Pagina dell\'informativa privacy') }}</label>
+          <InfoTip :titolo="t('Pagina dell\'informativa privacy')" :testo="t('L\'indirizzo della pagina: il banner mostra il link col testo scritto sopra.')" />
+        </div>
+        <div class="control-col"><div class="cfg-input"><input id="cc-privacy-url" type="url" :value="form.privacy_url" placeholder="https://" :disabled="!loaded" @input="set('privacy_url', $event.target.value)" /></div></div>
+      </div>
+      <div class="cfg-row no-divider">
+        <div class="label-col"><label for="cc-policy-url">{{ t('Pagina della cookie policy') }}</label></div>
+        <div class="control-col"><div class="cfg-input"><input id="cc-policy-url" type="url" :value="form.cookie_policy_url" placeholder="https://" :disabled="!loaded" @input="set('cookie_policy_url', $event.target.value)" /></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabella dei cookie -->
+  <div class="cfg-card">
+    <div class="cfg-card-head">
+      <div class="head-ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>
+      </div>
+      <div>
+        <h3>{{ t('Tabella dei cookie') }} <InfoTip :titolo="t('Tabella dei cookie')" :testo="t('I cookie che il sito usa, mostrati al visitatore in fondo alla finestra delle preferenze («Dettaglio cookie utilizzati»).')" /></h3>
+      </div>
+    </div>
+    <div class="cfg-card-body" style="padding: 0;">
+      <div v-if="!tabella.length" class="srv-vuoto cc-tab-vuota">{{ t('Nessun cookie in tabella') }}</div>
+      <div v-for="(r, i) in tabella" :key="i" class="cc-tab-riga">
+        <div class="cfg-input"><input type="text" :value="r.name" :placeholder="t('Nome')" :aria-label="t('Nome')" :disabled="!loaded" @input="setRiga(r, 'name', $event.target.value)" /></div>
+        <div class="cfg-input"><input type="text" :value="r.provider" :placeholder="t('Fornitore')" :aria-label="t('Fornitore')" :disabled="!loaded" @input="setRiga(r, 'provider', $event.target.value)" /></div>
+        <div class="cfg-input"><input type="text" :value="r.purpose" :placeholder="t('Scopo')" :aria-label="t('Scopo')" :disabled="!loaded" @input="setRiga(r, 'purpose', $event.target.value)" /></div>
+        <div class="cfg-input"><input type="text" :value="r.expiry" :placeholder="t('Scadenza')" :aria-label="t('Scadenza')" :disabled="!loaded" @input="setRiga(r, 'expiry', $event.target.value)" /></div>
+        <CfgSelect size="sm" :model-value="r.category || 'necessary'" :options="opzioniCategoria" :disabled="!loaded" @update:model-value="setRiga(r, 'category', $event)" />
+        <button type="button" class="cfg-btn cfg-btn-secondary srv-togli" :disabled="!loaded" :aria-label="t('Togli')" @click="togliRiga(i)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
+        </button>
+      </div>
+      <div class="cc-tab-azioni">
+        <button type="button" class="cfg-btn cfg-btn-secondary" :disabled="!loaded" @click="aggiungiRiga">{{ t('Aggiungi cookie') }}</button>
+      </div>
     </div>
   </div>
 </template>
@@ -206,14 +324,61 @@ const loadError = ref('');
 
 // Valori della prima apertura: ogni lettura riparte da qui (vedi loadSettings).
 const copia = (v) => JSON.parse(JSON.stringify(v));
+// Le chiavi del banner (Olobuild_Cookie_Consent::get_options()), coi suoi stessi valori iniziali: la scheda
+// mostra e salva solo ciò che il banner legge davvero.
 const INIZIALE_FORM = {
   // Spento come il default del runtime: un sito mai salvato NON ha il banner.
   enabled: false,
-  mode: 'optin',
-  block_scripts: true,
-  reshow_months: 6,
+  auto_block: true,
+  block_iframes: true,
+  gcm_enabled: false,
+  consent_duration: 365,
+  reshow_days: 0,
+  banner_version: 1,
   disposizione: 'striscia-basso',
+  bg_color: '#ffffff',
+  text_color: '#1f2937',
+  btn_primary_bg: '#2563eb',
+  btn_primary_text: '#ffffff',
+  btn_secondary_bg: '#e5e7eb',
+  btn_secondary_text: '#374151',
+  border_radius: 12,
+  overlay: true,
+  show_reject_all: true,
+  show_preferences: true,
+  privacy_url: '',
+  cookie_policy_url: '',
 };
+const BOOLEANI = ['enabled', 'auto_block', 'block_iframes', 'gcm_enabled', 'overlay', 'show_reject_all', 'show_preferences'];
+const COLORI = [
+  { k: 'bg_color', label: 'Sfondo', base: '#ffffff' },
+  { k: 'text_color', label: 'Testo', base: '#1f2937' },
+  { k: 'btn_primary_bg', label: 'Pulsante principale', base: '#2563eb' },
+  { k: 'btn_primary_text', label: 'Testo del pulsante principale', base: '#ffffff' },
+  { k: 'btn_secondary_bg', label: 'Altri pulsanti', base: '#e5e7eb' },
+  { k: 'btn_secondary_text', label: 'Testo degli altri pulsanti', base: '#374151' },
+];
+// «Chiedi di nuovo a tutti»: alza banner_version una volta per salvataggio.
+const versioneAlzata = ref(false);
+function chiediDiNuovo() {
+  set('banner_version', (parseInt(form.value.banner_version, 10) || 1) + 1);
+  versioneAlzata.value = true;
+}
+// Tabella dei cookie (cookie_table): righe nome, fornitore, scopo, scadenza, categoria.
+const tabella = ref([]);
+function setRiga(r, k, v) {
+  if (r[k] === v) return;
+  r[k] = v;
+  setDirty(true);
+}
+function aggiungiRiga() {
+  tabella.value.push({ name: '', provider: '', purpose: '', expiry: '', category: 'necessary' });
+  setDirty(true);
+}
+function togliRiga(i) {
+  tabella.value.splice(i, 1);
+  setDirty(true);
+}
 const form = ref(copia(INIZIALE_FORM));
 
 // Le 8 disposizioni del banner (Olobuild_Cookie_Consent::DISPOSIZIONI), con il rettangolo del disegnino
@@ -296,10 +461,7 @@ function segnaposto(k) {
   return activeLang.value && activeLang.value !== principale.value ? (testi.value[k] || '') : '';
 }
 
-// Cosa fa DAVVERO il sito col banner acceso (chiavi del runtime lette dal GET):
-// la conferma d'accensione lo elenca da qui, non dai controlli della scheda.
-const INIZIALE_RUNTIME = { auto_block: true, block_iframes: true, banner_title: '', banner_message: '' };
-const runtime = ref(copia(INIZIALE_RUNTIME));
+
 const confirmOn = ref(false);
 const switchEl = ref(null);
 const confirmBtn = ref(null);
@@ -364,18 +526,16 @@ async function loadSettings() {
     servizi.value = [];
     testi.value = {};
     testiLingue.value = {};
-    runtime.value = copia(INIZIALE_RUNTIME);
+    tabella.value = [];
+    versioneAlzata.value = false;
     confirmOn.value = false;
     if (data) {
-      // Il GET dà lo stato del runtime, booleani già giudicati come li giudica il sito.
-      if (data.enabled !== undefined) form.value.enabled = !!data.enabled;
-      if (data.auto_block !== undefined) runtime.value.auto_block = !!data.auto_block;
-      if (data.block_iframes !== undefined) runtime.value.block_iframes = !!data.block_iframes;
-      if (typeof data.banner_title === 'string') runtime.value.banner_title = data.banner_title;
-      if (typeof data.banner_message === 'string') runtime.value.banner_message = data.banner_message;
-      if (data.mode) form.value.mode = data.mode;
-      if (typeof data.block_scripts === 'boolean') form.value.block_scripts = data.block_scripts;
-      if (data.reshow_months) form.value.reshow_months = data.reshow_months;
+      // Il GET dà le opzioni del banner come le usa il sito (default + salvato).
+      Object.keys(INIZIALE_FORM).forEach((k) => {
+        if (data[k] === undefined || data[k] === null) return;
+        form.value[k] = BOOLEANI.includes(k) ? !!data[k] : data[k];
+      });
+      if (Array.isArray(data.cookie_table)) tabella.value = copia(data.cookie_table);
       if (data.disposizione) form.value.disposizione = data.disposizione;
       if (Array.isArray(data.servizi)) servizi.value = copia(data.servizi);
       CAMPI_TESTO.forEach(({ k }) => { testi.value[k] = typeof data[k] === 'string' ? data[k] : ''; });
@@ -398,7 +558,7 @@ async function saveSettings() {
   await okOrThrow(fetch(`${window.oloData.restUrl}cookie-consent`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': window.oloData.nonce },
-    body: JSON.stringify({ ...form.value, servizi: servizi.value, ...testi.value, testi_lingue: testiLingue.value }),
+    body: JSON.stringify({ ...form.value, servizi: servizi.value, cookie_table: tabella.value.filter((r) => (r.name || '').trim()), ...testi.value, testi_lingue: testiLingue.value }),
   }));
 }
 
@@ -435,6 +595,20 @@ onBeforeUnmount(() => {
 .disp-banner { fill: currentColor; opacity: .18; stroke: currentColor; stroke-width: 1.2; }
 .disp-opt.is-on .disp-banner { fill: var(--c-red); opacity: .35; stroke: var(--c-red); }
 .disp-righe { stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; opacity: .7; }
+
+/* Aspetto */
+.cc-colori { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 14px; }
+.cc-colore { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--c-text); cursor: pointer; }
+.cc-colore input { width: 30px; height: 26px; padding: 0; border: 1px solid var(--c-line); border-radius: 6px; background: none; cursor: pointer; flex: 0 0 auto; }
+.cc-colore input:focus-visible { outline: 2px solid var(--c-red); outline-offset: 2px; }
+/* Tabella dei cookie */
+.cc-tab-vuota { padding: 12px 22px 0; }
+.cc-tab-riga { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, .8fr) 140px 34px; gap: 8px; align-items: center; padding: 8px 22px 0; }
+.cc-tab-azioni { padding: 12px 22px; }
+@media (max-width: 900px) { .cc-tab-riga { grid-template-columns: 1fr 1fr; padding-bottom: 8px; border-bottom: 1px solid var(--c-line-soft); } }
+.srv-script { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 22px; border-top: 1px solid var(--c-line-soft); font-size: 12.5px; color: var(--c-text-mute); }
+.srv-script span { flex: 1 1 320px; min-width: 0; }
+.srv-script a { text-decoration: none; }
 
 /* Categorie e servizi */
 .srv-cat { border-bottom: 1px solid var(--c-line-soft); padding: 10px 22px 6px; }

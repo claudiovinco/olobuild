@@ -216,13 +216,14 @@ class Olobuild_Video_Tile extends Olobuild_Tile_Base {
                     $show_icon  = $s['show_play_icon'] !== false;
                     $uid        = 'olo-vp-' . wp_unique_id();
                     ?>
-                    <div id="<?php echo esc_attr( $uid ); ?>" class="olo-video-play" role="button" tabindex="0" aria-label="<?php echo esc_attr__( 'Riproduci video', 'olobuild' ); ?>" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; cursor: pointer;" onkeydown="if(event.key==='Enter'||event.key===' '||event.key==='Spacebar'){event.preventDefault();this.click();}" onclick="(function(el){var p=el.parentNode;el.remove();var f=document.createElement('iframe');f.src='<?php echo esc_url( $embed_url . ( str_contains( $embed_url, '?' ) ? '&' : '?' ) . 'autoplay=1' ); ?>';f.style='position:absolute;top:0;left:0;width:100%;height:100%';f.frameBorder='0';f.allow='accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture';f.allowFullscreen=true;p.appendChild(f)})(this)">
+                    <div id="<?php echo esc_attr( $uid ); ?>" class="olo-video-play" role="button" tabindex="0" aria-label="<?php echo esc_attr__( 'Riproduci video', 'olobuild' ); ?>" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; cursor: pointer;" onkeydown="if(event.key==='Enter'||event.key===' '||event.key==='Spacebar'){event.preventDefault();this.click();}" onclick="(function(el){var p=el.parentNode;el.remove();var f=document.createElement('iframe');f.src='<?php echo esc_url( $embed_url . ( str_contains( $embed_url, '?' ) ? '&' : '?' ) . 'autoplay=1' ); ?>';f.style='position:absolute;top:0;left:0;width:100%;height:100%';f.frameBorder='0';f.allow='accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture';f.allowFullscreen=true;f.setAttribute('data-olo-clic','1');p.appendChild(f)})(this)">
                         <img src="<?php echo esc_url( $poster_url ); ?>" alt="" style="width:100%;height:100%;object-fit:cover;object-position:<?php echo esc_attr( $obj_pos ); ?>;display:block;" loading="lazy" />
                         <?php if ( $show_icon ) : ?>
                         <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
                             <?php echo $this->play_icon_svg( $s ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG built by play_icon_svg() from fixed literals, absint() size and esc_attr()'d safe_color_css() colours ?>
                         </div>
                         <?php endif; ?>
+                        <?php echo $this->avviso_consenso( $s ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup di avviso_consenso(): letterali fissi ed esc_html()/esc_attr(). ?>
                     </div>
                 <?php elseif ( $embed_url ) : ?>
                     <iframe
@@ -347,13 +348,14 @@ class Olobuild_Video_Tile extends Olobuild_Tile_Base {
             <?php elseif ( $embed ) : ?>
                 <?php if ( $has_poster ) : ?>
                     <?php $uid = 'olo-vp-' . wp_unique_id(); ?>
-                    <div id="<?php echo esc_attr( $uid ); ?>" class="olo-video-play" role="button" tabindex="0" aria-label="<?php echo esc_attr__( 'Riproduci video', 'olobuild' ); ?>" style="position:absolute;top:0;left:0;width:100%;height:100%;cursor:pointer;z-index:3;" onkeydown="if(event.key==='Enter'||event.key===' '||event.key==='Spacebar'){event.preventDefault();this.click();}" onclick="(function(el){var p=el.parentNode;el.remove();var f=document.createElement('iframe');f.src='<?php echo esc_url( $embed . ( str_contains( $embed, '?' ) ? '&' : '?' ) . 'autoplay=1' ); ?>';f.style='position:absolute;top:50%;left:50%;width:200%;height:200%;transform:translate(-50%,-50%);pointer-events:none';f.frameBorder='0';f.allow='accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture';f.allowFullscreen=true;p.appendChild(f)})(this)">
+                    <div id="<?php echo esc_attr( $uid ); ?>" class="olo-video-play" role="button" tabindex="0" aria-label="<?php echo esc_attr__( 'Riproduci video', 'olobuild' ); ?>" style="position:absolute;top:0;left:0;width:100%;height:100%;cursor:pointer;z-index:3;" onkeydown="if(event.key==='Enter'||event.key===' '||event.key==='Spacebar'){event.preventDefault();this.click();}" onclick="(function(el){var p=el.parentNode;el.remove();var f=document.createElement('iframe');f.src='<?php echo esc_url( $embed . ( str_contains( $embed, '?' ) ? '&' : '?' ) . 'autoplay=1' ); ?>';f.style='position:absolute;top:50%;left:50%;width:200%;height:200%;transform:translate(-50%,-50%);pointer-events:none';f.frameBorder='0';f.allow='accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture';f.allowFullscreen=true;f.setAttribute('data-olo-clic','1');p.appendChild(f)})(this)">
                         <img src="<?php echo esc_url( $poster_url ); ?>" alt="" style="width:100%;height:100%;object-fit:cover;object-position:<?php echo esc_attr( $obj_pos ); ?>;display:block;" loading="lazy" />
                         <?php if ( $show_icon ) : ?>
                         <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
                             <?php echo $this->play_icon_svg( $s ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG built by play_icon_svg() from fixed literals, absint() size and esc_attr()'d safe_color_css() colours ?>
                         </div>
                         <?php endif; ?>
+                        <?php echo $this->avviso_consenso( $s ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup di avviso_consenso(): letterali fissi ed esc_html()/esc_attr(). ?>
                     </div>
                 <?php else : ?>
                     <iframe
@@ -421,13 +423,59 @@ class Olobuild_Video_Tile extends Olobuild_Tile_Base {
      * Auto-detect thumbnail URL for YouTube/Vimeo videos (Video Facade).
      * YouTube: predictable URL pattern. Vimeo: oEmbed API (cached).
      */
+    /**
+     * Con il banner dei cookie che blocca video e mappe, la copertina dice da dove arriva il video: il clic vale
+     * come consenso a quel servizio (il banner lo riconosce da data-olo-clic) e il video parte subito.
+     */
+    private function avviso_consenso( $s ) {
+        if ( ! class_exists( 'Olobuild_Cookie_Consent' ) ) {
+            return '';
+        }
+        $cc = Olobuild_Cookie_Consent::get_options();
+        if ( empty( $cc['enabled'] ) || empty( $cc['block_iframes'] ) ) {
+            return '';
+        }
+        $vimeo = false !== stripos( (string) ( $s['video_url'] ?? '' ), 'vimeo.com' );
+        return '<span class="olo-video-avviso" data-cc-servizio="' . ( $vimeo ? 'vimeo' : 'youtube' ) . '" style="position:absolute;left:0;right:0;bottom:0;padding:1.5em 1em .65em;font-size:12px;line-height:1.3;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7));text-align:center;pointer-events:none">'
+            /* translators: %s: YouTube o Vimeo */
+            . esc_html( sprintf( __( 'Cliccando, il video si carica da %s', 'olobuild' ), $vimeo ? 'Vimeo' : 'YouTube' ) )
+            . '</span>';
+    }
+
+    /**
+     * La copertina presa da YouTube o Vimeo, copiata sul sito: il browser del visitatore non chiede niente ai server
+     * di Google o di Vimeo prima del clic. Se la copia non riesce resta l'indirizzo originale.
+     */
+    private function copertina_locale( $remota, $nome ) {
+        $up = wp_upload_dir();
+        if ( ! empty( $up['error'] ) ) {
+            return $remota;
+        }
+        $dir  = trailingslashit( $up['basedir'] ) . 'olobuild-cache/copertine-video';
+        $file = $dir . '/' . sanitize_file_name( $nome ) . '.jpg';
+        $url  = trailingslashit( $up['baseurl'] ) . 'olobuild-cache/copertine-video/' . rawurlencode( sanitize_file_name( $nome ) ) . '.jpg';
+        if ( file_exists( $file ) && filesize( $file ) > 0 ) {
+            return $url;
+        }
+        $r = wp_remote_get( $remota, [ 'timeout' => 6 ] );
+        if ( is_wp_error( $r ) || 200 !== (int) wp_remote_retrieve_response_code( $r ) ) {
+            return $remota;
+        }
+        $corpo = wp_remote_retrieve_body( $r );
+        if ( strlen( $corpo ) < 500 || ! wp_mkdir_p( $dir ) ) {
+            return $remota;
+        }
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- copia della copertina nella cache dei caricamenti, come gli altri file di olobuild-cache.
+        return false !== file_put_contents( $file, $corpo ) ? $url : $remota;
+    }
+
     private function get_auto_thumbnail( $url ) {
         if ( empty( $url ) ) return '';
 
-        // YouTube — try maxresdefault first, fallback to hqdefault
-        if ( preg_match( '/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]+)/', $url, $m ) ) {
+        // YouTube — try maxresdefault first, fallback to hqdefault (anche gli indirizzi /embed/, /shorts/, /live/)
+        if ( preg_match( '/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/', $url, $m ) ) {
             $video_id  = $m[1];
-            $cache_key = 'olo_yt_thumb_' . $video_id;
+            $cache_key = 'olo_yt_copertina_' . $video_id;
             $cached    = get_transient( $cache_key );
             if ( $cached ) return $cached;
 
@@ -437,20 +485,21 @@ class Olobuild_Video_Tile extends Olobuild_Tile_Base {
             if ( ! is_wp_error( $check ) ) {
                 $code = wp_remote_retrieve_response_code( $check );
                 if ( $code === 200 ) {
+                    $maxres = $this->copertina_locale( $maxres, 'yt-' . $video_id );
                     set_transient( $cache_key, $maxres, WEEK_IN_SECONDS );
                     return $maxres;
                 }
             }
 
             // Fallback to hqdefault (always available)
-            $hq = 'https://img.youtube.com/vi/' . $video_id . '/hqdefault.jpg';
+            $hq = $this->copertina_locale( 'https://img.youtube.com/vi/' . $video_id . '/hqdefault.jpg', 'yt-' . $video_id );
             set_transient( $cache_key, $hq, WEEK_IN_SECONDS );
             return $hq;
         }
 
         // Vimeo — use oEmbed with transient cache (1 week)
         if ( preg_match( '/vimeo\.com\/(\d+)/', $url, $m ) ) {
-            $cache_key = 'olo_vimeo_thumb_' . $m[1];
+            $cache_key = 'olo_vimeo_copertina_' . $m[1];
             $cached    = get_transient( $cache_key );
             if ( $cached ) return $cached;
 
@@ -458,8 +507,9 @@ class Olobuild_Video_Tile extends Olobuild_Tile_Base {
             if ( ! is_wp_error( $resp ) ) {
                 $data = json_decode( wp_remote_retrieve_body( $resp ), true );
                 if ( ! empty( $data['thumbnail_url'] ) ) {
-                    set_transient( $cache_key, $data['thumbnail_url'], WEEK_IN_SECONDS );
-                    return $data['thumbnail_url'];
+                    $locale = $this->copertina_locale( $data['thumbnail_url'], 'vimeo-' . $m[1] );
+                    set_transient( $cache_key, $locale, WEEK_IN_SECONDS );
+                    return $locale;
                 }
             }
         }

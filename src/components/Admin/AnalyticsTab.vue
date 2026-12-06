@@ -112,6 +112,14 @@
         <div class="control-col"><div class="cfg-textarea"><textarea rows="5" :value="form.head_scripts" @input="set('head_scripts', $event.target.value)" placeholder="<meta ...> <script>...</script>"></textarea></div></div>
       </div>
       <div class="cfg-row">
+        <div class="label-col"><label>{{ t('Partono') }}</label><InfoTip :titolo="t('Partono')" :testo="t('Con il banner dei cookie acceso, gli script di una categoria partono solo quando il visitatore la accetta. «Sempre» va bene solo per codice che non usa cookie né dati dei visitatori (verifiche del sito, caratteri).')" /></div>
+        <div class="control-col">
+          <div class="cfg-segment">
+            <button v-for="c in CATEGORIE_SCRIPT" :key="c.v" :class="{ 'is-on': (form.scripts_categoria || '') === c.v }" @click="set('scripts_categoria', c.v)">{{ t(c.label) }}</button>
+          </div>
+        </div>
+      </div>
+      <div class="cfg-row">
         <div class="label-col"><label>{{ t('In <body>') }}</label><InfoTip :titolo="t('In <body>')" :testo="t('Subito dopo l\'apertura del body (GTM noscript, chat widget…).')" /></div>
         <div class="control-col"><div class="cfg-textarea"><textarea rows="5" :value="form.body_scripts" @input="set('body_scripts', $event.target.value)"></textarea></div></div>
       </div>
@@ -133,6 +141,14 @@ const loaded = ref(false);
 // Prima lettura: finché non riesce la shell mostra scheletro o errore al posto della scheda.
 const lettura = useCfgLettura(TAB_ID, loaded, () => loadSettings());
 
+// Quando partono gli script personalizzati (Olobuild_Analytics_Tracking::script_propri()).
+const CATEGORIE_SCRIPT = [
+  { v: '', label: 'Sempre' },
+  { v: 'analytics', label: 'Col consenso alle statistiche' },
+  { v: 'marketing', label: 'Col consenso al marketing' },
+  { v: 'preferences', label: 'Col consenso alle preferenze' },
+];
+
 const events = [
   { key: 'track_buttons',   label: 'Click sui pulsanti',  hint: 'Emette event click su ogni button tile.' },
   { key: 'track_forms',     label: 'Invio form',          hint: 'Tracking submit di tutti i form tile.' },
@@ -150,7 +166,7 @@ const INIZIALE = {
   scroll_milestones: '25,50,75,100',
   download_extensions: 'pdf,zip,doc,docx,xls,xlsx',
   anonymize_ip: true, respect_dnt: false, exclude_admins: true, consent_required: true,
-  head_scripts: '', body_scripts: '',
+  head_scripts: '', body_scripts: '', scripts_categoria: '',
 };
 const form = ref({ ...INIZIALE });
 

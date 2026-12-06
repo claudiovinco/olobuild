@@ -95,6 +95,12 @@ class Olobuild_Cookie_Consent {
             }
         }
 
+        // Consent API di WordPress: il banner dichiara il consenso «opt-in» e si registra come gestore che la usa.
+        if ( ! empty( $opts['enabled'] ) ) {
+            add_filter( 'wp_get_consent_type', function () { return 'optin'; } );
+            add_filter( 'wp_consent_api_registered_' . plugin_basename( OLOBUILD_PATH . 'olobuild.php' ), '__return_true' );
+        }
+
         // Shortcode — 'olo_cookie_settings' è il tag usato nei contenuti esistenti
         // (NON va rinominato, romperebbe le pagine); 'olobuild_cookie_settings' è il nuovo alias.
         add_shortcode( 'olo_cookie_settings', [ $this, 'shortcode_open_preferences' ] );
@@ -149,7 +155,7 @@ class Olobuild_Cookie_Consent {
             'auto_block'          => true,
             'gcm_enabled'         => false,        // Google Consent Mode v2
             'consent_duration'    => 365,
-            'reshow_days'         => 0,            // 0 = never re-ask
+            'reshow_days'         => 0,            // 0 = mai; altrimenti il banner ricompare dopo tanti giorni dalla scelta
             'banner_version'      => 1,              // Increment when policy changes
             'block_iframes'       => true,           // Block YouTube/Maps/etc. iframes
             // Texts
@@ -338,7 +344,7 @@ class Olobuild_Cookie_Consent {
 
         // Integers
         $clean['consent_duration'] = max( 1, min( 730, intval( $input['consent_duration'] ?? 365 ) ) );
-        $clean['reshow_days']      = max( 0, min( 365, intval( $input['reshow_days'] ?? 0 ) ) );
+        $clean['reshow_days']      = max( 0, min( 1095, intval( $input['reshow_days'] ?? 0 ) ) );
         $clean['border_radius']    = max( 0, min( 30, intval( $input['border_radius'] ?? 12 ) ) );
         $clean['banner_version']   = max( 1, intval( $input['banner_version'] ?? 1 ) );
 
@@ -1734,6 +1740,7 @@ class Olobuild_Cookie_Consent {
                 cookieName: 'olo_cc',
                 duration: <?php echo (int) $dur; ?>,
                 bannerVersion: <?php echo intval( $opts['banner_version'] ); ?>,
+                reshowDays: <?php echo (int) $opts['reshow_days']; ?>,
                 gcm: <?php echo $opts['gcm_enabled'] ? 'true' : 'false'; ?>,
                 blockIframes: <?php echo ! empty( $opts['block_iframes'] ) ? 'true' : 'false'; ?>,
                 ajaxUrl: '<?php echo esc_js( admin_url( 'admin-ajax.php' ) ); ?>',
@@ -1762,8 +1769,16 @@ class Olobuild_Cookie_Consent {
                             stored = null;
                         }
                     }
+                    // «Chiedi di nuovo dopo»: passati tanti giorni dalla scelta, il banner ricompare.
+                    if(stored && this.reshowDays > 0 && stored._t){
+                        var quando = Date.parse(stored._t);
+                        if(quando && (Date.now() - quando) > this.reshowDays * 86400000){
+                            this.clearCookie();
+                            stored = null;
+                        }
+                    }
 
-                    if(!stored || this.anteprima){
+                    if(!stored || stored._parziale || this.anteprima){
                         this.showBanner();
                     }
                     if(stored){
@@ -1805,12 +1820,23 @@ class Olobuild_Cookie_Consent {
                     return null;
                 },
 
-                setConsent: function(cats, actionType){
+                // Un solo servizio accettato fuori dal banner (clic su un video o su «Accetta e carica»). Se il
+                // visitatore non aveva ancora scelto, il banner resta aperto e ricompare finché non sceglie (_parziale).
+                accettaServizio: function(sid, cat){
+                    var prima = this.getConsent();
+                    var c = prima || {necessary:true,analytics:false,marketing:false,preferences:false,_parziale:true};
+                    if(sid){ c._s = c._s || {}; c._s[sid] = true; } else if(cat){ c[cat] = true; }
+                    this.setConsent(c, prima ? 'update' : 'initial', !!c._parziale);
+                },
+
+                setConsent: function(cats, actionType, tieniBanner){
                     var prev = this.getConsent();
                     if(!actionType){
                         actionType = prev ? 'update' : 'initial';
                     }
 
+                    // Una scelta fatta nel banner o nella finestra chiude il consenso parziale.
+                    if(!tieniBanner){ delete cats._parziale; }
                     // Stamp version
                     cats._v = this.bannerVersion;
                     cats._t = new Date().toISOString();
@@ -1821,8 +1847,10 @@ class Olobuild_Cookie_Consent {
                     document.cookie = this.cookieName + '=' + val + ';expires=' + d.toUTCString() + ';path=/;SameSite=Lax';
 
                     this.applyConsent(cats, true);
-                    this.hideBanner();
-                    this.hideModal();
+                    if(!tieniBanner){
+                        this.hideBanner();
+                        this.hideModal();
+                    }
                     this.logConsent(cats, actionType);
                 },
 
@@ -1845,6 +1873,14 @@ class Olobuild_Cookie_Consent {
                     if(this.blockIframes){
                         this.unblockIframes(cats);
                     }
+                    // L'avviso «Cliccando, il video si carica da…» delle copertine non serve più per i servizi accettati.
+                    var avvisi = document.querySelectorAll('.olo-video-avviso[data-cc-servizio]');
+                    for(var v=0; v<avvisi.length; v++){
+                        var sAv = avvisi[v].getAttribute('data-cc-servizio');
+                        var cAv = 'preferences';
+                        for(var w=0; w<this.servizi.length; w++){ if(this.servizi[w].id === sAv){ cAv = this.servizi[w].cat; } }
+                        if(this.consente(cats, sAv, cAv)){ avvisi[v].style.display = 'none'; }
+                    }
 
                     // Google Consent Mode v2 update
                     if(this.gcm){
@@ -1862,6 +1898,17 @@ class Olobuild_Cookie_Consent {
 
                     // Dispatch custom event
                     window.dispatchEvent(new CustomEvent('oloCookieConsent', { detail: cats }));
+
+                    // Consent API di WordPress (plugin «WP Consent API»): WooCommerce e gli altri plugin che la usano
+                    // seguono la scelta fatta nel banner.
+                    if(typeof window.wp_set_consent === 'function'){
+                        var mappa = { functional: 'necessary', preferences: 'preferences', statistics: 'analytics', 'statistics-anonymous': 'analytics', marketing: 'marketing' };
+                        for(var api in mappa){
+                            if(Object.prototype.hasOwnProperty.call(mappa, api)){
+                                window.wp_set_consent(api, (api === 'functional' || cats[mappa[api]]) ? 'allow' : 'deny');
+                            }
+                        }
+                    }
                 },
 
                 /* ── Iframe blocking ── */
@@ -1874,6 +1921,9 @@ class Olobuild_Cookie_Consent {
                         if(!sv){ return; }
                         var cat = sv.cat;
                         if(self.consente(self.getConsent(), sv.id, cat)){ return; }
+                        // Video aperto da un clic del visitatore sulla copertina, che dice da dove arriva: il clic vale
+                        // come consenso a quel servizio, e il video parte senza un secondo clic.
+                        if(frame.getAttribute('data-olo-clic') === '1'){ self.accettaServizio(sv.id, cat); return; }
                         if(!frame.parentNode){ return; }
                         var iframes = [frame], i = 0;
                         {
@@ -1930,12 +1980,8 @@ class Olobuild_Cookie_Consent {
                         if(!btn) return;
                         var ph = btn.closest('.olo-cc-iframe-placeholder');
                         if(!ph) return;
-                        var cat = ph.getAttribute('data-cc-iframe-cat');
-                        var sid = ph.getAttribute('data-cc-servizio');
                         // Si accetta solo questo servizio (YouTube, Maps…), non tutta la sua categoria.
-                        var current = CC.getConsent() || {necessary:true,analytics:false,marketing:false,preferences:false};
-                        if(sid){ current._s = current._s || {}; current._s[sid] = true; } else { current[cat] = true; }
-                        CC.setConsent(current, 'update');
+                        CC.accettaServizio(ph.getAttribute('data-cc-servizio'), ph.getAttribute('data-cc-iframe-cat'));
                     });
                 },
 

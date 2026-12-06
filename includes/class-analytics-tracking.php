@@ -42,6 +42,9 @@ class Olobuild_Analytics_Tracking {
             // Custom scripts
             'head_scripts'       => '',
             'body_scripts'       => '',
+            // Categoria di cookie degli script personalizzati: '' = partono sempre (necessari), altrimenti solo col
+            // consenso a quella categoria (analytics | marketing | preferences).
+            'scripts_categoria'  => '',
         ];
 
         $saved = get_option( self::OPT, [] );
@@ -129,6 +132,7 @@ class Olobuild_Analytics_Tracking {
         // Custom scripts (allow HTML/JS)
         $clean['head_scripts'] = wp_unslash( $input['head_scripts'] ?? '' );
         $clean['body_scripts'] = wp_unslash( $input['body_scripts'] ?? '' );
+        $clean['scripts_categoria'] = in_array( $input['scripts_categoria'] ?? '', [ 'analytics', 'marketing', 'preferences' ], true ) ? $input['scripts_categoria'] : '';
 
         // Sync legacy options for REST API compatibility
         update_option( 'olobuild_ga_measurement_id', $clean['ga_id'], false );
@@ -543,7 +547,7 @@ class Olobuild_Analytics_Tracking {
      * Check if consent is required and if the user has given it.
      * Returns the script type to use: 'text/javascript' or 'text/plain'.
      */
-    private static function get_script_type( $category = 'analytics' ) {
+    private static function get_script_type( $category = 'analytics', $servizio = '' ) {
         $opts = self::get_options();
 
         if ( empty( $opts['consent_required'] ) ) {
@@ -566,6 +570,10 @@ class Olobuild_Analytics_Tracking {
             $consent = json_decode( sanitize_text_field( wp_unslash( $_COOKIE['olo_cc'] ) ), true );
             if ( json_last_error() !== JSON_ERROR_NONE ) { $consent = []; }
             if ( is_array( $consent ) ) {
+                // Il servizio accettato da solo nella finestra delle preferenze vale più della sua categoria.
+                if ( '' !== $servizio && isset( $consent['_s'] ) && is_array( $consent['_s'] ) && array_key_exists( $servizio, $consent['_s'] ) ) {
+                    return ! empty( $consent['_s'][ $servizio ] ) ? 'text/javascript' : 'text/plain';
+                }
                 if ( ! empty( $consent[ $category ] ) ) {
                     return 'text/javascript';
                 }
@@ -574,6 +582,38 @@ class Olobuild_Analytics_Tracking {
 
         // No consent: block scripts
         return 'text/plain';
+    }
+
+    /** Gli attributi che il banner legge per attivare uno script bloccato: categoria e servizio. */
+    private static function attr_consenso( $type, $category, $servizio = '' ) {
+        if ( 'text/plain' !== $type ) {
+            return '';
+        }
+        return ' data-cookiecategory="' . esc_attr( $category ) . '"' . ( '' !== $servizio ? ' data-cookieservice="' . esc_attr( $servizio ) . '"' : '' );
+    }
+
+    /**
+     * Gli script personalizzati con la loro categoria: senza consenso i tag <script> diventano text/plain col
+     * data-cookiecategory, e il banner li attiva quando il visitatore accetta. Altri tag (meta, link) restano.
+     */
+    private static function script_propri( $html ) {
+        $opts = self::get_options();
+        $cat  = (string) $opts['scripts_categoria'];
+        if ( ! in_array( $cat, [ 'analytics', 'marketing', 'preferences' ], true ) || '' === trim( (string) $html ) ) {
+            return (string) $html;
+        }
+        if ( 'text/plain' !== self::get_script_type( $cat ) ) {
+            return (string) $html;
+        }
+        return preg_replace_callback( '#<script\b([^>]*)>#i', function ( $m ) use ( $cat ) {
+            $attr = $m[1];
+            // Solo gli script eseguibili: JSON-LD, modelli e simili restano come sono.
+            if ( preg_match( '#\btype\s*=\s*["\']?([^"\'\s>]+)#i', $attr, $t ) && ! in_array( strtolower( $t[1] ), [ 'text/javascript', 'application/javascript', 'module' ], true ) ) {
+                return $m[0];
+            }
+            $attr = preg_replace( '#\stype\s*=\s*(["\']).*?\1#i', '', $attr );
+            return '<script type="text/plain" data-cookiecategory="' . esc_attr( $cat ) . '"' . $attr . '>';
+        }, (string) $html );
     }
 
     /**
@@ -596,19 +636,25 @@ class Olobuild_Analytics_Tracking {
         $clar   = preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $opts['clarity_id'] );
         $hj_id  = $opts['hotjar_id']; // intval()'d at output below.
 
+        // Ogni tracker col suo servizio (Olobuild_Cookie_Consent::SERVIZI_NOTI): il visitatore può accettarlo da solo.
         $analytics_type = self::get_script_type( 'analytics' );
-        $marketing_type = self::get_script_type( 'marketing' );
+        $marketing_type = self::get_script_type( 'marketing', 'meta' );
+        $ga_type        = self::get_script_type( 'analytics', 'google-analytics' );
+        $clar_type      = self::get_script_type( 'analytics', 'clarity' );
+        $hj_type        = self::get_script_type( 'analytics', 'hotjar' );
 
-        // GA4 attribute for cookie consent auto-blocking
-        $ga_cat  = $analytics_type === 'text/plain' ? ' data-cookiecategory="analytics"' : '';
-        $mkt_cat = $marketing_type === 'text/plain' ? ' data-cookiecategory="marketing"' : '';
+        $ga_cat   = self::attr_consenso( $analytics_type, 'analytics' );
+        $mkt_cat  = self::attr_consenso( $marketing_type, 'marketing', 'meta' );
+        $ga4_cat  = self::attr_consenso( $ga_type, 'analytics', 'google-analytics' );
+        $clar_cat = self::attr_consenso( $clar_type, 'analytics', 'clarity' );
+        $hj_cat   = self::attr_consenso( $hj_type, 'analytics', 'hotjar' );
 
         // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed provider snippet templates below: the only dynamic values are tracking IDs hard-restricted to [A-Za-z0-9_-] above (and additionally esc_attr()/esc_js()/intval()'d), plus fixed type/data-cookiecategory literals.
         // Google Analytics 4
         if ( ! empty( $ga_id ) ) {
             $ga_esc = esc_attr( $ga_id );
-            echo '<script type="' . $analytics_type . '"' . $ga_cat . ' async src="https://www.googletagmanager.com/gtag/js?id=' . $ga_esc . '"></script>' . "\n";
-            echo '<script type="' . $analytics_type . '"' . $ga_cat . '>' . "\n";
+            echo '<script type="' . $ga_type . '"' . $ga4_cat . ' async src="https://www.googletagmanager.com/gtag/js?id=' . $ga_esc . '"></script>' . "\n";
+            echo '<script type="' . $ga_type . '"' . $ga4_cat . '>' . "\n";
             echo 'window.dataLayer=window.dataLayer||[];' . "\n";
             echo 'function gtag(){dataLayer.push(arguments);}' . "\n";
             echo 'gtag("js",new Date());' . "\n";
@@ -655,7 +701,7 @@ class Olobuild_Analytics_Tracking {
         // Microsoft Clarity
         if ( ! empty( $clar ) ) {
             $clar_esc = esc_js( $clar );
-            echo '<script type="' . $analytics_type . '"' . $ga_cat . '>' . "\n";
+            echo '<script type="' . $clar_type . '"' . $clar_cat . '>' . "\n";
             echo "(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};" . "\n";
             echo "t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;" . "\n";
             echo "y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);" . "\n";
@@ -666,7 +712,7 @@ class Olobuild_Analytics_Tracking {
         // Hotjar
         if ( ! empty( $hj_id ) ) {
             $hj_esc = intval( $hj_id );
-            echo '<script type="' . $analytics_type . '"' . $ga_cat . '>' . "\n";
+            echo '<script type="' . $hj_type . '"' . $hj_cat . '>' . "\n";
             echo "(function(h,o,t,j,a,r){h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};" . "\n";
             echo "h._hjSettings={hjid:" . $hj_esc . ",hjsv:6};a=o.getElementsByTagName('head')[0];" . "\n";
             echo "r=o.createElement('script');r.async=1;r.src=t+h._hjSettings.hjid+j;" . "\n";
@@ -677,7 +723,7 @@ class Olobuild_Analytics_Tracking {
 
         // Custom head scripts
         if ( ! empty( $opts['head_scripts'] ) ) {
-            echo $opts['head_scripts'] . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- intentionally raw output: admin-saved custom tracking snippet (script tags must not be escaped).
+            echo self::script_propri( $opts['head_scripts'] ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- intentionally raw output: admin-saved custom tracking snippet (script tags must not be escaped).
         }
     }
 
@@ -691,6 +737,10 @@ class Olobuild_Analytics_Tracking {
         $opts   = self::get_options();
         $gtm_id = $opts['gtm_id'];
         if ( empty( $gtm_id ) ) {
+            return;
+        }
+        // Senza consenso niente iframe di Tag Manager: il noscript partirebbe anche senza JavaScript.
+        if ( 'text/plain' === self::get_script_type( 'analytics' ) ) {
             return;
         }
         echo '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=' . esc_attr( $gtm_id ) . '" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>' . "\n";
@@ -712,7 +762,7 @@ class Olobuild_Analytics_Tracking {
         if ( ! $has_provider ) {
             // Custom body scripts only
             if ( ! empty( $opts['body_scripts'] ) ) {
-                echo $opts['body_scripts'] . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- intentionally raw output: admin-saved custom tracking snippet (script tags must not be escaped).
+                echo self::script_propri( $opts['body_scripts'] ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- intentionally raw output: admin-saved custom tracking snippet (script tags must not be escaped).
             }
             return;
         }
@@ -722,7 +772,7 @@ class Olobuild_Analytics_Tracking {
 
         if ( ! $has_events ) {
             if ( ! empty( $opts['body_scripts'] ) ) {
-                echo $opts['body_scripts'] . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- intentionally raw output: admin-saved custom tracking snippet (script tags must not be escaped).
+                echo self::script_propri( $opts['body_scripts'] ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- intentionally raw output: admin-saved custom tracking snippet (script tags must not be escaped).
             }
             return;
         }
@@ -873,7 +923,7 @@ class Olobuild_Analytics_Tracking {
 
         // Custom body scripts
         if ( ! empty( $opts['body_scripts'] ) ) {
-            echo $opts['body_scripts'] . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- intentionally raw output: admin-saved custom tracking snippet (script tags must not be escaped).
+            echo self::script_propri( $opts['body_scripts'] ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- intentionally raw output: admin-saved custom tracking snippet (script tags must not be escaped).
         }
     }
 }

@@ -106,7 +106,8 @@ export default {
     { key: 'start_time', label: t('Inizio (secondi)'), type: 'number', min: 0, step: 1 },
     { key: 'end_time', label: t('Fine (secondi)'), type: 'number', min: 0, step: 1 },
     // Facciata e modo privacy sono di YouTube e Vimeo: con un file non fanno niente.
-    { key: 'facade', label: t('Lazy Load (Facade)'), type: 'toggle', show: (s) => !isFile(s) },
+    { key: 'facade', label: t('Carica il video al clic'), type: 'toggle', show: (s) => !isFile(s),
+      description: t('Al posto del video c’è la sua copertina: YouTube o Vimeo si caricano solo quando il visitatore la clicca. La pagina è più veloce e, con il banner dei cookie, il clic vale come consenso a quel servizio. La copertina è l’Immagine poster o, se manca, quella del video copiata sul sito.') },
     { key: 'show_play_icon', label: t('Mostra icona play'), type: 'toggle', show: playDisegnato },
 
     { type: 'separator', label: t('Privacy'), show: (s) => !isFile(s) },

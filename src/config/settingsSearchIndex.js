@@ -644,26 +644,79 @@ export const SETTINGS_FIELD_INDEX = {
 		},
 		{
 			"kind": "field",
-			"label": "Modalità",
-			"hint": "Opt-in è richiesto in UE. Opt-out solo dove ammesso.",
-			"section": "Stato e modalità"
-		},
-		{
-			"kind": "field",
 			"label": "Blocca script fino al consenso",
-			"hint": "Google Analytics, Meta Pixel, ecc. non partono finché l'utente non accetta.",
+			"hint": "Gli script noti di statistiche e marketing (Google Analytics, Meta Pixel, Hotjar…) non partono finché il visitatore non accetta la loro categoria o il loro servizio.",
 			"section": "Stato e modalità"
 		},
 		{
 			"kind": "field",
-			"label": "Re-richiedi consenso dopo",
-			"hint": "Mesi dopo i quali il banner ricompare.",
+			"label": "Blocca video e mappe fino al consenso",
+			"hint": "Video di YouTube e Vimeo, mappe e contenuti incorporati dei servizi esterni mostrano un riquadro «Accetta e carica» finché il visitatore non accetta il loro servizio.",
+			"section": "Stato e modalità"
+		},
+		{
+			"kind": "field",
+			"label": "Google Consent Mode v2",
+			"hint": "Dice a Google Analytics, Google Ads e Tag Manager cosa ha accettato il visitatore: parte tutto «negato» e cambia con la sua scelta. Serve se usi i servizi di Google.",
+			"section": "Stato e modalità"
+		},
+		{
+			"kind": "field",
+			"label": "Durata del consenso",
+			"hint": "Per quanti giorni il browser ricorda la scelta del visitatore.",
+			"section": "Stato e modalità"
+		},
+		{
+			"kind": "field",
+			"label": "Chiedi di nuovo dopo",
+			"hint": "Passati tanti mesi dalla scelta, il banner ricompare al visitatore. 0 = mai, fino alla fine della durata del consenso.",
+			"section": "Stato e modalità"
+		},
+		{
+			"kind": "field",
+			"label": "Chiedi di nuovo a tutti",
+			"hint": "Da usare quando cambi l'informativa o aggiungi un servizio: dopo «Salva impostazioni» il banner ricompare a ogni visitatore, anche a chi aveva già scelto.",
 			"section": "Stato e modalità"
 		},
 		{
 			"kind": "section",
 			"label": "Disposizione del banner",
 			"hint": "Striscia: tutta la larghezza, in alto o in basso. Card: un riquadro staccato dal bordo con titolo, testo e pulsanti. Notifica: una striscia piccola, testo e pulsanti in una riga. Sul telefono card e notifica si allargano in basso."
+		},
+		{
+			"kind": "section",
+			"label": "Aspetto del banner",
+			"hint": "Colori, angoli e pulsanti del banner e della finestra delle preferenze."
+		},
+		{
+			"kind": "field",
+			"label": "Colori",
+			"hint": "",
+			"section": "Aspetto del banner"
+		},
+		{
+			"kind": "field",
+			"label": "Raggio",
+			"hint": "Scurisce la pagina finché il visitatore non sceglie.",
+			"section": "Aspetto del banner"
+		},
+		{
+			"kind": "field",
+			"label": "Sfondo scuro dietro",
+			"hint": "Scurisce la pagina finché il visitatore non sceglie.",
+			"section": "Aspetto del banner"
+		},
+		{
+			"kind": "field",
+			"label": "Pulsante «Rifiuta tutti»",
+			"hint": "",
+			"section": "Aspetto del banner"
+		},
+		{
+			"kind": "field",
+			"label": "Pulsante «Personalizza»",
+			"hint": "",
+			"section": "Aspetto del banner"
 		},
 		{
 			"kind": "section",
@@ -680,6 +733,11 @@ export const SETTINGS_FIELD_INDEX = {
 			"label": "Lingua",
 			"hint": "Nelle altre lingue, un testo vuoto resta quello della lingua principale.",
 			"section": "Testi del banner"
+		},
+		{
+			"kind": "section",
+			"label": "Tabella dei cookie",
+			"hint": "I cookie che il sito usa, mostrati al visitatore in fondo alla finestra delle preferenze («Dettaglio cookie utilizzati»)."
 		}
 	],
 	"analytics": [

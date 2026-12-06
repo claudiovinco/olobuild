@@ -122,6 +122,8 @@
       media.title = titolo || 'Video';
       media.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       media.allowFullscreen = true;
+      // Aperto da un clic del visitatore: per il banner dei cookie vale come consenso al servizio del video.
+      media.setAttribute('data-olo-clic', '1');
     }
     schermo.appendChild(media);
     var x = document.createElement('button');
