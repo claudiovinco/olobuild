@@ -3,6 +3,9 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1528 - 2026-12-09 (Demo dei temi del Pro: la correzione della 1.4.1527 ora agisce davvero)
+- Demo dal vivo dei temi del Pro: con la 1.4.1527 restavano vuote («Template not found»), perché la demo si prepara appena il plugin parte, prima che si carichino la licenza e i temi del Pro. Ora le carica lei, e le pagine complete del tema si trovano o si scaricano.
+
 ## v1.4.1527 - 2026-12-09 (Le demo dei temi del Pro tornano a vedersi)
 - Demo dal vivo dei temi (la Vetrina): le demo dei temi del Pro (Diaframma e gli altri) erano vuote dal 5 dicembre, da quando i siti si aggiornano col pacchetto della Free, che di un tema del Pro ha solo la scheda. Ora la demo prende le pagine complete già scaricate, o le scarica una volta da olotheme.com con la licenza, come quando si importa il tema.
 

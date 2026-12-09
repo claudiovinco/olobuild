@@ -446,8 +446,17 @@ class Olobuild_Demo_Temi {
      */
     public static function cartella_completa( $id ) {
         $dir = self::cartella( $id );
-        if ( '' === $dir || ! class_exists( 'Olobuild_Temi_Pro' ) ) {
+        if ( '' === $dir ) {
             return $dir;
+        }
+        // La demo legge la richiesta appena il plugin si carica (avvia(), prima della licenza e dei temi del Pro in
+        // olobuild.php): le due classi si caricano qui. Sono solo classi, senza codice che parte da solo. Senza, la
+        // 1.4.1527 ripiegava sulla scheda e la demo diceva «Template not found».
+        if ( ! class_exists( 'Olobuild_Licenza' ) ) {
+            require_once OLOBUILD_PATH . 'includes/class-olobuild-licenza.php';
+        }
+        if ( ! class_exists( 'Olobuild_Temi_Pro' ) ) {
+            require_once OLOBUILD_PATH . 'includes/class-temi-pro.php';
         }
         $scheda = json_decode( (string) file_get_contents( $dir . '/theme.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- file del plugin
         if ( ! is_array( $scheda ) || empty( $scheda['solo_scheda'] ) ) {
