@@ -111,7 +111,7 @@ class Olobuild_Demo_Temi {
         if ( ! preg_match( '#^' . preg_quote( $casa . self::BASE . '/', '#' ) . '([a-z0-9-]+)/#', $percorso, $m ) || ! self::acceso( $m[1] ) ) {
             return;
         }
-        $dir  = self::cartella( $m[1] );
+        $dir  = self::cartella_completa( $m[1] );
         $json = '' !== $dir ? json_decode( (string) file_get_contents( $dir . '/theme.json' ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- file del tema
         if ( ! is_array( $json ) || empty( $json['woo'] ) ) {
             return;
@@ -208,7 +208,7 @@ class Olobuild_Demo_Temi {
         if ( '' === $tema || ! self::acceso( $tema ) ) {
             return;
         }
-        $dir    = self::cartella( $tema );
+        $dir    = self::cartella_completa( $tema );
         $json   = '' !== $dir ? json_decode( (string) file_get_contents( $dir . '/theme.json' ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- file del tema
         $chiave = is_array( $json ) ? (string) ( $json['woo']['product_category'] ?? '' ) : '';
         $pagina = '' !== $chiave ? ( $json['pages'][ $chiave ] ?? null ) : null;
@@ -391,7 +391,7 @@ class Olobuild_Demo_Temi {
         if ( ! self::acceso( $id ) ) {
             return null;
         }
-        $dir = self::cartella( $id );
+        $dir = self::cartella_completa( $id );
         self::$riprova = '' === $dir;
         if ( '' === $dir ) {
             return null;
@@ -435,6 +435,29 @@ class Olobuild_Demo_Temi {
             return true;
         }
         return is_array( $accesi ) && in_array( $id, $accesi, true );
+    }
+
+    /**
+     * La cartella con le pagine COMPLETE del tema, per disegnare la demo. Dal 5 dicembre 2026 i siti si aggiornano
+     * con lo zip del canale (quello della Free): di un tema del Pro c'è solo la scheda (theme.json con «solo_scheda»)
+     * e la demo restava vuota (Diaframma e gli altri 115 temi del Pro sul sottosito). Qui le pagine vengono dalla
+     * cartella già scaricata (uploads/olobuild-temi/) o si scaricano una volta da olotheme.com con la licenza, come
+     * quando si importa il tema (Olobuild_Temi_Pro). '' se non ci sono e non si possono avere.
+     */
+    public static function cartella_completa( $id ) {
+        $dir = self::cartella( $id );
+        if ( '' === $dir || ! class_exists( 'Olobuild_Temi_Pro' ) ) {
+            return $dir;
+        }
+        $scheda = json_decode( (string) file_get_contents( $dir . '/theme.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- file del plugin
+        if ( ! is_array( $scheda ) || empty( $scheda['solo_scheda'] ) ) {
+            return $dir;
+        }
+        $giu = Olobuild_Temi_Pro::scaricata( (string) $id, $scheda );
+        if ( '' === $giu && Olobuild_Temi_Pro::permesso() ) {
+            $giu = Olobuild_Temi_Pro::scarica( (string) $id, $scheda );
+        }
+        return is_string( $giu ) ? $giu : '';
     }
 
     /**
@@ -482,7 +505,7 @@ class Olobuild_Demo_Temi {
         if ( ! ( $post instanceof WP_Post ) || 'publish' !== $post->post_status || ! self::acceso( $tema ) ) {
             return '';
         }
-        $dir  = self::cartella( $tema );
+        $dir  = self::cartella_completa( $tema );
         $json = '' !== $dir ? json_decode( (string) file_get_contents( $dir . '/theme.json' ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- file del tema
         if ( ! is_array( $json ) || '' === self::scheda_in( $json, $post ) ) {
             return '';
