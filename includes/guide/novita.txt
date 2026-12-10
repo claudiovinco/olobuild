@@ -3,6 +3,9 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1529 - 2026-12-10 (Demo dei temi del Pro: niente più «errore critico» alla prima apertura)
+- Demo dal vivo dei temi del Pro: aperta la prima volta su un sito, una demo che doveva ancora scaricare le pagine del tema dava «Si è verificato un errore critico», perché il download partiva prima che WordPress fosse pronto. Ora le pagine si scaricano e la demo si vede subito; se il download non riesce, la demo non si blocca più.
+
 ## v1.4.1528 - 2026-12-09 (Demo dei temi del Pro: la correzione della 1.4.1527 ora agisce davvero)
 - Demo dal vivo dei temi del Pro: con la 1.4.1527 restavano vuote («Template not found»), perché la demo si prepara appena il plugin parte, prima che si carichino la licenza e i temi del Pro. Ora le carica lei, e le pagine complete del tema si trovano o si scaricano.
 

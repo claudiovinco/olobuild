@@ -131,7 +131,8 @@ final class Olobuild_Temi_Pro {
         if ( ! file_exists( $base . '/.htaccess' ) ) file_put_contents( $base . '/.htaccess', "Require all denied\nDeny from all\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
 
         $dest  = self::cartella( $id );
-        $nuova = $dest . '.nuova-' . wp_generate_password( 6, false, false );
+        // Non wp_generate_password(): la demo scarica il tema appena il plugin parte, prima di pluggable.php.
+        $nuova = $dest . '.nuova-' . bin2hex( random_bytes( 3 ) );
         if ( ! wp_mkdir_p( $nuova ) ) return new WP_Error( 'olobuild_tema_pro_cartella', __( 'Non è stato possibile scrivere nella cartella dei caricamenti.', 'olobuild' ), [ 'status' => 500 ] );
         // I permessi di WordPress (0644/0755), qualunque sia la umask di chi importa (anche wp-cli da terminale).
         $pf = defined( 'FS_CHMOD_FILE' ) ? FS_CHMOD_FILE : 0644;

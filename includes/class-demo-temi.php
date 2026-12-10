@@ -464,7 +464,12 @@ class Olobuild_Demo_Temi {
         }
         $giu = Olobuild_Temi_Pro::scaricata( (string) $id, $scheda );
         if ( '' === $giu && Olobuild_Temi_Pro::permesso() ) {
-            $giu = Olobuild_Temi_Pro::scarica( (string) $id, $scheda );
+            // Un guasto nello scaricare non deve mai dare l'«errore critico» alla pagina della demo.
+            try {
+                $giu = Olobuild_Temi_Pro::scarica( (string) $id, $scheda );
+            } catch ( \Throwable $e ) {
+                $giu = '';
+            }
         }
         return is_string( $giu ) ? $giu : '';
     }
