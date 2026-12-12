@@ -23,6 +23,7 @@ class Olobuild_Icon_Tile extends Olobuild_Tile_Base {
         'link_url'        => '',
         'link_target'     => '_self',
         'link_label'      => '',
+        'alignment'       => 'center',
             'border'                  => [],
         'border_hover'            => [],
         'border_hover_duration'   => 300,
@@ -125,12 +126,20 @@ class Olobuild_Icon_Tile extends Olobuild_Tile_Base {
             }
         }
 
+        // Allineamento nella colonna (1.4.1530): prima l'icona era sempre centrata, e un'icona sotto un titolo
+        // allineato a sinistra restava in mezzo. Le classi uk-text-* di UIkit sono !important: anche per dispositivo.
+        $align       = in_array( $s['alignment'], [ 'left', 'center', 'right' ], true ) ? $s['alignment'] : 'center';
+        $align_class = 'uk-text-' . $align;
+        $anim_css   .= $this->css_per_dispositivo( $s, 'alignment', '.olo-icon.' . $uid, function ( $v ) {
+            return in_array( $v, [ 'left', 'center', 'right' ], true ) ? 'text-align:' . $v . ' !important' : '';
+        } );
+
         ob_start();
         if ( $anim_css ) {
             echo '<style>' . $anim_css . '</style>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- keyframe CSS from fixed literals scoped to the internally generated $uid
         }
         ?>
-        <div class="olo-icon uk-text-center <?php echo esc_attr( $uid ); ?>">
+        <div class="olo-icon <?php echo esc_attr( $align_class . ' ' . $uid ); ?>">
             <span class="olo-icon-wrap" style="<?php echo $wrapper_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- inline CSS assembled above from safe_color_css() whitelisted colours, intval()'d rotation, Olobuild_Tile_Utils::spacing_css() integer padding and fixed shape literals ?><?php echo $sfondo['has'] ? ';' . esc_attr( $sfondo['css_con_livelli'] ) : ''; ?>">
             <?php echo $sfondo['markup']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- background layers built by sfondo_elemento() from Olobuild_CSS_Builder::get_bg_html_markup() (esc_url/esc_attr inside) and a safe_color_css()-whitelisted overlay ?>
             <?php if ( ! empty( $s['link_url'] ) ) : ?>

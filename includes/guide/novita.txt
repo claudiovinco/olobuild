@@ -3,6 +3,9 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1530 - 2026-12-12 (L'Icona si allinea a sinistra, al centro o a destra)
+- Tile Icona: nuovo comando «Allineamento» nello Stile, zona «Disposizione» (sinistra, centro, destra, anche per dispositivo). Prima l'icona stava sempre al centro della colonna, anche sotto un titolo allineato a sinistra. Le icone che ci sono restano centrate come prima.
+
 ## v1.4.1529 - 2026-12-10 (Demo dei temi del Pro: niente più «errore critico» alla prima apertura)
 - Demo dal vivo dei temi del Pro: aperta la prima volta su un sito, una demo che doveva ancora scaricare le pagine del tema dava «Si è verificato un errore critico», perché il download partiva prima che WordPress fosse pronto. Ora le pagine si scaricano e la demo si vede subito; se il download non riesce, la demo non si blocca più.
 

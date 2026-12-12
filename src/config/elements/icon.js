@@ -20,6 +20,7 @@ export default {
     secondary_color: '',
     link_url: '',
     link_target: '_self',
+    alignment: 'center',
     shadow: 'none',
     border: { ...borderDefault },
     border_hover: { ...borderHoverDefault },
@@ -69,6 +70,13 @@ export default {
     ]},
     { key: 'tile_padding', label: t('Padding'), type: 'spacing', max: 60 },
     { key: 'rotation', label: t('Rotazione (°)'), type: 'range', min: -180, max: 180, step: 15 },
+
+    { type: 'separator', label: t('Disposizione') },
+    { key: 'alignment', label: t('Allineamento'), type: 'select', responsive: true, options: [
+      { value: 'left', label: t('Sinistra') },
+      { value: 'center', label: t('Centro') },
+      { value: 'right', label: t('Destra') },
+    ]},
 
     { type: 'separator', label: t('Hover') },
     { key: 'hover_animation', label: t('Animazione hover'), type: 'select', options: [
