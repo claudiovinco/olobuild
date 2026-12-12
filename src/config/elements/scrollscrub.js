@@ -142,6 +142,8 @@ export default {
         { key: 'text',        label: t('Testo'),                         type: 'editor', mode: 'block' },
         { key: 'media',       label: t('Immagine'),                      type: 'image' },
         { key: 'media_label', label: t('Etichetta segnaposto immagine'), type: 'text' },
+        { key: 'link',        label: t('Link'),                          type: 'link',
+          description: t('Tutta la card porta qui; si può ancora trascinare la fila.') },
       ],
     },
 

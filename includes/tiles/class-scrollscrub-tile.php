@@ -508,6 +508,17 @@ class Olobuild_Scrollscrub_Tile extends Olobuild_Tile_Base {
                 opacity: 0.45;
             }
 
+            /* Card con link: tutta cliccabile, la foto si avvicina appena al passaggio. */
+            .<?php echo $uid; ?> .olo-scrub__link { position: absolute; inset: 0; z-index: 3; border-radius: inherit; }
+            .<?php echo $uid; ?> .olo-scrub__link:focus-visible { outline: 2px solid var(--olo-color-primary); outline-offset: 3px; }
+            .<?php echo $uid; ?> .olo-scrub__item.has-link { cursor: pointer; }
+            .<?php echo $uid; ?> .olo-scrub__item.has-link .olo-scrub__media { overflow: hidden; }
+            .<?php echo $uid; ?> .olo-scrub__item.has-link .olo-scrub__media img { transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+            .<?php echo $uid; ?> .olo-scrub__item.has-link:hover .olo-scrub__media img,
+            .<?php echo $uid; ?> .olo-scrub__item.has-link:focus-within .olo-scrub__media img { transform: scale(1.045); }
+            @media (prefers-reduced-motion: reduce) {
+                .<?php echo $uid; ?> .olo-scrub__item.has-link .olo-scrub__media img { transition: none; transform: none; }
+            }
             .<?php echo $uid; ?> .olo-scrub__body {
                 position: relative;
                 padding: <?php echo esc_attr( $overlay ? '20px' : $pad_css ); ?>;
@@ -1058,6 +1069,7 @@ class Olobuild_Scrollscrub_Tile extends Olobuild_Tile_Base {
                                 $media_lbl = isset( $item['media_label'] ) ? (string) $item['media_label'] : '';
                                 $item_bg   = $this->safe_color_css( $item['color'] ?? '' );
                                 $item_txt  = $this->safe_color_css( $item['text_color'] ?? '' );
+                                $link      = isset( $item['link'] ) ? trim( (string) $item['link'] ) : '';
 
                                 // Testo: HTML pulito (Tiptap) o testo semplice
                                 $text_html = ( $text_raw !== '' && preg_match( '/<[a-z!\/][^>]*>/i', $text_raw ) )
@@ -1070,7 +1082,7 @@ class Olobuild_Scrollscrub_Tile extends Olobuild_Tile_Base {
 
                                 $num = str_pad( (string) ( $i + 1 ), 2, '0', STR_PAD_LEFT );
                             ?>
-                                <div class="olo-scrub__item olo-scrub__item--<?php echo intval( $i ); ?>"<?php echo $item_style ? ' style="' . esc_attr( $item_style ) . '"' : ''; ?>>
+                                <div class="olo-scrub__item olo-scrub__item--<?php echo intval( $i ); ?><?php echo $link !== '' ? ' has-link' : ''; ?>"<?php echo $item_style ? ' style="' . esc_attr( $item_style ) . '"' : ''; ?>>
                                     <div class="olo-scrub__media">
                                         <?php if ( $media !== '' ) : ?>
                                             <img src="<?php echo esc_url( $media ); ?>" alt="<?php echo esc_attr( $title ); ?>" loading="lazy" />
@@ -1094,6 +1106,13 @@ class Olobuild_Scrollscrub_Tile extends Olobuild_Tile_Base {
                                             <div class="olo-scrub__text" data-olo-editable="items.<?php echo intval( $i ); ?>.text" data-olo-richtext><?php echo $text_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitized above via safe_richtext_content() (wp_kses_post) or built from esc_html() + nl2br() ?></div>
                                         <?php endif; ?>
                                     </div>
+                                    <?php
+                                    // Link della voce (1.4.1531): tutta la card porta lì. Un velo-link sopra la card, non un
+                                    // <a> attorno: dentro possono esserci link del testo. Nel builder no, se no copre i
+                                    // testi da modificare sul posto.
+                                    if ( $link !== '' && ! $in_builder ) : ?>
+                                        <a class="olo-scrub__link" href="<?php echo esc_url( $link ); ?>"<?php echo $title !== '' ? ' aria-label="' . esc_attr( $title ) . '"' : ''; ?>></a>
+                                    <?php endif; ?>
                                 </div>
                             <?php endforeach; ?>
                         <?php endif; ?>
@@ -1628,7 +1647,9 @@ class Olobuild_Scrollscrub_Tile extends Olobuild_Tile_Base {
                     if ( e.pointerType !== 'mouse' || e.button !== 0 ) { return; }
                     if ( pinned || runMax() <= 0 ) { return; }
                     // Un comando dentro la card resta un comando: non lo si trascina via.
-                    if ( e.target && e.target.closest && e.target.closest( 'a, button, input, textarea, select, [contenteditable="true"]' ) ) { return; }
+                    // Il velo-link della card invece si trascina: il click dopo un trascinamento vero è fermato qui sotto.
+                    var cmd = e.target && e.target.closest ? e.target.closest( 'a, button, input, textarea, select, [contenteditable="true"]' ) : null;
+                    if ( cmd && ! cmd.classList.contains( 'olo-scrub__link' ) ) { return; }
                     dragging = true;
                     dragMoved = 0;
                     dragId = e.pointerId;

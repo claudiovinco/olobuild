@@ -3,6 +3,9 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1531 - 2026-12-12 (Le card dello Scroll Scrub portano dove vuoi)
+- Scroll Scrub: ogni voce ha un «Link». Tutta la card diventa cliccabile, la foto si avvicina appena al passaggio, e la fila si può ancora trascinare: lasciare la presa dopo un trascinamento non apre il link. Con i contenuti dinamici il link si prende dal permalink, così un nastro di articoli o di lavori porta a ognuno.
+
 ## v1.4.1530 - 2026-12-12 (L'Icona si allinea a sinistra, al centro o a destra)
 - Tile Icona: nuovo comando «Allineamento» nello Stile, zona «Disposizione» (sinistra, centro, destra, anche per dispositivo). Prima l'icona stava sempre al centro della colonna, anche sotto un titolo allineato a sinistra. Le icone che ci sono restano centrate come prima.
 
