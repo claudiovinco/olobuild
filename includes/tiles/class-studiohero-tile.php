@@ -238,6 +238,7 @@ class Olobuild_StudioHero_Tile extends Olobuild_Tile_Base {
 
         // ── KIT standard: sfondo completo (override del bg base SOLO se valorizzato) ──
         $bg_block = 'background:' . $bgcol . ';';
+        $bg_decl  = '';
         $bg_obj   = $s['bg'] ?? null;
         if ( is_array( $bg_obj ) && ! empty( $bg_obj['type'] ) && $bg_obj['type'] !== 'none' && class_exists( 'Olobuild_CSS_Builder' ) ) {
             $bg_decl = ( new Olobuild_CSS_Builder() )->get_bg_inline_css( $bg_obj );

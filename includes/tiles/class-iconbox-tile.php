@@ -58,6 +58,11 @@ class Olobuild_IconBox_Tile extends Olobuild_Tile_Base {
         $title_clr  = $this->safe_color_css( $s['title_color'] ?? '' );
         $link_clr   = $this->safe_color_css( $s['link_color'] ) ?: 'var(--olo-color-primary, #e1474f)';
         $icon_size  = floatval( $s['icon_size'] ) ?: 3;
+        // La grandezza è un multiplo (1–8, 1 = 20 px). Un valore oltre 10 è in pixel (i modelli di partenza
+        // scrivevano «48»): si converte, se no UIkit disegnava icone di 960 px.
+        if ( $icon_size > 10 ) {
+            $icon_size = min( 8, round( $icon_size / 20, 2 ) );
+        }
         $title_fs   = absint( $s['title_font_size'] ) ?: 20;
         $title_fw   = absint( $s['title_font_weight'] ) ?: 600;
         $align_class = 'uk-text-' . esc_attr( $s['alignment'] );

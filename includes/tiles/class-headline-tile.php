@@ -232,7 +232,8 @@ class Olobuild_Headline_Tile extends Olobuild_Tile_Base {
         }
         $hl_img   = is_string( $hl_img ) ? trim( $hl_img ) : '';
         $hl_icona = trim( (string) ( $s['icona'] ?? '' ) );
-        $hl_pos   = in_array( $s['icona_posizione'] ?? 'prima', [ 'prima', 'dopo', 'sopra' ], true ) ? $s['icona_posizione'] : 'prima';
+        $hl_pos   = $s['icona_posizione'] ?? 'prima';
+        $hl_pos   = in_array( $hl_pos, [ 'prima', 'dopo', 'sopra' ], true ) ? $hl_pos : 'prima';
         $hl_media = '';
         if ( '' !== $hl_img ) {
             $hl_media = '<img class="olo-hl-media" src="' . esc_url( $hl_img ) . '" alt="" loading="lazy" decoding="async">';

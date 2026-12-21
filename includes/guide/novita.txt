@@ -3,6 +3,10 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1532 - 2026-12-21 (Icone dei modelli di partenza della grandezza giusta)
+- Icon Box: nei modelli di partenza le icone uscivano enormi, perché la grandezza era scritta in pixel («48») e la tile la leggeva come multiplo. Ora i modelli usano il multiplo giusto e la tile riconosce da sé un valore in pixel (oltre 10) e lo converte.
+- Tolti quattro avvisi PHP che comparivano nel registro degli errori: Titolo senza posizione dell'icona salvata, Smear Hero e Studio Hero con lo sfondo di serie, intestazione SEO con un titolo vuoto.
+
 ## v1.4.1531 - 2026-12-12 (Le card dello Scroll Scrub portano dove vuoi)
 - Scroll Scrub: ogni voce ha un «Link». Tutta la card diventa cliccabile, la foto si avvicina appena al passaggio, e la fila si può ancora trascinare: lasciare la presa dopo un trascinamento non apre il link. Con i contenuti dinamici il link si prende dal permalink, così un nastro di articoli o di lavori porta a ognuno.
 

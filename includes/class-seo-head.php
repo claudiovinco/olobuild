@@ -1407,7 +1407,7 @@ class Olobuild_Seo_Head {
      * separatore. Prima lo ricalcolava a parte, con un altro separatore.
      */
     private function get_seo_title() {
-        return html_entity_decode( wp_get_document_title(), ENT_QUOTES, get_bloginfo( 'charset' ) );
+        return html_entity_decode( (string) wp_get_document_title(), ENT_QUOTES, get_bloginfo( 'charset' ) );
     }
 
     private function get_seo_description() {

@@ -92,6 +92,7 @@ class Olobuild_SmearHero_Tile extends Olobuild_Tile_Base {
         // Blocco background di default = colore base; se l'utente imposta il KIT "bg"
         // (solid/gradient/image/pattern/mesh/glow/crt) sostituisce l'intero blocco.
         $bg_block = 'background:' . $bg . ';';
+        $bg_decl  = '';
         $bg_obj   = $s['bg'] ?? null;
         if ( is_array( $bg_obj ) && ! empty( $bg_obj['type'] ) && $bg_obj['type'] !== 'none' && class_exists( 'Olobuild_CSS_Builder' ) ) {
             $bg_decl = ( new Olobuild_CSS_Builder() )->get_bg_inline_css( $bg_obj );
