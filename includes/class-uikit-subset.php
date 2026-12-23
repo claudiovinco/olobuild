@@ -332,6 +332,10 @@ class Olobuild_Uikit_Subset {
      * Classifica un gruppo di selettori in una famiglia uk-*.
      * Regola: i token (al netto di :not() e classi trasparenti) devono
      * appartenere tutti alla STESSA famiglia, altrimenti core.
+     *
+     * Si guarda un selettore alla volta: in `.uk-hidden,[hidden]`, `.uk-link,a`,
+     * `.uk-light a,.uk-light .uk-link` o `fieldset,p,ul` il selettore senza famiglia
+     * vale anche se la pagina non usa mai quel componente: tutto il gruppo sta nel core.
      */
     private static function classify( $head ) {
         if ( '' === $head || '@' === $head[0] ) {
@@ -339,29 +343,43 @@ class Olobuild_Uikit_Subset {
         }
         // :not(...) non determina l'appartenenza
         $clean = preg_replace( '/:not\([^)]*\)/', '', $head );
-        if ( ! preg_match_all( '/(?<![a-z0-9_-])uk-([a-z][a-z0-9-]*)/', $clean, $m ) ) {
-            // Stili base via selettori di ELEMENTO (form.less / table.less di UIkit)
-            if ( preg_match( '/(^|[\s,>+~(])(input|select|textarea|fieldset|legend|optgroup)\b/', $clean )
-                || false !== strpos( $clean, '[type=' ) || false !== strpos( $clean, '::placeholder' ) ) {
-                return 'form';
-            }
-            if ( preg_match( '/(^|[\s,>+~(])(table|caption|thead|tbody|tfoot)\b/', $clean ) ) {
-                return 'table';
-            }
-            return 'core';
-        }
         $families = [];
-        foreach ( $m[0] as $idx => $token ) {
-            if ( in_array( $token, self::TRANSPARENT, true ) ) {
-                continue;
+        foreach ( self::split_selectors( $clean ) as $selector ) {
+            $own = self::selector_families( $selector );
+            if ( empty( $own ) ) {
+                return 'core';
             }
-            $root = explode( '-', $m[1][ $idx ], 2 )[0];
-            $families[ $root ] = true;
-        }
-        if ( empty( $families ) ) {
-            return 'core';
+            $families += $own;
         }
         return ( 1 === count( $families ) ) ? array_key_first( $families ) : 'core';
+    }
+
+    /** Divide un gruppo di selettori alle virgole, non a quelle dentro :where(…) o :is(…). */
+    private static function split_selectors( $head ) {
+        $parts = preg_split( '/(\((?:[^()]++|(?1))*\))(*SKIP)(*FAIL)|,/', $head );
+        return is_array( $parts ) ? $parts : [ $head ];
+    }
+
+    /**
+     * Famiglie di un solo selettore ([ famiglia => true ]): quelle uk-* al netto delle
+     * classi trasparenti, oppure gli stili base di moduli e tabelle, che la scansione
+     * riconosce dai tag (form.less / table.less di UIkit).
+     */
+    private static function selector_families( $selector ) {
+        $families = [];
+        if ( preg_match_all( '/(?<![a-z0-9_-])uk-([a-z][a-z0-9-]*)/', $selector, $m ) ) {
+            foreach ( $m[0] as $idx => $token ) {
+                if ( ! in_array( $token, self::TRANSPARENT, true ) ) {
+                    $families[ explode( '-', $m[1][ $idx ], 2 )[0] ] = true;
+                }
+            }
+        } elseif ( preg_match( '/(^|[\s,>+~(])(input|select|textarea|fieldset|legend|optgroup)\b/', $selector )
+            || false !== strpos( $selector, '[type=' ) || false !== strpos( $selector, '::placeholder' ) ) {
+            $families['form'] = true;
+        } elseif ( preg_match( '/(^|[\s,>+~(])(table|caption|thead|tbody|tfoot)\b/', $selector ) ) {
+            $families['table'] = true;
+        }
+        return $families;
     }
 
     /* ─────────────────────────────────────────────

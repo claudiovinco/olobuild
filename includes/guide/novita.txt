@@ -3,6 +3,10 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1533 - 2026-12-23 (Le domande a fisarmonica tornano a chiudersi)
+- Impostazioni › Prestazioni › «UIkit subset»: con questa opzione accesa le tile a fisarmonica (Accordion, FAQ) mostravano tutte le risposte aperte, e un clic non le chiudeva. Al foglio di stile ridotto mancava la regola che nasconde i pannelli chiusi.
+- Lo stesso foglio poteva perdere anche altre regole generali: i colori dei link, le righe di separazione, i titoli, i margini di paragrafi ed elenchi. Ora ci sono sempre, e la pagina si vede uguale a quella col foglio intero. Il foglio si rifà da solo con l’aggiornamento.
+
 ## v1.4.1532 - 2026-12-21 (Icone dei modelli di partenza della grandezza giusta)
 - Icon Box: nei modelli di partenza le icone uscivano enormi, perché la grandezza era scritta in pixel («48») e la tile la leggeva come multiplo. Ora i modelli usano il multiplo giusto e la tile riconosce da sé un valore in pixel (oltre 10) e lo converte.
 - Tolti quattro avvisi PHP che comparivano nel registro degli errori: Titolo senza posizione dell'icona salvata, Smear Hero e Studio Hero con lo sfondo di serie, intestazione SEO con un titolo vuoto.
