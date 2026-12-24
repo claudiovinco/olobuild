@@ -3,6 +3,11 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1541 - 2026-12-24 (Pro Slider: le proporzioni dei livelli)
+- Pro Slider: nuovo comando «Proporzioni» nella posizione di ogni livello con larghezza e altezza. Con 1:1 un cerchio resta un cerchio e una foto quadrata resta quadrata su ogni schermo, anche negli slider alti quanto la finestra; ci sono 4:3, 3:2, 16:9, le versioni in verticale e «Su misura».
+- Pro Slider: con le proporzioni scelte basta la larghezza, l'altezza la segue; sulla tela le maniglie ridimensionano senza deformare.
+- Temi: Calce Pigmento, Sillage, Soffio, Zucchero a Velo, Fiori d'Arancio, Controtempo e Bialbero usano il nuovo comando nelle aperture, con composizioni curate anche per il tablet in verticale.
+
 ## v1.4.1540 - 2026-12-24 (Kemet: il disco del blu egizio)
 - Kemet: nell'apertura il disco del blu egizio e il suo anello dorato sono cerchi perfetti anche sugli schermi dei portatili piccoli.
 

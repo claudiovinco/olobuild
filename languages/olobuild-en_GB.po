@@ -61659,3 +61659,19 @@ msgstr "All in the middle of the column"
 #: 1.4.1534
 msgid "Tutti in fondo alla colonna"
 msgstr "All at the bottom of the column"
+
+#: 1.4.1541
+msgid "Libere"
+msgstr "Free"
+
+#: 1.4.1541
+msgid "1:1 (cerchio, quadrato)"
+msgstr "1:1 (circle, square)"
+
+#: 1.4.1541
+msgid "Proporzioni su misura, larghezza:altezza"
+msgstr "Custom proportions, width:height"
+
+#: 1.4.1541
+msgid "La forma mantiene queste proporzioni su ogni schermo: un cerchio resta un cerchio anche quando la finestra è più alta o più larga. Si regola la larghezza, l’altezza la segue; dove lo spazio non basta il livello si rimpicciolisce e resta al centro del suo posto."
+msgstr "The shape keeps these proportions on every screen: a circle stays a circle even when the window is taller or wider. You set the width and the height follows; where space is tight the layer shrinks and stays centered in its place."

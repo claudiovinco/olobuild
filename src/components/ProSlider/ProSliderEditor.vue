@@ -417,6 +417,7 @@
             :modo="modo"
             :selectedKeyframeId="selectedKeyframeId"
             :activeBreakpoint="activeBreakpoint"
+            :tela="{ w: canvasDesignWidth, h: activeSliderHeight }"
             :slideLayers="activeSlide?.layers || []"
             :scrollPreview="scrollPreview"
             @set-scroll-preview="fermaScorrimento(); scrollPreview = $event"

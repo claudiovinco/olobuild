@@ -265,6 +265,16 @@
   opacity: 0;
   box-sizing: border-box;
 }
+/* Proporzioni bloccate (1.4.1541): il livello è il più grande che sta nel suo riquadro (--mps-pw × --mps-ph, percentuali
+   della tela) con quel rapporto (--mps-pr), al centro. --mps-tw e --mps-th sono la tela in px, scritte dal JS. */
+.olo-proslider-layer.mps-prop {
+  --mps-pah: min(calc(var(--mps-ph) * var(--mps-th, 810px) / 100), calc(var(--mps-pw) * var(--mps-tw, 1440px) / 100 / var(--mps-pr)));
+  --mps-pmx: calc((var(--mps-pw) * var(--mps-tw, 1440px) / 100 - var(--mps-pah) * var(--mps-pr)) / 2);
+  --mps-pmy: calc((var(--mps-ph) * var(--mps-th, 810px) / 100 - var(--mps-pah)) / 2);
+  width: calc(var(--mps-pah) * var(--mps-pr));
+  height: var(--mps-pah);
+  margin: var(--mps-pmy) 0 0 var(--mps-pmx);
+}
 /* Blend-mode layers: fuori dal wrapper scalato per preservare mix-blend-mode */
 .mps-blend-layer {
   z-index: 3;

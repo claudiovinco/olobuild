@@ -355,6 +355,7 @@ function initSlider(container) {
     layerWraps.forEach(function (w) {
       qsa(w, ':scope > .olo-proslider-layer, :scope > .mps-stato > .olo-proslider-layer').forEach(function (el) {
         if (el.hasAttribute('data-timeline-name')) return; // in alto a sinistra per regola: lo posa la sua timeline
+        if (el.classList.contains('mps-prop')) return; // proporzioni bloccate: non si allunga, resta con la composizione
         var cs = getComputedStyle(el), t = frazione(cs.top, h0), hh = frazione(cs.height, h0), b = bordo(t, hh);
         if (b === 'pieno' && cerchio(cs)) return;
         if (!b && velo(el, cs)) b = t <= 0.02 ? 'velo-su' : (t + hh >= 0.98 ? 'velo-giu' : '');
@@ -408,9 +409,15 @@ function initSlider(container) {
       var globale = w.classList.contains('olo-proslider-global-layers');
       w.style.width = (globale ? f.w : slideDesignW) + 'px';
       w.style.height = layerDesignH + 'px';
+      // La tela in px per i livelli con le proporzioni bloccate (.mps-prop)
+      w.style.setProperty('--mps-tw', (globale ? f.w : slideDesignW) + 'px');
+      w.style.setProperty('--mps-th', layerDesignH + 'px');
       w.style.top = scarto + 'px';
       w.style.transform = 'scale(' + scaleX + ')';
     });
+    // I livelli con fusione stanno fuori dalla tela, sulla slide: la loro tela è la slide com'è sullo schermo.
+    container.style.setProperty('--mps-tw', (cardW || cw) + 'px');
+    container.style.setProperty('--mps-th', finalH + 'px');
     if (scenaFissa) scenaAPieno(altezza, finalH, scarto, scaleX);
     // I livelli con fusione stanno fuori dalla tela scalata (il transform isolerebbe la fusione): carattere,
     // spaziatura e padding si moltiplicano per --mps-k, che dentro la tela vale 1 (CSS). Prima il carattere
@@ -511,8 +518,10 @@ function initSlider(container) {
         g.ls.forEach(function (l) {
           if (!l.dx && !l.dy) return;
           l.el.setAttribute('data-mps-sp', '1');
-          if (l.dx) l.el.style.marginLeft = Math.round(l.dx) + 'px';
-          if (l.dy) l.el.style.marginTop = Math.round(l.dy) + 'px';
+          // con le proporzioni bloccate il margine tiene già il livello al centro del suo riquadro: si somma
+          var prop = l.el.classList.contains('mps-prop');
+          if (l.dx) l.el.style.marginLeft = prop ? 'calc(var(--mps-pmx) + ' + Math.round(l.dx) + 'px)' : Math.round(l.dx) + 'px';
+          if (l.dy) l.el.style.marginTop = prop ? 'calc(var(--mps-pmy) + ' + Math.round(l.dy) + 'px)' : Math.round(l.dy) + 'px';
         });
       });
       if (fermi.length) {

@@ -363,30 +363,39 @@
           <div>
             <label class="mps-label" :class="{ 'mb-text-yellow-400': isOverridden('x') }">X (%)</label>
             <div class="mb-flex mb-items-center mb-gap-2">
-              <NumberScrubber class="mb-flex-1" theme="dark" :modelValue="rv('x')" :min="0" :max="100" :step="0.5" emitAs="number" :sliderOnFocus="false" unit="%" :ariaLabel="t('X')" @update:modelValue="up('x', Math.round($event * 1000) / 1000)" />
+              <NumberScrubber class="mb-flex-1" theme="dark" :modelValue="posizioneVera('x')" :min="0" :max="100" :step="0.5" emitAs="number" :sliderOnFocus="false" unit="%" :ariaLabel="t('X')" @update:modelValue="cambiaPosizione('x', Math.round($event * 1000) / 1000)" />
               <button v-if="isOverridden('x')" @click="clearOverride('x')" class="mb-text-yellow-500 mb-text-[10px]" :title="t('Azzera')">&times;</button>
             </div>
           </div>
           <div>
             <label class="mps-label" :class="{ 'mb-text-yellow-400': isOverridden('y') }">Y (%)</label>
             <div class="mb-flex mb-items-center mb-gap-2">
-              <NumberScrubber class="mb-flex-1" theme="dark" :modelValue="rv('y')" :min="0" :max="100" :step="0.5" emitAs="number" :sliderOnFocus="false" unit="%" :ariaLabel="t('Y')" @update:modelValue="up('y', Math.round($event * 1000) / 1000)" />
+              <NumberScrubber class="mb-flex-1" theme="dark" :modelValue="posizioneVera('y')" :min="0" :max="100" :step="0.5" emitAs="number" :sliderOnFocus="false" unit="%" :ariaLabel="t('Y')" @update:modelValue="cambiaPosizione('y', Math.round($event * 1000) / 1000)" />
               <button v-if="isOverridden('y')" @click="clearOverride('y')" class="mb-text-yellow-500 mb-text-[10px]" :title="t('Azzera')">&times;</button>
             </div>
           </div>
           <div>
             <label class="mps-label" :class="{ 'mb-text-yellow-400': isOverridden('width') }">{{ t('Larghezza (%)') }}</label>
             <div class="mb-flex mb-items-center mb-gap-2">
-              <label class="mb-flex mb-items-center mb-gap-1 mb-text-[10px] mb-text-gray-400">
+              <label v-if="!rapporto" class="mb-flex mb-items-center mb-gap-1 mb-text-[10px] mb-text-gray-400">
                 <input type="checkbox" :checked="rv('width') === 'auto'" @change="up('width', $event.target.checked ? 'auto' : 50)" class="mb-rounded" /> Auto
               </label>
               <template v-if="rv('width') !== 'auto'">
-                <NumberScrubber class="mb-flex-1" theme="dark" :modelValue="rv('width')" :min="0" :max="400" :step="0.5" emitAs="number" :sliderOnFocus="false" unit="%" :ariaLabel="t('Larghezza (%)')" @update:modelValue="up('width', Math.round($event * 1000) / 1000)" />
+                <NumberScrubber class="mb-flex-1" theme="dark" :modelValue="rapporto ? misuraBloccata.larghezza : rv('width')" :min="0" :max="400" :step="0.5" emitAs="number" :sliderOnFocus="false" unit="%" :ariaLabel="t('Larghezza (%)')" @update:modelValue="cambiaLarghezza(Math.round($event * 1000) / 1000)" />
               </template>
-              <button v-if="isOverridden('width')" @click="clearOverride('width')" class="mb-text-yellow-500 mb-text-[10px]" :title="t('Azzera')">&times;</button>
+              <button v-if="isOverridden('width')" @click="azzeraLarghezza" class="mb-text-yellow-500 mb-text-[10px]" :title="t('Azzera')">&times;</button>
             </div>
           </div>
-          <div>
+          <!-- Proporzioni bloccate (1.4.1541): larghezza e altezza sono percentuali della tela, e la tela cambia forma con lo
+               schermo (di più negli slider alti quanto la finestra): un cerchio diventava un ovale. -->
+          <div v-if="misureInNumeri">
+            <label class="mps-label mb-flex mb-items-center mb-gap-1">{{ t('Proporzioni') }}<InfoTip :testo="t('La forma mantiene queste proporzioni su ogni schermo: un cerchio resta un cerchio anche quando la finestra è più alta o più larga. Si regola la larghezza, l’altezza la segue; dove lo spazio non basta il livello si rimpicciolisce e resta al centro del suo posto.')" :titolo="t('Proporzioni')" /></label>
+            <div class="mb-flex mb-items-center mb-gap-2">
+              <FieldSelect ui="dropdown" size="compact" theme="dark" class="mb-flex-1" :model-value="proporzioniScelte" :options="OPTS_PROPORZIONI" @update:model-value="scegliProporzioni" />
+              <input v-if="proporzioniScelte === 'misura'" :value="layer.proporzioni" @change="scriviProporzioni($event)" class="mps-input" style="width:84px" placeholder="3:4" :aria-label="t('Proporzioni su misura, larghezza:altezza')" />
+            </div>
+          </div>
+          <div v-if="!rapporto">
             <label class="mps-label" :class="{ 'mb-text-yellow-400': isOverridden('height') }">{{ t('Altezza (%)') }}</label>
             <div class="mb-flex mb-items-center mb-gap-2">
               <label class="mb-flex mb-items-center mb-gap-1 mb-text-[10px] mb-text-gray-400">
@@ -1517,7 +1526,7 @@ import { defaultTimeline, EASING_GROUPS } from './timelineUtils.js';
 import { dDaPunti } from './percorso.js';
 import lucideIconsLP from './lucideIconsSvg.js';
 import { t } from '@/i18n';
-import { nomeLivello, tappeDi, chiaviUsate, valoreSM, delLivello, dellaScena, SM_CHIAVI, statiDellaSlide, gruppiLivelli, nomeGruppo } from './livelloUtils.js';
+import { rapportoLivello, misuraNelRiquadro, nomeLivello, tappeDi, chiaviUsate, valoreSM, delLivello, dellaScena, SM_CHIAVI, statiDellaSlide, gruppiLivelli, nomeGruppo } from './livelloUtils.js';
 
 // Slide dagli articoli (1.4.1457): i pulsanti dei dati dell'articolo si vedono solo quando sono accese
 const contenuti = useContenutiSlider();
@@ -1529,6 +1538,8 @@ const props = defineProps({
   layer: { type: Object, default: null },
   selectedKeyframeId: { type: String, default: null },
   activeBreakpoint: { type: String, default: 'desktop' },
+  // la tela dello schermo scelto, in px (1.4.1541): serve alle proporzioni bloccate
+  tela: { type: Object, default: () => ({ w: 1440, h: 600 }) },
   slideLayers: { type: Array, default: () => [] },
   // Anteprima dello scorrimento dell'editor (0–100 o null): le tappe del movimento la leggono e la spostano.
   scrollPreview: { type: Number, default: null },
@@ -1865,6 +1876,76 @@ const loopAnimGroups = [
 
 function up(key, val) {
   emit('update', key, val);
+}
+
+// ── Proporzioni bloccate (1.4.1541) ──
+const OPTS_PROPORZIONI = [
+  { value: '', label: t('Libere') },
+  { value: '1:1', label: t('1:1 (cerchio, quadrato)') },
+  ...['4:3', '3:2', '16:9', '3:4', '2:3', '9:16'].map((v) => ({ value: v, label: v })),
+  { value: 'misura', label: t('Su misura') },
+];
+const numero = (v) => v !== 'auto' && Number.isFinite(parseFloat(v));
+const misureInNumeri = computed(() => numero(props.layer?.width) && numero(props.layer?.height));
+const rapporto = computed(() => rapportoLivello(props.layer));
+const suMisura = ref(null); // il livello su cui si è scelto «Su misura»: si parte dalle proporzioni che ha già
+const proporzioniScelte = computed(() => {
+  const v = props.layer?.proporzioni || '';
+  if (v && suMisura.value === props.layer?.id) return 'misura';
+  return OPTS_PROPORZIONI.some((o) => o.value === v) ? v : 'misura';
+});
+// com'è adesso sulla tela: misura vera in px e in percentuale, e il suo angolo (non quello del riquadro)
+function misuraConRapporto(r) {
+  const { w: cw, h: ch } = props.tela;
+  const m = misuraNelRiquadro(rv('width'), rv('height'), r, cw, ch);
+  return { larghezza: r2(m.w / cw * 100), altezza: r2(m.h / ch * 100), x: r2((Number(rv('x')) || 0) + m.mx / cw * 100), y: r2((Number(rv('y')) || 0) + m.my / ch * 100) };
+}
+const r2 = (v) => Math.round(v * 100) / 100;
+const misuraBloccata = computed(() => (rapporto.value ? misuraConRapporto(rapporto.value) : { larghezza: 0, altezza: 0, x: 0, y: 0 }));
+// il riquadro si stringe attorno alla misura vera. Con la linea del tempo la posizione è dei fotogrammi: resta com'è.
+function scriviRiquadro(m) {
+  if (!hasTimeline.value) { up('x', m.x); up('y', m.y); }
+  up('width', m.larghezza); up('height', m.altezza);
+}
+function scegliProporzioni(v) {
+  const prima = misuraBloccata.value, bloccate = rapporto.value > 0;
+  suMisura.value = v === 'misura' ? props.layer?.id : null;
+  if (v === '') {
+    up('proporzioni', '');
+    if (bloccate) scriviRiquadro(prima); // resta grande com'era
+    return;
+  }
+  if (v === 'misura') {
+    if (bloccate) return;
+    const px = (perc, lato) => Math.max(1, Math.round(perc / 100 * lato));
+    up('proporzioni', `${px(rv('width'), props.tela.w)}:${px(rv('height'), props.tela.h)}`);
+    return;
+  }
+  const [a, b] = v.split(':').map(Number);
+  const m = misuraConRapporto(a / b);
+  up('proporzioni', v);
+  if (!hasTimeline.value) scriviRiquadro(m);
+}
+function scriviProporzioni(e) {
+  const v = e.target.value.trim().replace(/\s*[:/x×]\s*/i, ':').replace(/,/g, '.');
+  if (rapportoLivello({ proporzioni: v, width: 1, height: 1 })) up('proporzioni', v);
+  else e.target.value = props.layer?.proporzioni || '';
+}
+// con le proporzioni bloccate la larghezza porta con sé l'altezza
+function cambiaLarghezza(v) {
+  if (!rapporto.value) { up('width', v); return; }
+  const m = misuraBloccata.value;
+  scriviRiquadro({ ...m, larghezza: v, altezza: r2(v / 100 * props.tela.w / rapporto.value / props.tela.h * 100) });
+}
+// X e Y sono l'angolo della forma che si vede, non quello del riquadro (con la linea del tempo la posizione è dei fotogrammi)
+function posizioneVera(k) { return rapporto.value && !hasTimeline.value ? misuraBloccata.value[k] : rv(k); }
+function cambiaPosizione(k, v) {
+  if (rapporto.value && !hasTimeline.value) scriviRiquadro({ ...misuraBloccata.value, [k]: v });
+  else up(k, v);
+}
+function azzeraLarghezza() {
+  clearOverride('width');
+  if (rapporto.value) clearOverride('height');
 }
 
 // ── «Segue il colore di uno stato» (1.4.1435) ──

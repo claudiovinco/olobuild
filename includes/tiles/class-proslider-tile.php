@@ -780,6 +780,23 @@ class Olobuild_ProSlider_Tile extends Olobuild_Tile_Base {
 
     /* ─── Layer ────────────────────────────────────────────── */
 
+    /**
+     * Le proporzioni bloccate di un livello («1:1», «16:9», «3:100»…) come larghezza / altezza, 0 se sono libere.
+     * Larghezza e altezza sono percentuali della tela, e in uno slider alto quanto lo schermo la tela cambia forma con la
+     * finestra: su un tablet in verticale un cerchio diventava una pillola. Con le proporzioni il livello sta nel suo
+     * riquadro (larghezza × altezza), il più grande possibile e al centro: .mps-prop in olo-proslider.css.
+     */
+    private function rapporto_livello( $layer ) {
+        $v = $layer['proporzioni'] ?? '';
+        if ( ! is_string( $v ) || ! preg_match( '/^(\d{1,5}(?:\.\d{1,3})?):(\d{1,5}(?:\.\d{1,3})?)$/', trim( $v ), $m ) ) {
+            return 0;
+        }
+        if ( ! is_numeric( $layer['width'] ?? null ) || ! is_numeric( $layer['height'] ?? null ) || floatval( $m[1] ) <= 0 || floatval( $m[2] ) <= 0 ) {
+            return 0;
+        }
+        return round( floatval( $m[1] ) / floatval( $m[2] ), 5 );
+    }
+
     private function render_layer( $layer, $outside_wrap = false ) {
         $type = $layer['type'] ?? 'text';
         $has_timeline = $this->layer_has_timeline( $layer );
@@ -796,8 +813,12 @@ class Olobuild_ProSlider_Tile extends Olobuild_Tile_Base {
         } else {
             $style = 'left:' . $x . '%;top:' . $y . '%;';
         }
+        // Proporzioni bloccate (1.4.1541): larghezza e altezza passano come numeri, la misura la calcola il foglio di stile.
+        $rapporto = $this->rapporto_livello( $layer );
         // For image layers with auto dimensions, default to 100% so the image fills the slide
-        if ( $type === 'image' && $w === 'auto' && $h === 'auto' ) {
+        if ( $rapporto > 0 ) {
+            $style .= '--mps-pw:' . floatval( $w ) . ';--mps-ph:' . floatval( $h ) . ';--mps-pr:' . $rapporto . ';';
+        } elseif ( $type === 'image' && $w === 'auto' && $h === 'auto' ) {
             $style .= 'width:100%;height:100%;';
         } else {
             $style .= $w !== 'auto' ? 'width:' . floatval( $w ) . '%;' : '';
@@ -862,7 +883,7 @@ class Olobuild_ProSlider_Tile extends Olobuild_Tile_Base {
 
         // Layer unique class (used for responsive CSS + hover)
         $lay_id      = preg_replace( '/[^a-zA-Z0-9_-]/', '', $layer['id'] ?? 'layer' );
-        $layer_class = ' mps-layer-' . $lay_id;
+        $layer_class = ' mps-layer-' . $lay_id . ( $rapporto > 0 ? ' mps-prop' : '' );
 
         // Hover effect CSS
         $hover_css  = '';
@@ -2185,6 +2206,8 @@ class Olobuild_ProSlider_Tile extends Olobuild_Tile_Base {
                     // il display:none sta nelle regole per fascia di visibilita_css().
                     if ( ! $this->visibile_nel_formato( $layer, $bp_name ) ) continue;
                     {
+                        // Proporzioni bloccate: lo schermo cambia il riquadro, non la misura (.mps-prop la ricalcola).
+                        $con_rapporto = $this->rapporto_livello( $layer ) > 0;
                         if ( isset( $ov['x'] ) ) {
                             $props .= 'left:' . floatval( $ov['x'] ) . '%!important;';
                         }
@@ -2195,14 +2218,14 @@ class Olobuild_ProSlider_Tile extends Olobuild_Tile_Base {
                             if ( $ov['width'] === 'auto' ) {
                                 $props .= 'width:auto!important;';
                             } else {
-                                $props .= 'width:' . floatval( $ov['width'] ) . '%!important;';
+                                $props .= $con_rapporto ? '--mps-pw:' . floatval( $ov['width'] ) . '!important;' : 'width:' . floatval( $ov['width'] ) . '%!important;';
                             }
                         }
                         if ( isset( $ov['height'] ) ) {
                             if ( $ov['height'] === 'auto' ) {
                                 $props .= 'height:auto!important;';
                             } else {
-                                $props .= 'height:' . floatval( $ov['height'] ) . '%!important;';
+                                $props .= $con_rapporto ? '--mps-ph:' . floatval( $ov['height'] ) . '!important;' : 'height:' . floatval( $ov['height'] ) . '%!important;';
                             }
                         }
                     }

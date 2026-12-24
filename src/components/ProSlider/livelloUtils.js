@@ -12,6 +12,22 @@
  */
 import { t } from '@/i18n';
 
+/** Le proporzioni bloccate di un livello («1:1», «16:9», «3:100») come larghezza / altezza, 0 se libere: gemella di
+ *  rapporto_livello() del PHP. */
+export function rapportoLivello(l) {
+  const m = /^(\d{1,5}(?:\.\d{1,3})?):(\d{1,5}(?:\.\d{1,3})?)$/.exec(String(l?.proporzioni || '').trim());
+  if (!m || !(+m[1] > 0) || !(+m[2] > 0) || !Number.isFinite(parseFloat(l.width)) || !Number.isFinite(parseFloat(l.height))) return 0;
+  return +m[1] / +m[2];
+}
+
+/** La misura in px, sulla tela larga cw e alta ch, di un livello con le proporzioni bloccate: il più grande che sta nel
+ *  suo riquadro (larghezza × altezza in percentuale), al centro (mx, my). Gemella di .mps-prop in olo-proslider.css. */
+export function misuraNelRiquadro(larghezza, altezza, rapporto, cw, ch) {
+  const lw = (Number(larghezza) || 0) * cw / 100, lh = (Number(altezza) || 0) * ch / 100;
+  const h = Math.min(lh, lw / rapporto), w = h * rapporto;
+  return { w, h, mx: (lw - w) / 2, my: (lh - h) / 2 };
+}
+
 /** Le grandezze che il movimento con lo scorrimento sa muovere (le stesse del PHP, scroll_move_attr()). */
 export const SM_CHIAVI = ['x', 'y', 's', 'sx', 'sy', 'r', 'rx', 'ry', 'o', 'mt', 'mr', 'mb', 'ml', 'wdth', 'wght'];
 

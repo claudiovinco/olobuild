@@ -182,7 +182,7 @@ import { svgIcona } from './iconeMie.js';
 import InfoTip from '../Builder/InfoTip.vue';
 import { useStylesStore } from '@/stores/styles';
 import { t } from '@/i18n';
-import { statoSM, statoVale, stileComandi, testoSicuro } from './livelloUtils.js';
+import { statoSM, statoVale, stileComandi, testoSicuro, rapportoLivello, misuraNelRiquadro } from './livelloUtils.js';
 import { disegnoRicolorato } from './disegni.js';
 import { useContenutiSlider, conEsempio, conEsempioTesto } from './datiArticolo.js';
 import { templateColorTokens } from '@/utils/colorToken';
@@ -470,6 +470,17 @@ function layerStyleStato(l) {
   return st;
 }
 
+// Larghezza e altezza di un livello sulla tela: percentuali o, con le proporzioni bloccate (1.4.1541), la misura che sta
+// nel suo riquadro, al centro (come .mps-prop sul sito).
+function misuraLivello(l, rl) {
+  const rapporto = rapportoLivello(l);
+  if (rapporto && rl.width !== 'auto' && rl.height !== 'auto') {
+    const m = misuraNelRiquadro(rl.width, rl.height, rapporto, CANVAS_W.value, canvasH.value);
+    return { width: m.w + 'px', height: m.h + 'px', marginLeft: m.mx + 'px', marginTop: m.my + 'px' };
+  }
+  return { width: rl.width === 'auto' ? 'auto' : rl.width + '%', height: rl.height === 'auto' ? 'auto' : rl.height + '%' };
+}
+
 function layerStyleBase(l) {
   const rl = resolveLayerValues(l);
   // Nascondi layer se visible === false nel breakpoint
@@ -487,8 +498,6 @@ function layerStyleBase(l) {
     const playhead = props.timelinePlayhead != null ? props.timelinePlayhead : 0;
     const interp = interpolateAtTime(l.timeline, Math.max(0, playhead - (l.timeline.delay || 0)));
     if (interp) {
-      const w = rl.width === 'auto' ? 'auto' : rl.width + '%';
-      const h = rl.height === 'auto' ? 'auto' : rl.height + '%';
       const tx = (interp.x / 100) * CANVAS_W.value;
       const ty = (interp.y / 100) * canvasH.value;
       const rx = interp.rotationX ?? 0;
@@ -518,8 +527,7 @@ function layerStyleBase(l) {
       const st = {
         left: '0',
         top: '0',
-        width: w,
-        height: h,
+        ...misuraLivello(l, rl),
         opacity: (interp.opacity ?? 100) / 100,
         transform,
         filter: filterParts.length > 0 ? filterParts.join(' ') : 'none',
@@ -535,8 +543,7 @@ function layerStyleBase(l) {
   const st = {
     left: rl.x + '%',
     top: rl.y + '%',
-    width: rl.width === 'auto' ? 'auto' : rl.width + '%',
-    height: rl.height === 'auto' ? 'auto' : rl.height + '%',
+    ...misuraLivello(l, rl),
     opacity: (rl.opacity ?? 100) / 100,
     zIndex: 2,
   };
@@ -838,7 +845,17 @@ function startResize(e, layer, handle) {
       if (origH === null) origH = 10;
     }
   }
+  // Proporzioni bloccate (1.4.1541): si parte da com'è sullo schermo che si sta guardando (misura e angolo veri, non il
+  // riquadro) e si ridimensiona tenendo il rapporto.
+  const vista = resolveLayerValues(layer);
+  const rapporto = rapportoLivello(layer);
+  let prop = null;
+  if (rapporto && vista.width !== 'auto' && vista.height !== 'auto') {
+    const m = misuraNelRiquadro(vista.width, vista.height, rapporto, CANVAS_W.value, canvasH.value);
+    prop = { rapporto, w: m.w, h: m.h, x: (Number(vista.x) || 0) + (m.mx / CANVAS_W.value) * 100, y: (Number(vista.y) || 0) + (m.my / canvasH.value) * 100 };
+  }
   dragState = {
+    prop,
     layerId: layer.id,
     startX: e.clientX,
     startY: e.clientY,
@@ -903,6 +920,20 @@ function onPointerMove(e) {
     const h = dragState.handle;
     const updates = {};
 
+    if (dragState.prop) {
+      const p = dragState.prop;
+      const r2 = (v) => Math.round(v * 100) / 100;
+      // dai lati e dagli angoli comanda la larghezza, da sopra e da sotto l'altezza; l'altra misura segue
+      let w = h.includes('e') ? p.w + dx : h.includes('w') ? p.w - dx : (h === 's' ? p.h + dy : p.h - dy) * p.rapporto;
+      w = Math.max(6, 6 * p.rapporto, w);
+      const alt = w / p.rapporto;
+      updates.width = r2((w / CANVAS_W.value) * 100);
+      updates.height = r2((alt / canvasH.value) * 100);
+      updates.x = r2(p.x + (h.includes('w') ? ((p.w - w) / CANVAS_W.value) * 100 : 0));
+      updates.y = r2(p.y + (h.includes('n') ? ((p.h - alt) / canvasH.value) * 100 : 0));
+      emit('update-layer', dragState.layerId, updates);
+      return;
+    }
     if (h.includes('e')) updates.width = round1(Math.max(5, dragState.origW + pctX));
     if (h.includes('w')) {
       updates.width = round1(Math.max(5, dragState.origW - pctX));

@@ -62857,3 +62857,19 @@ msgstr "Alle in der Spaltenmitte"
 #: 1.4.1534
 msgid "Tutti in fondo alla colonna"
 msgstr "Alle unten in der Spalte"
+
+#: 1.4.1541
+msgid "Libere"
+msgstr "Frei"
+
+#: 1.4.1541
+msgid "1:1 (cerchio, quadrato)"
+msgstr "1:1 (Kreis, Quadrat)"
+
+#: 1.4.1541
+msgid "Proporzioni su misura, larghezza:altezza"
+msgstr "Eigenes Seitenverhältnis, Breite:Höhe"
+
+#: 1.4.1541
+msgid "La forma mantiene queste proporzioni su ogni schermo: un cerchio resta un cerchio anche quando la finestra è più alta o più larga. Si regola la larghezza, l’altezza la segue; dove lo spazio non basta il livello si rimpicciolisce e resta al centro del suo posto."
+msgstr "Die Form behält dieses Seitenverhältnis auf jedem Bildschirm: Ein Kreis bleibt ein Kreis, auch wenn das Fenster höher oder breiter ist. Du stellst die Breite ein, die Höhe folgt; wo der Platz nicht reicht, wird die Ebene kleiner und bleibt in der Mitte ihres Platzes."

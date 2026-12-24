@@ -62821,3 +62821,19 @@ msgstr "Tous au centre de la colonne"
 #: 1.4.1534
 msgid "Tutti in fondo alla colonna"
 msgstr "Tous en bas de la colonne"
+
+#: 1.4.1541
+msgid "Libere"
+msgstr "Libres"
+
+#: 1.4.1541
+msgid "1:1 (cerchio, quadrato)"
+msgstr "1:1 (cercle, carré)"
+
+#: 1.4.1541
+msgid "Proporzioni su misura, larghezza:altezza"
+msgstr "Proportions sur mesure, largeur:hauteur"
+
+#: 1.4.1541
+msgid "La forma mantiene queste proporzioni su ogni schermo: un cerchio resta un cerchio anche quando la finestra è più alta o più larga. Si regola la larghezza, l’altezza la segue; dove lo spazio non basta il livello si rimpicciolisce e resta al centro del suo posto."
+msgstr "La forme garde ces proportions sur tous les écrans : un cercle reste un cercle même quand la fenêtre est plus haute ou plus large. On règle la largeur, la hauteur suit ; là où la place manque, le calque se réduit et reste au centre de son emplacement."
