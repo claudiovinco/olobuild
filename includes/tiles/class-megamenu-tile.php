@@ -3976,10 +3976,15 @@ class Olobuild_MegaMenu_Tile extends Olobuild_Tile_Base {
                     fs: mmNome.style.getPropertyValue("font-size"), fsP: mmNome.style.getPropertyPriority("font-size"),
                     ls: mmNome.style.getPropertyValue("letter-spacing"), lsP: mmNome.style.getPropertyPriority("letter-spacing")
                 };
-                /* quanto stringere per starci (larghezza disponibile / larghezza del nome), 0 = ci sta */
+                /* quanto stringere per starci (larghezza disponibile / larghezza del nome), 0 = ci sta. In frazioni di
+                   pixel: con gli interi di scrollWidth un nome più largo di 0,2 px passava per buono e usciva coi puntini */
+                var mmTesto = document.createRange();
+                mmTesto.selectNodeContents(mmNome);
                 var misuraNome = function () {
-                    if (!Math.max(0, mmNome.scrollWidth - mmNome.clientWidth - 1)) { return 0; }
-                    return mmNome.clientWidth / mmNome.scrollWidth;
+                    var posto = mmNome.getBoundingClientRect().width;
+                    var largo = Math.max(mmTesto.getBoundingClientRect().width, mmNome.scrollWidth - 1);
+                    if (!Math.max(0, largo - posto - 0.05)) { return 0; }
+                    return posto / largo;
                 };
                 /* con «riduci movimento» il foglio dell'accessibilità dà a tutti una transizione di 0,01 ms: la misura
                    leggeva ancora il carattere di prima e il nome scendeva a 11 px, tagliato */

@@ -3,6 +3,9 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1538 - 2026-12-24 (Mega Menu: il nome del marchio su misura)
+- Mega Menu: sul telefono il nome del marchio si adatta allo spazio con una misura più fine, così si legge sempre fino all'ultima lettera.
+
 ## v1.4.1537 - 2026-12-24 (Mega Menu: il nome del marchio sul telefono)
 - Mega Menu: sul telefono il nome del marchio nella testata ha la stessa grandezza e si legge per intero anche con «riduci movimento» attivo sul dispositivo.
 
