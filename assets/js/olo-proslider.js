@@ -1882,7 +1882,8 @@ function initSlider(container) {
   // l'uscita dello slider dalla finestra. Ogni livello lo legge nel suo tratto (inizio, fine) e passa da una tappa
   // all'altra; i valori vanno sulle proprietà singole translate, scale e rotate, che si sommano al transform delle
   // animazioni d'ingresso senza toccarlo, e l'opacità su un filtro. Gli spostamenti sono in px della tela del computer
-  // (1440): sulle tele più strette si riducono in proporzione. Con «riduci il movimento» i livelli restano alla prima tappa.
+  // (1440): sulle tele più strette si riducono in proporzione. Con «riduci il movimento» la scena ferma in cima passa di colpo da una
+  // composizione finita all'altra (trovaPose), quella legata all'uscita dello slider resta alla prima tappa.
   //
   // Fluidità (Ti Consiglia, 13 nov 2026: su telefono e tablet lo zoom scattava, sul computer no):
   // - dove il browser sa legare un'animazione allo scorrimento (ViewTimeline: Chrome 115, Safari 26) le tappe diventano
@@ -2006,12 +2007,66 @@ function initSlider(container) {
         if (pr && pr.catch) pr.catch(function () {});
       }
     }
+    // «Riduci il movimento»: i punti della scena (0–100) in cui la composizione è finita, cioè nessuna scritta sta
+    // entrando o uscendo e il resto è il più fermo possibile. Bloccata al punto 0 la scena non mostrava mai ciò che
+    // compare dopo (24 dic 2026: il foglio bianco di Pennino, il conto e il pulsante di Spiedo).
+    var pose = null;
+    function trovaPose() {
+      var costo = [], p, i;
+      mobili.forEach(function (m) {
+        m.parla = !!(m.el.textContent || '').trim();
+        // i tratti in cui il livello cambia, in punti della scena
+        m.cambi = [];
+        for (var j = 0; j < m.d.t.length - 1; j++) {
+          var a = dellaScena(m.d, m.d.t[j].p), b = dellaScena(m.d, m.d.t[j + 1].p);
+          if (b - a > 0.01 && JSON.stringify(m.d.t[j].v) !== JSON.stringify(m.d.t[j + 1].v)) m.cambi.push([a, b]);
+        }
+      });
+      function opaco(m, q) { return m.conO ? valore(m.d.t, delLivello(m.d, q), 'o', m.d.c) : 100; }
+      // una scritta che sfuma pesa molto, una già piena o un disegno che si spostano poco, una deriva lenta quasi niente
+      for (p = 0; p <= 100; p++) {
+        costo[p] = 0;
+        mobili.forEach(function (m) {
+          m.cambi.forEach(function (t) {
+            if (p <= t[0] + 0.01 || p >= t[1] - 0.01) return;
+            var o = opaco(m, p);
+            if (o > 5) costo[p] += m.parla && o < 90 ? 10 : (t[1] - t[0] > 40 ? 0.1 : (m.parla ? 2 : 1));
+          });
+        });
+      }
+      // il centro di ogni tratto più quieto di ciò che ha intorno
+      var scelte = [{ p: 0, c: -1 }, { p: 100, c: -1 }];
+      for (p = 0; p <= 100; p = i) {
+        for (i = p + 1; i <= 100 && Math.abs(costo[i] - costo[p]) < 0.01; i++);
+        if (costo[p] < 10 && (p === 0 || costo[p - 1] > costo[p]) && (i > 100 || costo[i] > costo[p])) {
+          scelte.push({ p: Math.round((p + i - 1) / 2), c: costo[p] });
+        }
+      }
+      // ogni scritta deve essere piena in almeno una posa
+      mobili.forEach(function (m) {
+        if (!m.parla || !m.conO || scelte.some(function (s) { return opaco(m, s.p) >= 90; })) return;
+        var piena = [];
+        for (var q = 0; q <= 100; q++) if (opaco(m, q) >= 90) piena.push(q);
+        if (piena.length) scelte.push({ p: piena[Math.floor(piena.length / 2)], c: 0 });
+      });
+      // due pose vicine sono la stessa: resta la più quieta
+      scelte.sort(function (a, b) { return a.c - b.c || a.p - b.p; });
+      return scelte.reduce(function (tenute, s) {
+        if (!tenute.some(function (t) { return Math.abs(t - s.p) < 5; })) tenute.push(s.p);
+        return tenute;
+      }, []);
+    }
+    function posa(p) {
+      if (!pose) pose = trovaPose();
+      return pose.reduce(function (v, q) { return Math.abs(q - p) < Math.abs(v - p) ? q : v; });
+    }
     function avanzamento() {
       var r = (avvolto || container).getBoundingClientRect();
       var vh = window.innerHeight || 800;
       if (r.bottom < -vh || r.top > vh * 2) return null;
       var p = avvolto ? -r.top / Math.max(1, avvolto.offsetHeight - container.offsetHeight) : -r.top / Math.max(1, r.height);
-      return menoMoto ? 0 : Math.max(0, Math.min(1, p)) * 100;
+      if (menoMoto) return avvolto ? posa(Math.max(0, Math.min(1, p)) * 100) : 0;
+      return Math.max(0, Math.min(1, p)) * 100;
     }
 
     // ── col compositore: un'animazione del browser per livello, legata allo scorrimento ──
