@@ -261,7 +261,11 @@ class Negozio:
                                # inclinato: il Pro Slider non ha la rotazione fissa, la dà il movimento tenuto fermo
                                **({'scrollMove': {'inizio': 0, 'fine': 100, 'da': {'r': bollino_giro}, 'a': {'r': bollino_giro}}}
                                   if bollino_giro else {}),
-                               responsive={'mobile': {'x': 72, 'y': 5, 'width': 22, 'height': 22, 'fontSize': m(24)}}))
+                               # tondo in ogni formato: la tela cambia forma (1240 × H sul portatile, 1024 × 500 sul tablet) e
+                               # l'altezza in percentuale va rifatta, con lo stesso centro
+                               responsive={**{k: {'height': round(10.42 * l / a, 2), 'y': round(50 - 5.21 * l / a, 2)}
+                                              for k, l, a in (('notebook', 1240, H), ('tablet', 1024, 500))},
+                                           'mobile': {'x': 72, 'y': 5, 'width': 22, 'height': 22, 'fontSize': m(24)}}))
         return K.diapositiva(sid, sfondo, L, durata=6500)
 
     def vetrina(self, t, slides, transizione='fade', **opz):

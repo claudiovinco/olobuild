@@ -3,6 +3,12 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1539 - 2026-12-24 (Temi: sezioni a tutto schermo più ricche e bollini tondi)
+- Pennino: il titolo delle categorie sta accanto a sei fotografie grandi, e la pagina che si gira riempie tutto lo schermo.
+- Spiedo e Madia: i due riquadri con le offerte sono alti quanto lo schermo, sul computer e sul tablet. In Spiedo il passaggio a strappo porta dai riquadri alle offerte del giorno.
+- Tacet: i quattro passi hanno titoli più grandi e più spazio, e sul tablet stanno uno sotto l'altro.
+- Temi negozio: il bollino dello sconto nel Pro Slider è un cerchio perfetto su computer, portatile, tablet e telefono.
+
 ## v1.4.1538 - 2026-12-24 (Mega Menu: il nome del marchio su misura)
 - Mega Menu: sul telefono il nome del marchio si adatta allo spazio con una misura più fine, così si legge sempre fino all'ultima lettera.
 
