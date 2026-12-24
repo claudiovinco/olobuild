@@ -62817,3 +62817,43 @@ msgstr "Seiten der Themes"
 #: 1.4.1518
 msgid "Pagina %s"
 msgstr "Seite %s"
+
+#: 1.4.1534
+msgid "Affioramento"
+msgstr "Auftauchen"
+
+#: 1.4.1534
+msgid "Apertura della foto"
+msgstr "Foto öffnet sich"
+
+#: 1.4.1534
+msgid "Crescita lenta"
+msgstr "Langsames Wachsen"
+
+#: 1.4.1534
+msgid "Inclinazione morbida"
+msgstr "Sanfte Neigung"
+
+#: 1.4.1534
+msgid "Svelamento da sinistra"
+msgstr "Enthüllen von links"
+
+#: 1.4.1534
+msgid "Svelamento dal basso"
+msgstr "Enthüllen von unten"
+
+#: 1.4.1534
+msgid "Svelamento dal centro"
+msgstr "Enthüllen aus der Mitte"
+
+#: 1.4.1534
+msgid "Svelamento dall'alto"
+msgstr "Enthüllen von oben"
+
+#: 1.4.1534
+msgid "Tutti al centro della colonna"
+msgstr "Alle in der Spaltenmitte"
+
+#: 1.4.1534
+msgid "Tutti in fondo alla colonna"
+msgstr "Alle unten in der Spalte"

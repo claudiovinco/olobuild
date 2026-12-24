@@ -343,7 +343,9 @@ for (const f of fs.readdirSync(path.join(ROOT, 'includes/tiles')).filter((x) => 
   if (m) phpPerTipo[m[1]] = src;
 }
 const leggePerDispositivo = (php, k) => php.includes(k + '_tablet') || php.includes(k + '_mobile')
-  || php.includes("'" + k + "_' .") || php.includes("'" + k + "_'.");
+  || php.includes("'" + k + "_' .") || php.includes("'" + k + "_'.")
+  // css_per_dispositivo( $s, '<chiave>', … ) legge da sé <chiave>_tablet e <chiave>_mobile.
+  || new RegExp('css_per_dispositivo\\(\\s*\\$\\w+\\s*,\\s*\'' + k + '\'').test(php);
 const dispositivoFantasma = [];
 for (const f of fs.readdirSync(ELEMENTS).filter((x) => x.endsWith('.js') && !x.startsWith('_'))) {
   const src = fs.readFileSync(path.join(ELEMENTS, f), 'utf8');

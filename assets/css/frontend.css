@@ -3042,7 +3042,20 @@ html:has(.olo-frontend-grid) {
 .olo-entrance-zoom-in-down.olo-visible    { animation: olo-fx-zoom-in-down var(--olo-e-dur, .8s) var(--olo-e-ease, cubic-bezier(.175,.885,.32,1.275)) var(--olo-e-delay, 0s) both; }
 .olo-entrance-zoom-in-up.olo-visible      { animation: olo-fx-zoom-in-up var(--olo-e-dur, .8s) var(--olo-e-ease, cubic-bezier(.175,.885,.32,1.275)) var(--olo-e-delay, 0s) both; }
 .olo-entrance-skew-in.olo-visible         { animation: olo-fx-skew-in var(--olo-e-dur, .7s) var(--olo-e-ease, ease) var(--olo-e-delay, 0s) both; }
-.olo-entrance-curtain-reveal.olo-visible  { animation: olo-fx-curtain-reveal var(--olo-e-dur, .8s) var(--olo-e-ease, ease) var(--olo-e-delay, 0s) both; transform-origin: top; }
+.olo-entrance-curtain-reveal.olo-visible  { animation: olo-fx-curtain-reveal var(--olo-e-dur, .8s) var(--olo-e-ease, ease) var(--olo-e-delay, 0s) both; }
+/* Le entrate con la maschera (1.4.1534): il contenuto resta fermo e della sua misura, si scopre il ritaglio. In fondo il
+   ritaglio è più largo del riquadro (-12%), così ombre e discendenti non si tagliano. */
+.olo-entrance-svela-su.olo-visible { animation: olo-fx-svela-su var(--olo-e-dur, 1.1s) var(--olo-e-ease, cubic-bezier(.16,1,.3,1)) var(--olo-e-delay, 0s) both; }
+.olo-entrance-svela-giu.olo-visible { animation: olo-fx-svela-giu var(--olo-e-dur, 1.1s) var(--olo-e-ease, cubic-bezier(.16,1,.3,1)) var(--olo-e-delay, 0s) both; }
+.olo-entrance-svela-lato.olo-visible { animation: olo-fx-svela-lato var(--olo-e-dur, 1.2s) var(--olo-e-ease, cubic-bezier(.16,1,.3,1)) var(--olo-e-delay, 0s) both; }
+.olo-entrance-svela-centro.olo-visible { animation: olo-fx-svela-centro var(--olo-e-dur, 1.2s) var(--olo-e-ease, cubic-bezier(.16,1,.3,1)) var(--olo-e-delay, 0s) both; }
+.olo-entrance-apri-foto.olo-visible { animation: olo-fx-apri-foto var(--olo-e-dur, 1.3s) var(--olo-e-ease, cubic-bezier(.16,1,.3,1)) var(--olo-e-delay, 0s) both; }
+.olo-entrance-affiora.olo-visible { animation: olo-fx-affiora var(--olo-e-dur, 1.1s) var(--olo-e-ease, cubic-bezier(.16,1,.3,1)) var(--olo-e-delay, 0s) both; }
+.olo-entrance-inclina.olo-visible { animation: olo-fx-inclina var(--olo-e-dur, 1.1s) var(--olo-e-ease, cubic-bezier(.16,1,.3,1)) var(--olo-e-delay, 0s) both; transform-origin: 50% 100%; }
+.olo-entrance-cresci.olo-visible { animation: olo-fx-cresci var(--olo-e-dur, 1.2s) var(--olo-e-ease, cubic-bezier(.16,1,.3,1)) var(--olo-e-delay, 0s) both; }
+/* «Apertura della foto»: mentre la cornice si apre, la foto o il video dentro torna dalla scala 1.18 alla sua. */
+.olo-entrance-apri-foto.olo-visible:not(.olo-ingresso-finito):not(.olo-stagger-attivo) :is(img, video):not([class*="kenburns"]),
+.olo-entrance-apri-foto .olo-stagger-figlio.olo-sf-via:not(.olo-ingresso-finito) :is(img, video):not([class*="kenburns"]) { animation: olo-foto-scala var(--olo-e-dur, 1.3s) var(--olo-e-ease, cubic-bezier(.16,1,.3,1)) var(--olo-e-delay, 0s) both; }
 
 /* Le animazioni d'ingresso partono da opacità 0.01 e non da 0 (22 nov 2026): a occhio è lo stesso, ma per il
    browser l'elemento è già disegnato al primo fotogramma. Con 0 il titolo dell'apertura contava come «non disegnato»
@@ -3081,7 +3094,16 @@ html:has(.olo-frontend-grid) {
 @keyframes olo-fx-zoom-in-down { from { opacity: 0.01; transform: scale(calc(1 - 0.9 * var(--olo-e-int, 1))) translateY(calc(-1000px * var(--olo-e-int, 1))); } 60% { opacity: 1; transform: scale(calc(1 - 0.525 * var(--olo-e-int, 1))) translateY(calc(60px * var(--olo-e-int, 1))); } to { opacity: 1; transform: scale(1) translateY(0); } }
 @keyframes olo-fx-zoom-in-up { from { opacity: 0.01; transform: scale(calc(1 - 0.9 * var(--olo-e-int, 1))) translateY(calc(1000px * var(--olo-e-int, 1))); } 60% { opacity: 1; transform: scale(calc(1 - 0.525 * var(--olo-e-int, 1))) translateY(calc(-60px * var(--olo-e-int, 1))); } to { opacity: 1; transform: scale(1) translateY(0); } }
 @keyframes olo-fx-skew-in { from { opacity: 0.01; transform: skewX(calc(-30deg * var(--olo-e-int, 1))) translateX(calc(-50px * var(--olo-e-int, 1))); } to { opacity: 1; transform: none; } }
-@keyframes olo-fx-curtain-reveal { from { opacity: 0.01; transform: scaleY(0); } to { opacity: 1; transform: scaleY(1); } }
+@keyframes olo-fx-curtain-reveal { from { opacity: 0.01; clip-path: inset(-12% -12% 100% -12%); } 20% { opacity: 1; } to { opacity: 1; clip-path: inset(-12% -12% -12% -12%); } }
+@keyframes olo-fx-svela-su { from { opacity: 0.01; clip-path: inset(100% -12% -12% -12%); transform: translateY(calc(28px * var(--olo-e-int, 1))); } 25% { opacity: 1; } to { opacity: 1; clip-path: inset(-12% -12% -12% -12%); transform: none; } }
+@keyframes olo-fx-svela-giu { from { opacity: 0.01; clip-path: inset(-12% -12% 100% -12%); transform: translateY(calc(40px * var(--olo-e-int, 1))); } 25% { opacity: 1; } to { opacity: 1; clip-path: inset(-12% -12% -12% -12%); transform: none; } }
+@keyframes olo-fx-svela-lato { from { opacity: 0.01; clip-path: inset(-12% 100% -12% -12%); } 20% { opacity: 1; } to { opacity: 1; clip-path: inset(-12% -12% -12% -12%); } }
+@keyframes olo-fx-svela-centro { from { opacity: 0.01; clip-path: inset(-12% 50% -12% 50%); } 20% { opacity: 1; } to { opacity: 1; clip-path: inset(-12% -12% -12% -12%); } }
+@keyframes olo-fx-apri-foto { from { opacity: 0.01; clip-path: inset(18% 14% 18% 14%); } 30% { opacity: 1; } to { opacity: 1; clip-path: inset(-6% -6% -6% -6%); } }
+@keyframes olo-foto-scala { from { scale: 1.18; } to { scale: 1; } }
+@keyframes olo-fx-affiora { from { opacity: 0.01; filter: blur(calc(8px * var(--olo-e-int, 1))); transform: translateY(calc(14px * var(--olo-e-int, 1))); } to { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes olo-fx-inclina { from { opacity: 0.01; transform: perspective(1200px) translateY(calc(56px * var(--olo-e-int, 1))) rotateX(calc(12deg * var(--olo-e-int, 1))); } to { opacity: 1; transform: perspective(1200px) translateY(0) rotateX(0deg); } }
+@keyframes olo-fx-cresci { from { opacity: 0.01; transform: scale(calc(1 - 0.07 * var(--olo-e-int, 1))); } to { opacity: 1; transform: scale(1); } }
 
 /* fill-mode both (non forwards): durante il ritardo vale già la posa di partenza. Con forwards la tile si
    vedeva ferma per tutto il ritardo, poi spariva e ripartiva dall'animazione (6 ott 2026). */
@@ -3106,7 +3128,7 @@ html:has(.olo-frontend-grid) {
 .olo-entrance-swing.olo-stagger-attivo .olo-stagger-figlio { transform-origin: top center; }
 .olo-entrance-hinge.olo-stagger-attivo .olo-stagger-figlio { transform-origin: top left; }
 .olo-entrance-jack-in-box.olo-stagger-attivo .olo-stagger-figlio { transform-origin: center bottom; }
-.olo-entrance-curtain-reveal.olo-stagger-attivo .olo-stagger-figlio { transform-origin: top; }
+.olo-entrance-inclina.olo-stagger-attivo .olo-stagger-figlio { transform-origin: 50% 100%; }
 
 @media (prefers-reduced-motion: reduce) {
   [class*="olo-entrance-"] { opacity: 1 !important; animation: none !important; transform: none !important; filter: none !important; }

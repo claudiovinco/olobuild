@@ -25,6 +25,11 @@ class Olobuild_Testimonial_Tile extends Olobuild_Tile_Base {
         'quote_accent_color' => '',
         'quote_font'        => 'inherit',
         'quote_size'        => 0,
+        // Interlinea della citazione: 0 = quella di sempre (1.6 nelle schede, 1.28 nell'Editoriale).
+        'quote_line_height' => 0,
+        // Allineamento dell'Editoriale e padding della scheda (vuoto = 1.5rem).
+        'quote_align'       => 'center',
+        'card_padding'      => '',
         // Corsivo della citazione (Singola, Carosello, Griglia): acceso come quando era fisso.
         'quote_italic'      => true,
         'author_uppercase'  => false,
@@ -136,7 +141,7 @@ class Olobuild_Testimonial_Tile extends Olobuild_Tile_Base {
                 background: <?php echo $bg; ?>;
                 color: <?php echo $fg; ?>;
                 border-radius: <?php echo $tile_radius; ?>;
-                padding: 1.5rem;
+                padding: <?php echo $this->padding_scheda( $s ); ?>;
                 <?php
                 // Ombra della scheda (Stile › Forma): «Netta, a timbro» è l'ombra piena spostata del Timbro netto.
                 $c_sh = (string) ( $s['card_shadow'] ?? 'none' );
@@ -195,7 +200,7 @@ class Olobuild_Testimonial_Tile extends Olobuild_Tile_Base {
                 <?php if ( ! empty( $s['quote_uppercase'] ) ) : ?>text-transform: uppercase;<?php endif; ?>
                 font-style: <?php echo $q_italic ? 'italic' : 'normal'; ?>;
                 margin: 0;
-                line-height: 1.6;
+                line-height: <?php echo $this->interlinea( $s, 1.6 ); ?>;
                 color: <?php echo $fg; ?>;
                 <?php if ( $show_line ) : ?>
                 border-left: 3px solid <?php echo $line_col; ?>;
@@ -205,6 +210,7 @@ class Olobuild_Testimonial_Tile extends Olobuild_Tile_Base {
                 padding-left: 0;
                 <?php endif; ?>
             }
+            <?php echo $this->css_per_dispositivo( $s, 'quote_size', '.' . $uid . ' blockquote,.' . $uid . ' .olo-test-ed__q', array( $this, 'decl_misura' ) ); ?>
             .<?php echo $uid; ?> blockquote em { font-style: italic; color: <?php echo $q_accent; ?>; }
             .<?php echo $uid; ?> blockquote strong { font-weight: 700; }
             <?php
@@ -309,6 +315,27 @@ class Olobuild_Testimonial_Tile extends Olobuild_Tile_Base {
         // phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
     }
 
+    /** Il padding della scheda: quello scelto, se no 1.5rem com'era. */
+    private function padding_scheda( $s ) {
+        $p = $s['card_padding'] ?? '';
+        if ( '' === $p || null === $p || array() === $p ) {
+            return '1.5rem';
+        }
+        return Olobuild_Tile_Utils::sides_css( Olobuild_Tile_Utils::spacing_sides( $p ) );
+    }
+
+    /** L'interlinea della citazione: quella scelta, se no quella del layout. */
+    private function interlinea( $s, $com_era ) {
+        $v = floatval( $s['quote_line_height'] ?? 0 );
+        return $v > 0 ? max( 0.8, min( 3, $v ) ) : $com_era;
+    }
+
+    /** Per css_per_dispositivo(): la misura della citazione su tablet e telefono (l'Editoriale la scrive in linea). */
+    public function decl_misura( $v ) {
+        $n = absint( $v );
+        return $n > 0 ? 'font-size:' . $n . 'px !important;' : '';
+    }
+
     /* Layout EDITORIALE: centrato — stelle · citazione serif (con <em> accento) · autore "Nome · Ruolo" */
     private function render_editorial( $uid, $s, $star_color ) {
         // Le riserve erano i rosa del tema da cui il layout veniva (#f6e9ec, #e7a0b4): dove un
@@ -331,11 +358,17 @@ class Olobuild_Testimonial_Tile extends Olobuild_Tile_Base {
         $name    = esc_html( wp_strip_all_tags( $s['author_name'] ?? '' ) );
         $role    = esc_html( wp_strip_all_tags( $s['author_role'] ?? '' ) );
         $stars   = str_repeat( '★', max( 0, $rating ) );
+        // Al centro è una colonna di 840 px, com'è nata; a sinistra e a destra prende tutta la larghezza.
+        $verso    = in_array( $s['quote_align'] ?? '', [ 'left', 'right' ], true ) ? $s['quote_align'] : 'center';
+        // Il corsivo dei <q> viene da UIkit: «Corsivo» spento lo toglie anche qui (acceso o vuoto = com'era).
+        $q_it   = $s['quote_italic'] ?? true;
+        $tondo  = ( '' !== $q_it && null !== $q_it && ! filter_var( $q_it, FILTER_VALIDATE_BOOLEAN ) ) ? 'font-style:normal;' : '';
+        $riquadro = 'center' === $verso ? 'text-align:center;max-width:840px;margin:0 auto;' : 'text-align:' . $verso . ';';
         ?>
         <div class="olo-testimonial <?php echo esc_attr( $uid ); ?> olo-test-preset-<?php echo esc_attr( sanitize_key( $s['preset'] ?? 'custom' ) ); ?>">
-            <div class="olo-test-ed" style="text-align:center;max-width:840px;margin:0 auto;">
+            <div class="olo-test-ed" style="<?php echo esc_attr( $riquadro ); ?>">
                 <?php if ( $rating > 0 ) : ?><div class="olo-test-ed__stars" role="img" aria-label="<?php echo esc_attr( sprintf( 'Valutazione: %d su 5', $rating ) ); ?>" style="color:<?php echo esc_attr( $star_color ); ?>;letter-spacing:.2em;font-size:18px;margin-bottom:18px;line-height:1;"><span aria-hidden="true"><?php echo esc_html( $stars ); ?></span></div><?php endif; ?>
-                <q class="olo-test-ed__q" style="display:block;font-family:<?php echo $qfam; ?>;font-size:<?php echo $qsize_css; ?>;line-height:1.28;color:<?php echo esc_attr( $fg ); ?>;quotes:none;margin:0;<?php echo $qupper ? 'text-transform:uppercase;' : ''; ?>"><?php echo $quote; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $quote filtered via wp_kses() above; font-family from resolve_font_family() whitelist (may contain quotes, esc_attr would break the CSS); size from intval()/fixed clamp() ?></q>
+                <q class="olo-test-ed__q" style="display:block;font-family:<?php echo $qfam; ?>;font-size:<?php echo $qsize_css; ?>;line-height:<?php echo esc_attr( $this->interlinea( $s, 1.28 ) ); ?>;color:<?php echo esc_attr( $fg ); ?>;quotes:none;margin:0;<?php echo esc_attr( $tondo ); ?><?php echo $qupper ? 'text-transform:uppercase;' : ''; ?>"><?php echo $quote; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $quote filtered via wp_kses() above; font-family from resolve_font_family() whitelist (may contain quotes, esc_attr would break the CSS); size from intval()/fixed clamp() ?></q>
                 <?php if ( $name !== '' || $role !== '' ) : ?>
                 <div class="olo-test-ed__by" style="margin-top:22px;font-weight:700;font-size:12px;letter-spacing:.1em;color:<?php echo esc_attr( $authclr ); ?>;<?php echo $upper ? 'text-transform:uppercase;' : ''; ?>"><?php echo $name; ?><?php if ( $name !== '' && $role !== '' ) echo ' · '; ?><?php echo $role; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $name and $role escaped via esc_html( wp_strip_all_tags() ) at assignment above ?></div>
                 <?php endif; ?>

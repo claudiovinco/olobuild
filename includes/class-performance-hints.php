@@ -53,11 +53,10 @@ class Olobuild_Performance_Hints {
         // Buffer dell'output frontend, condiviso da due feature:
         // - lazy_videos: <video autoplay muted> → preload="none" + IntersectionObserver
         // - uikit_subset: apprendimento famiglie uk-* usate + auto-guarigione
+        // e, sempre, dagli stili della pagina: uno solo per aspetto e senza spazi né commenti (stili_unici)
         $this->buffer_lazy_videos  = ! empty( $opt['lazy_videos'] );
         $this->buffer_uikit_subset = ! empty( $opt['uikit_subset'] ) && class_exists( 'Olobuild_Uikit_Subset' );
-        if ( $this->buffer_lazy_videos || $this->buffer_uikit_subset ) {
-            add_action( 'template_redirect', [ $this, 'start_lazy_video_buffer' ], 1 );
-        }
+        add_action( 'template_redirect', [ $this, 'start_lazy_video_buffer' ], 1 );
 
         // CSS static file output filter — sempre attivo, gating interno via css_cache_files in cache_css()
         add_filter( 'olo_template_css_output', [ $this, 'css_to_file' ], 10, 2 );
@@ -279,6 +278,9 @@ class Olobuild_Performance_Hints {
         if ( $this->buffer_uikit_subset && is_string( $html ) ) {
             $html = Olobuild_Uikit_Subset::learn_and_heal( $html );
         }
+        if ( is_string( $html ) ) {
+            $html = self::stili_unici( $html );
+        }
 
         if ( ! $this->buffer_lazy_videos || ! is_string( $html ) || stripos( $html, '<video' ) === false ) {
             return $html;
@@ -311,6 +313,64 @@ class Olobuild_Performance_Hints {
         }
 
         return $html;
+    }
+
+    /**
+     * Gli stili della pagina finita. Quelli marcati data-olo-unico (la classe nasce dall'aspetto: pulsanti)
+     * restano una volta sola; in tutti quelli di OLObuild spariscono commenti e spazi, mai dentro le virgolette.
+     * Non nel canvas del builder: lì una tile si ridisegna da sola e deve portarsi dietro il suo stile.
+     *
+     * @param string $html Pagina intera.
+     * @return string
+     */
+    public static function stili_unici( $html ) {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- sola lettura: riconosce l'iframe del builder
+        if ( isset( $_GET['olo_builder_iframe'] ) || false === strpos( $html, 'olo-' ) ) {
+            return $html;
+        }
+        $visti  = [];
+        $dentro = 0; // dentro un <template> (contenuto pigro) uno stile non vale ancora: non può fare da copia unica
+        $fuori  = preg_replace_callback(
+            '#(<script\b.*?</script>|<template\b|</template>)|<style\b([^>]*)>(.*?)</style>#is',
+            static function ( $m ) use ( &$visti, &$dentro ) {
+                if ( ! empty( $m[1] ) ) {
+                    $dentro += 0 === stripos( $m[1], '<template' ) ? 1 : ( 0 === stripos( $m[1], '</template' ) ? -1 : 0 );
+                    return $m[0];
+                }
+                if ( ! isset( $m[3] ) || false === strpos( $m[3], 'olo-' ) ) {
+                    return $m[0];
+                }
+                $css = preg_replace_callback(
+                    '#"(?:[^"\\\\]|\\\\.)*+"|\'(?:[^\'\\\\]|\\\\.)*+\'|/\*.*?\*/|\s*+([{};])\s*+|\s++#s',
+                    static function ( $p ) {
+                        if ( isset( $p[1] ) && '' !== $p[1] ) {
+                            return $p[1];
+                        }
+                        if ( '"' === $p[0][0] || "'" === $p[0][0] ) {
+                            return $p[0];
+                        }
+                        return '/' === $p[0][0] ? '' : ' ';
+                    },
+                    $m[3]
+                );
+                if ( null === $css ) {
+                    return $m[0];
+                }
+                $css = trim( $css );
+                if ( false !== strpos( $m[2], 'data-olo-unico' ) ) {
+                    if ( isset( $visti[ $css ] ) ) {
+                        return '';
+                    }
+                    if ( $dentro <= 0 ) {
+                        $visti[ $css ] = true;
+                    }
+                    return '<style>' . $css . '</style>';
+                }
+                return '<style' . $m[2] . '>' . $css . '</style>';
+            },
+            $html
+        );
+        return is_string( $fuori ) ? $fuori : $html;
     }
 
     /**

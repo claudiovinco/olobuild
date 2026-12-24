@@ -770,7 +770,7 @@
                 <FieldSelect
                   ui="dropdown"
                   :model-value="selectedTile?.settings?.entrance_animation || 'none'"
-                  :options="ENTRANCE_ANIMATION_OPTIONS"
+                  :options="ENTRATE"
                   @update:model-value="updateSetting('entrance_animation', $event)"
                 />
               </div>
@@ -1540,6 +1540,7 @@ import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue';
 import { t } from '@/i18n';
 import { isSectionVisible, isFieldVisible as sharedIsFieldVisible } from '@/utils/fieldCondition';
 import { conditionFieldsEnhanced, conditionDefaultsEnhanced } from '@/config/elements/_shared';
+import { ENTRATE } from '@/config/entrate';
 import { useBuilderStore } from '@/stores/builder';
 import { useTilesStore } from '@/stores/tiles';
 import { getElementDef, getElementFields, getElementDefaults } from '@/config/elementRegistry';
@@ -1637,46 +1638,6 @@ const FETCH_PRIORITY_OPTIONS = [
   { value: 'auto', label: 'Auto (default)' },
   { value: 'high', label: 'High (LCP — hero, slider, prima immagine)' },
   { value: 'low', label: 'Low (sotto il fold)' },
-];
-
-const ENTRANCE_ANIMATION_OPTIONS = [
-  { value: 'none', label: 'Nessuna' },
-  { value: 'fade', label: 'Dissolvenza' },
-  { value: 'fade-up', label: 'Dissolvenza dal basso' },
-  { value: 'slide-up', label: 'Scorrimento dal basso' },
-  { value: 'slide-left', label: 'Scorrimento da sinistra' },
-  { value: 'slide-right', label: 'Scorrimento da destra' },
-  { value: 'slide-down', label: "Scorrimento dall'alto" },
-  { value: 'zoom-in', label: 'Zoom in' },
-  { value: 'zoom-out', label: 'Zoom out' },
-  { value: 'flip', label: 'Flip' },
-  { value: 'rotate-in', label: 'Rotazione oraria' },
-  { value: 'rotate-ccw', label: 'Rotazione antioraria' },
-  { value: 'bounce', label: 'Rimbalzo' },
-  { value: 'elastic', label: 'Elastico' },
-  { value: 'blur-in', label: 'Sfocatura' },
-  { value: 'swing', label: 'Oscillazione' },
-  { value: 'rubber', label: 'Gomma' },
-  { value: 'jello', label: 'Gelatina' },
-  { value: 'back-in-left', label: 'Ritorno da sinistra' },
-  { value: 'back-in-right', label: 'Ritorno da destra' },
-  { value: 'typewriter', label: 'Macchina da scrivere' },
-  { value: 'fade-up-big', label: 'Grande dissolvenza dal basso' },
-  { value: 'fade-down-big', label: "Grande dissolvenza dall'alto" },
-  { value: 'lightspeed-left', label: 'Velocità luce da sinistra' },
-  { value: 'lightspeed-right', label: 'Velocità luce da destra' },
-  { value: 'roll-in', label: 'Rotolamento in entrata' },
-  { value: 'jack-in-box', label: 'Scatola sorpresa' },
-  { value: 'hinge', label: 'Cardine che cade' },
-  { value: 'flip-y', label: 'Capovolgimento asse Y' },
-  { value: 'flip-x', label: 'Capovolgimento asse X' },
-  { value: 'zoom-in-down', label: 'Zoom + discesa' },
-  { value: 'zoom-in-up', label: 'Zoom + salita' },
-  { value: 'bounce-left', label: 'Rimbalzo da sinistra' },
-  { value: 'bounce-right', label: 'Rimbalzo da destra' },
-  { value: 'skew-in', label: 'Distorsione in entrata' },
-  { value: 'curtain-reveal', label: 'Effetto tendina' },
-  { value: 'blur-zoom', label: 'Sfocatura + Zoom' },
 ];
 
 const ENTRANCE_EASING_OPTIONS = [

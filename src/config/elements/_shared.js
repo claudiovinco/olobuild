@@ -1,4 +1,5 @@
 import { t } from '@/i18n';
+import { ENTRATE } from '../entrate';
 /**
  * Shared field presets for element definitions.
  * Elements can spread these into their fields arrays.
@@ -205,45 +206,7 @@ export const wowEffectsDefaults = {
 
 // ─── Entrance animations shared fields ───
 export const entranceAnimationField = {
-  key: 'entrance_animation', label: t('Animazione ingresso'), type: 'select', options: [
-    { value: 'none', label: t('Nessuna') },
-    { value: 'fade', label: t('Dissolvenza') },
-    { value: 'fade-up', label: t('Dissolvenza dal basso') },
-    { value: 'slide-up', label: t('Scorrimento dal basso') },
-    { value: 'slide-left', label: t('Scorrimento da sinistra') },
-    { value: 'slide-right', label: t('Scorrimento da destra') },
-    { value: 'slide-down', label: t('Scorrimento dall\'alto') },
-    { value: 'zoom-in', label: t('Zoom in') },
-    { value: 'zoom-out', label: t('Zoom out') },
-    { value: 'flip', label: t('Flip') },
-    { value: 'rotate-in', label: t('Rotazione oraria') },
-    { value: 'rotate-ccw', label: t('Rotazione antioraria') },
-    { value: 'bounce', label: t('Rimbalzo') },
-    { value: 'elastic', label: t('Elastico') },
-    { value: 'blur-in', label: t('Sfocatura') },
-    { value: 'swing', label: t('Oscillazione') },
-    { value: 'rubber', label: t('Gomma') },
-    { value: 'jello', label: t('Gelatina') },
-    { value: 'back-in-left', label: t('Ritorno da sinistra') },
-    { value: 'back-in-right', label: t('Ritorno da destra') },
-    { value: 'typewriter', label: t('Macchina da scrivere') },
-    { value: 'fade-up-big', label: t('Grande dissolvenza dal basso') },
-    { value: 'fade-down-big', label: t('Grande dissolvenza dall\'alto') },
-    { value: 'lightspeed-left', label: t('Velocità luce da sinistra') },
-    { value: 'lightspeed-right', label: t('Velocità luce da destra') },
-    { value: 'roll-in', label: t('Rotolamento in entrata') },
-    { value: 'jack-in-box', label: t('Scatola sorpresa') },
-    { value: 'hinge', label: t('Cardine che cade') },
-    { value: 'flip-y', label: t('Capovolgimento asse Y') },
-    { value: 'flip-x', label: t('Capovolgimento asse X') },
-    { value: 'zoom-in-down', label: t('Zoom + discesa') },
-    { value: 'zoom-in-up', label: t('Zoom + salita') },
-    { value: 'bounce-left', label: t('Rimbalzo da sinistra') },
-    { value: 'bounce-right', label: t('Rimbalzo da destra') },
-    { value: 'skew-in', label: t('Distorsione in entrata') },
-    { value: 'curtain-reveal', label: t('Effetto tendina') },
-    { value: 'blur-zoom', label: t('Sfocatura + Zoom') },
-  ],
+  key: 'entrance_animation', label: t('Animazione ingresso'), type: 'select', options: ENTRATE,
 };
 
 export const entranceStaggerFields = [

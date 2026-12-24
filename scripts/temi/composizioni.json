@@ -1,0 +1,1356 @@
+{
+ "a-cipolla": {
+  "a-cipolla-collezione-6": "mezza/dx/scuro",
+  "a-cipolla-gli-strati-21": "manifesto/dx/tenue",
+  "a-cipolla-gli-strati-6": "tinta/sx/pieno",
+  "a-cipolla-negozi-6": "fissa/sx/tenue"
+ },
+ "abbaglio": {
+  "abbaglio-home-11": "gradino/dx/tenue",
+  "abbaglio-home-30": "cornice/sx/pieno",
+  "abbaglio-la-visita-6": "bordo/dx/tenue",
+  "abbaglio-le-sale-6": "rivista/sx/tenue",
+  "abbaglio-scuole-6": "tinta/dx/scuro"
+ },
+ "acqua-viva": {
+  "acqua-viva-acque-y-13": "fili/sx/tenue",
+  "acqua-viva-home-43": "voce/dx/pagina",
+  "acqua-viva-home-pf-1": "insegna/sx/pieno",
+  "acqua-viva-trattamenti-x-13": "bicolore/dx/tenue"
+ },
+ "aerostato": {
+  "aerostato-come-funziona-29": "bordo/dx/pagina",
+  "aerostato-come-funziona-6": "asse/sx/tenue",
+  "aerostato-contatti-6": "mezza/sx/scuro",
+  "aerostato-home-14": "gradino/dx/tenue",
+  "aerostato-home-29": "sfalsata/sx/pagina",
+  "aerostato-home-44": "scheda/dx/pieno",
+  "aerostato-regala-un-volo-20": "margine/sx/pagina",
+  "aerostato-regala-un-volo-6": "bassa/dx/scuro",
+  "aerostato-voli-6": "colonna/dx/tenue"
+ },
+ "affisso": {
+  "affisso-campagne-7": "asse/sx/tenue",
+  "affisso-home-12": "campo/dx/scuro",
+  "affisso-i-formati-28": "centro/sx/tenue",
+  "affisso-i-formati-7": "cornice/dx/tenue",
+  "affisso-prenota-7": "rivista/dx/pagina"
+ },
+ "anima": {
+  "anima-gli-strumenti-22": "cresce/sx/scuro",
+  "anima-gli-strumenti-6": "rivista/dx/tenue",
+  "anima-home-29": "cornice/dx/pieno",
+  "anima-home-42": "margine/sx/tenue",
+  "anima-la-bottega-21": "tinta/sx/pieno",
+  "anima-la-bottega-6": "colonna/dx/tenue",
+  "anima-visita-6": "manifesto/dx/tenue"
+ },
+ "argilla": {
+  "argilla-home-pf-1": "fondo/sx/scuro",
+  "argilla-spedizioni-x-13": "piena/dx/pieno"
+ },
+ "arnia": {
+  "arnia-adotta-un-alveare-6": "tinta/dx/tenue",
+  "arnia-apiario-6": "rivista/sx/tenue",
+  "arnia-contatti-6": "fissa/dx/pagina",
+  "arnia-home-14": "centro/dx/pagina",
+  "arnia-home-32": "bassa/sx/scuro",
+  "arnia-mieli-29": "colonna/dx/pagina",
+  "arnia-mieli-6": "bordo/sx/tenue"
+ },
+ "arrocco": {
+  "arrocco-home-28": "tinta/dx/pieno",
+  "arrocco-i-corsi-6": "fissa/sx/tenue",
+  "arrocco-il-circolo-27": "cresce/sx/pagina",
+  "arrocco-il-circolo-6": "colonna/dx/tenue",
+  "arrocco-iscriviti-6": "sfalsata/dx/tenue"
+ },
+ "bacca-nera": {
+  "bacca-nera-home-29": "tinta/dx/pieno",
+  "bacca-nera-home-56": "fissa/sx/pagina",
+  "bacca-nera-i-gin-28": "bassa/sx/scuro",
+  "bacca-nera-i-gin-6": "sfalsata/dx/tenue",
+  "bacca-nera-la-distilleria-36": "cornice/sx/pieno",
+  "bacca-nera-la-distilleria-6": "asse/dx/pagina",
+  "bacca-nera-visite-6": "colonna/dx/tenue"
+ },
+ "bagnasciuga": {
+  "bagnasciuga-home-40": "mezza/sx/pieno",
+  "bagnasciuga-home-61": "bicolore/dx/tenue"
+ },
+ "baita-stua": {
+  "baita-stua-home-1": "ap_riquadri/dx/pieno"
+ },
+ "bandeja": {
+  "bandeja-campi-6": "tinta/dx/tenue",
+  "bandeja-corsi-6": "rivista/sx/tenue",
+  "bandeja-home-39": "bordo/dx/scuro",
+  "bandeja-home-45": "scheda/sx/pieno",
+  "bandeja-tornei-29": "cresce/sx/pagina",
+  "bandeja-tornei-6": "fissa/dx/tenue"
+ },
+ "bialbero": {
+  "bialbero-home-29": "sfalsata/sx/pagina",
+  "bialbero-home-47": "fissa/dx/pagina",
+  "bialbero-in-vendita-6": "cornice/sx/tenue",
+  "bialbero-l-officina-6": "rivista/dx/tenue",
+  "bialbero-restauri-36": "bassa/dx/scuro",
+  "bialbero-restauri-6": "asse/sx/tenue"
+ },
+ "bolina": {
+  "bolina-contatti-6": "rivista/sx/pagina",
+  "bolina-corsi-6": "bassa/dx/scuro",
+  "bolina-home-14": "rovescio/dx/tenue",
+  "bolina-home-29": "mezza/sx/scuro",
+  "bolina-home-44": "bicolore/dx/tenue",
+  "bolina-la-scuola-27": "piena/dx/pieno",
+  "bolina-la-scuola-6": "sfalsata/sx/tenue",
+  "bolina-noleggio-33": "cresce/dx/pagina",
+  "bolina-noleggio-6": "cornice/sx/tenue"
+ },
+ "ca-notturna": {
+  "ca-notturna-home-39": "cresce/dx/scuro",
+  "ca-notturna-il-bar-24": "mezza/dx/pieno",
+  "ca-notturna-il-bar-6": "sfalsata/sx/tenue",
+  "ca-notturna-le-stanze-6": "colonna/sx/tenue",
+  "ca-notturna-prenota-6": "bordo/dx/pagina"
+ },
+ "calce-pigmento": {
+  "calce-pigmento-home-46": "cresce/sx/pagina",
+  "calce-pigmento-i-pigmenti-30": "bassa/sx/scuro",
+  "calce-pigmento-i-pigmenti-6": "sfalsata/dx/tenue",
+  "calce-pigmento-la-bottega-6": "asse/dx/tenue",
+  "calce-pigmento-le-finiture-6": "bordo/sx/tenue"
+ },
+ "calice": {
+  "calice-assistenza-7": "campo/dx/scuro",
+  "calice-cantine-26": "mezza/dx/pieno",
+  "calice-cantine-6": "cornice/sx/tenue",
+  "calice-degustazioni-6": "fissa/sx/tenue"
+ },
+ "cangiante": {
+  "cangiante-collezione-29": "rivista/sx/tenue",
+  "cangiante-home-12": "rovescio/dx/tenue"
+ },
+ "cantiere-aperto": {
+  "cantiere-aperto-home-pf-1": "piastra/sx/pieno",
+  "cantiere-aperto-lavori-x-18": "gradino/dx/tenue"
+ },
+ "cantina-vallerose": {
+  "cantina-vallerose-home-pf-1": "angolo/sx/pieno"
+ },
+ "capitonne": {
+  "capitonne-contatti-6": "rivista/dx/pagina",
+  "capitonne-home-14": "centro/dx/tenue",
+  "capitonne-home-67": "mezza/sx/scuro",
+  "capitonne-la-bottega-12": "filetto/dx/pagina",
+  "capitonne-la-bottega-55": "cornice/sx/pieno",
+  "capitonne-la-bottega-6": "manifesto/sx/tenue",
+  "capitonne-lavori-6": "fissa/dx/tenue"
+ },
+ "capriola": {
+  "capriola-corsi-6": "bassa/dx/scuro",
+  "capriola-home-35": "bordo/dx/scuro",
+  "capriola-home-79": "fissa/sx/pagina",
+  "capriola-la-scuola-38": "sfalsata/dx/pagina",
+  "capriola-la-scuola-6": "mezza/sx/pieno",
+  "capriola-prova-6": "asse/sx/tenue"
+ },
+ "carambola": {
+  "carambola-assistenza-7": "centro/dx/tenue",
+  "carambola-corsi-24": "tinta/dx/pieno",
+  "carambola-corsi-7": "campo/sx/scuro",
+  "carambola-sala-6": "asse/sx/tenue"
+ },
+ "carico-libero": {
+  "carico-libero-corsi-31": "sfalsata/dx/tenue",
+  "carico-libero-home-1": "ap_manifesto/sx/scuro"
+ },
+ "casa-scogliera": {
+  "casa-scogliera-esperienze-y-13": "voce/dx/pagina",
+  "casa-scogliera-home-pf-1": "intarsio/sx/tenue"
+ },
+ "cementina": {
+  "cementina-collezioni-6": "sfalsata/dx/tenue",
+  "cementina-home-14": "campo/dx/scuro",
+  "cementina-home-62": "bordo/sx/pagina",
+  "cementina-laboratorio-21": "tinta/dx/pieno",
+  "cementina-laboratorio-6": "asse/sx/tenue",
+  "cementina-showroom-6": "bassa/sx/scuro"
+ },
+ "cerniera": {
+  "cerniera-collezione-6": "asse/sx/tenue",
+  "cerniera-home-11": "gradino/dx/tenue",
+  "cerniera-la-zip-6": "colonna/dx/tenue",
+  "cerniera-negozi-6": "bordo/sx/tenue"
+ },
+ "chiavistello": {
+  "chiavistello-agenzia-6": "colonna/sx/tenue",
+  "chiavistello-home-29": "cresce/dx/pagina",
+  "chiavistello-home-42": "scheda/sx/pieno",
+  "chiavistello-home-50": "sfalsata/dx/tenue",
+  "chiavistello-in-vendita-6": "manifesto/dx/tenue",
+  "chiavistello-vendere-6": "bassa/sx/scuro"
+ },
+ "ciak": {
+  "ciak-catalogo-6": "fissa/sx/tenue",
+  "ciak-home-14": "rovescio/sx/tenue",
+  "ciak-home-29": "colonna/dx/pagina",
+  "ciak-il-set-29": "mezza/sx/scuro",
+  "ciak-il-set-6": "bordo/dx/tenue",
+  "ciak-prenota-6": "manifesto/dx/pagina"
+ },
+ "cielo-buio": {
+  "cielo-buio-associazione-22": "cornice/sx/pieno",
+  "cielo-buio-associazione-6": "tinta/dx/scuro",
+  "cielo-buio-home-72": "bicolore/sx/tenue",
+  "cielo-buio-il-cielo-41": "rivista/sx/pagina",
+  "cielo-buio-il-cielo-6": "bordo/dx/tenue",
+  "cielo-buio-serate-20": "bassa/sx/scuro",
+  "cielo-buio-serate-6": "asse/dx/tenue"
+ },
+ "circo-pappagallo": {
+  "circo-pappagallo-home-67": "fili/sx/tenue",
+  "circo-pappagallo-home-pf-1": "insegna/dx/pieno",
+  "circo-pappagallo-spettacoli-y-13": "scheda/dx/scuro"
+ },
+ "clorofilla": {
+  "clorofilla-contatti-6": "cornice/sx/scuro",
+  "clorofilla-cura-6": "colonna/dx/tenue",
+  "clorofilla-home-14": "filetto/sx/tenue",
+  "clorofilla-home-29": "bordo/dx/pagina",
+  "clorofilla-home-44": "scheda/sx/pieno",
+  "clorofilla-home-52": "asse/dx/tenue",
+  "clorofilla-laboratori-34": "mezza/dx/scuro",
+  "clorofilla-laboratori-6": "fissa/sx/tenue",
+  "clorofilla-piante-6": "rivista/sx/tenue"
+ },
+ "codice-ragazzi": {
+  "codice-ragazzi-home-pf-1": "fondo/dx/scuro",
+  "codice-ragazzi-iscrizioni-y-17": "fili/sx/pagina"
+ },
+ "combinazione": {
+  "combinazione-collezione-6": "manifesto/dx/tenue",
+  "combinazione-home-11": "rovescio/sx/tenue",
+  "combinazione-la-bottega-6": "sfalsata/sx/tenue",
+  "combinazione-negozi-6": "colonna/dx/tenue"
+ },
+ "concia": {
+  "concia-collezione-6": "rivista/sx/tenue",
+  "concia-contatti-6": "manifesto/dx/pagina",
+  "concia-home-30": "cornice/sx/pieno",
+  "concia-home-36": "piena/dx/scuro",
+  "concia-la-bottega-35": "tinta/dx/pieno",
+  "concia-la-bottega-6": "fissa/sx/tenue",
+  "concia-su-misura-6": "asse/sx/tenue"
+ },
+ "conto-chiaro": {
+  "conto-chiaro-home-pf-1": "finestra/dx/pagina"
+ },
+ "controtempo": {
+  "controtempo-gli-insegnanti-25": "fissa/sx/tenue",
+  "controtempo-gli-insegnanti-6": "bordo/dx/tenue",
+  "controtempo-home-29": "manifesto/dx/pagina",
+  "controtempo-home-47": "bassa/sx/scuro",
+  "controtempo-i-corsi-6": "colonna/dx/tenue",
+  "controtempo-il-saggio-33": "cresce/dx/pagina",
+  "controtempo-il-saggio-6": "cornice/sx/tenue"
+ },
+ "cordata": {
+  "cordata-home-30": "cornice/dx/pieno",
+  "cordata-home-52": "fissa/sx/pagina",
+  "cordata-interventi-6": "sfalsata/dx/tenue",
+  "cordata-sostienici-6": "colonna/sx/tenue",
+  "cordata-volontari-6": "bordo/dx/tenue"
+ },
+ "cornicione": {
+  "cornicione-home-47": "cresce/sx/scuro",
+  "cornicione-home-60": "fili/dx/pagina",
+  "cornicione-il-menu-6": "cornice/sx/tenue",
+  "cornicione-l-impasto-21": "tinta/sx/pieno",
+  "cornicione-l-impasto-6": "bordo/dx/tenue",
+  "cornicione-prenota-6": "bassa/dx/scuro"
+ },
+ "cric": {
+  "cric-officina-38": "bassa/sx/scuro",
+  "cric-officina-6": "colonna/dx/tenue",
+  "cric-prenota-6": "cornice/dx/tenue",
+  "cric-servizi-6": "manifesto/sx/tenue"
+ },
+ "crocevia": {
+  "crocevia-assistenza-7": "filetto/sx/tenue",
+  "crocevia-reparti-6": "tinta/dx/pieno"
+ },
+ "cromo": {
+  "cromo-home-pf-1": "piastra/dx/pieno",
+  "cromo-studio-25": "piena/sx/scuro",
+  "cromo-studio-y-13": "margine/dx/pagina"
+ },
+ "cuccia": {
+  "cuccia-adotta-34": "cresce/sx/pagina",
+  "cuccia-adotta-6": "cornice/dx/tenue",
+  "cuccia-aiutaci-6": "asse/dx/tenue",
+  "cuccia-home-35": "mezza/sx/scuro",
+  "cuccia-vieni-a-trovarci-6": "sfalsata/sx/pagina"
+ },
+ "davanzale": {
+  "davanzale-assistenza-7": "campo/sx/scuro",
+  "davanzale-stanze-6": "sfalsata/dx/pagina",
+  "davanzale-studio-6": "fissa/sx/tenue"
+ },
+ "denim-district": {
+  "denim-district-home-pf-1": "orizzonte/dx/pagina"
+ },
+ "diaframma": {
+  "diaframma-contatti-7": "manifesto/sx/pagina",
+  "diaframma-home-12": "gradino/sx/tenue",
+  "diaframma-home-69": "bassa/dx/scuro",
+  "diaframma-il-set-7": "sfalsata/dx/tenue",
+  "diaframma-lavori-7": "fissa/sx/tenue"
+ },
+ "diottria": {
+  "diottria-home-29": "bassa/dx/scuro",
+  "diottria-home-42": "voce/sx/pagina",
+  "diottria-home-50": "manifesto/dx/tenue",
+  "diottria-l-esame-27": "mezza/dx/pieno",
+  "diottria-l-esame-6": "asse/sx/tenue",
+  "diottria-montature-25": "cresce/dx/scuro",
+  "diottria-montature-6": "colonna/sx/tenue",
+  "diottria-prenota-6": "bordo/sx/pagina"
+ },
+ "doppia-mandata": {
+  "doppia-mandata-home-1": "ap_riquadri/sx/scuro"
+ },
+ "doppio-senso": {
+  "doppio-senso-contatti-6": "rivista/sx/pagina",
+  "doppio-senso-home-11": "campo/dx/scuro",
+  "doppio-senso-lingue-19": "margine/sx/pagina",
+  "doppio-senso-lingue-6": "asse/dx/tenue",
+  "doppio-senso-servizi-6": "bordo/dx/tenue"
+ },
+ "dorso": {
+  "dorso-home-131": "fissa/dx/pagina",
+  "dorso-i-corsi-6": "manifesto/sx/pagina",
+  "dorso-i-lavori-33": "colonna/sx/tenue",
+  "dorso-i-lavori-6": "sfalsata/dx/tenue",
+  "dorso-la-bottega-6": "asse/dx/tenue"
+ },
+ "due-mani": {
+  "due-mani-colori-6": "asse/dx/tenue",
+  "due-mani-home-42": "mezza/sx/scuro",
+  "due-mani-lavori-6": "bordo/sx/tenue",
+  "due-mani-preventivo-6": "rivista/dx/tenue"
+ },
+ "elastan": {
+  "elastan-collezione-6": "bordo/sx/tenue",
+  "elastan-home-11": "gradino/dx/tenue",
+  "elastan-il-tessuto-6": "rivista/dx/tenue",
+  "elastan-negozi-6": "tinta/sx/scuro"
+ },
+ "falcata": {
+  "falcata-collezione-6": "rivista/sx/tenue",
+  "falcata-la-bottega-6": "cornice/dx/tenue",
+  "falcata-negozi-6": "tinta/sx/scuro"
+ },
+ "falda": {
+  "falda-assistenza-7": "campo/sx/scuro",
+  "falda-bottega-36": "colonna/sx/pagina",
+  "falda-bottega-6": "rivista/dx/tenue",
+  "falda-home-72": "asse/dx/tenue",
+  "falda-misure-27": "fissa/sx/pagina",
+  "falda-misure-7": "rovescio/dx/tenue"
+ },
+ "fenice-calcio": {
+  "fenice-calcio-home-pf-1": "intarsio/dx/pieno",
+  "fenice-calcio-partite-y-6": "bicolore/sx/pagina",
+  "fenice-calcio-squadra-x-13": "scheda/dx/scuro"
+ },
+ "fermento": {
+  "fermento-home-27": "asse/dx/tenue",
+  "fermento-il-birrificio-32": "cresce/dx/scuro",
+  "fermento-il-birrificio-6": "colonna/sx/pagina",
+  "fermento-le-birre-6": "tinta/sx/pagina",
+  "fermento-tap-room-6": "sfalsata/dx/tenue"
+ },
+ "ferraris-avvocati": {
+  "ferraris-avvocati-contatti-y-13": "voce/dx/tenue",
+  "ferraris-avvocati-home-41": "bicolore/sx/tenue",
+  "ferraris-avvocati-home-pf-1": "fondo/dx/scuro",
+  "ferraris-avvocati-studio-x-6": "fili/sx/tenue"
+ },
+ "fetta": {
+  "fetta-home-11": "filetto/dx/tenue",
+  "fetta-home-87": "rivista/sx/pagina",
+  "fetta-il-banco-6": "mezza/dx/scuro",
+  "fetta-la-bottega-6": "sfalsata/sx/tenue",
+  "fetta-ordina-6": "colonna/dx/pagina"
+ },
+ "filo-a-piombo": {
+  "filo-a-piombo-cantieri-6": "tinta/dx/pieno",
+  "filo-a-piombo-contatti-6": "fissa/sx/pagina",
+  "filo-a-piombo-home-42": "manifesto/sx/scuro",
+  "filo-a-piombo-ristrutturare-6": "colonna/dx/tenue"
+ },
+ "fiori-d-arancio": {
+  "fiori-d-arancio-contatti-6": "manifesto/sx/pagina",
+  "fiori-d-arancio-home-41": "cornice/dx/pieno",
+  "fiori-d-arancio-home-45": "scheda/sx/scuro",
+  "fiori-d-arancio-home-53": "cresce/dx/tenue",
+  "fiori-d-arancio-il-metodo-6": "sfalsata/dx/pagina",
+  "fiori-d-arancio-matrimoni-6": "mezza/sx/tenue",
+  "fiori-d-arancio-matrimoni-71": "fissa/dx/pagina"
+ },
+ "focolare": {
+  "focolare-contatti-6": "cornice/dx/scuro",
+  "focolare-home-46": "colonna/sx/pagina",
+  "focolare-la-bottega-31": "fissa/dx/pagina",
+  "focolare-la-bottega-6": "tinta/sx/tenue",
+  "focolare-le-stufe-6": "rivista/sx/tenue"
+ },
+ "foglia-lenta": {
+  "foglia-lenta-degustazioni-6": "sfalsata/sx/tenue",
+  "foglia-lenta-home-14": "campo/sx/scuro",
+  "foglia-lenta-home-32": "cornice/dx/pieno",
+  "foglia-lenta-la-carta-6": "manifesto/dx/tenue",
+  "foglia-lenta-la-sala-24": "tinta/dx/pieno",
+  "foglia-lenta-la-sala-6": "rivista/sx/tenue"
+ },
+ "fondente": {
+  "fondente-home-29": "manifesto/sx/scuro",
+  "fondente-home-50": "sfalsata/dx/pagina",
+  "fondente-il-laboratorio-21": "cornice/dx/pieno",
+  "fondente-il-laboratorio-40": "colonna/sx/tenue",
+  "fondente-il-laboratorio-6": "fissa/sx/pagina",
+  "fondente-le-tavolette-22": "bassa/sx/scuro",
+  "fondente-le-tavolette-6": "bordo/dx/tenue",
+  "fondente-regali-6": "rivista/dx/tenue"
+ },
+ "fonderia-mella": {
+  "fonderia-mella-home-1": "ap_banda/dx/scuro"
+ },
+ "forma": {
+  "forma-home-44": "bassa/dx/scuro",
+  "forma-la-bottega-6": "rivista/sx/pagina",
+  "forma-le-scarpe-6": "tinta/dx/tenue",
+  "forma-su-misura-6": "cornice/sx/tenue"
+ },
+ "fornace": {
+  "fornace-home-29": "bassa/dx/scuro",
+  "fornace-home-42": "voce/sx/pagina",
+  "fornace-home-50": "rivista/dx/tenue",
+  "fornace-la-fornace-39": "asse/dx/pagina",
+  "fornace-la-fornace-6": "bordo/sx/pagina",
+  "fornace-le-opere-18": "mezza/dx/pieno",
+  "fornace-le-opere-6": "manifesto/sx/tenue",
+  "fornace-visita-40": "cresce/dx/pagina",
+  "fornace-visita-6": "tinta/sx/tenue"
+ },
+ "fotogramma": {
+  "fotogramma-home-35": "asse/sx/tenue",
+  "fotogramma-la-scuola-44": "bassa/sx/scuro",
+  "fotogramma-la-scuola-6": "rivista/dx/tenue",
+  "fotogramma-la-tessera-6": "cornice/dx/tenue",
+  "fotogramma-programma-6": "manifesto/sx/tenue"
+ },
+ "fuliggine": {
+  "fuliggine-home-29": "cresce/dx/scuro",
+  "fuliggine-la-valle-34": "asse/dx/pagina",
+  "fuliggine-la-valle-6": "sfalsata/sx/tenue",
+  "fuliggine-prenota-6": "mezza/sx/pieno",
+  "fuliggine-servizi-6": "rivista/dx/tenue"
+ },
+ "fuoco-lento": {
+  "fuoco-lento-chi-sono-26": "asse/sx/tenue",
+  "fuoco-lento-home-25": "bassa/sx/scuro",
+  "fuoco-lento-home-54": "scheda/dx/pieno",
+  "fuoco-lento-menu-28": "manifesto/dx/scuro",
+  "fuoco-lento-prenota-26": "sfalsata/sx/tenue"
+ },
+ "fuoco-studio": {
+  "fuoco-studio-home-pf-1": "finestra/sx/scuro",
+  "fuoco-studio-lavori-x-15": "filetto/dx/tenue",
+  "fuoco-studio-studio-y-13": "piena/sx/pieno"
+ },
+ "fuori-registro": {
+  "fuori-registro-collezione-6": "rivista/dx/tenue",
+  "fuori-registro-home-11": "centro/sx/tenue",
+  "fuori-registro-il-telaio-6": "bassa/sx/scuro",
+  "fuori-registro-negozi-6": "tinta/dx/pieno"
+ },
+ "fuorigiri": {
+  "fuorigiri-contatti-6": "cornice/dx/pagina",
+  "fuorigiri-home-14": "centro/dx/tenue",
+  "fuorigiri-home-29": "bassa/sx/scuro",
+  "fuorigiri-home-44": "margine/dx/tenue",
+  "fuorigiri-home-52": "cresce/sx/pagina",
+  "fuorigiri-le-moto-6": "fissa/sx/tenue",
+  "fuorigiri-officina-24": "colonna/sx/tenue",
+  "fuorigiri-officina-6": "bordo/dx/tenue",
+  "fuorigiri-su-misura-6": "asse/dx/tenue"
+ },
+ "fuorimisura": {
+  "fuorimisura-capi-28": "cresce/dx/pagina",
+  "fuorimisura-capi-6": "sfalsata/sx/tenue",
+  "fuorimisura-la-taglia-6": "tinta/sx/scuro",
+  "fuorimisura-negozi-6": "asse/dx/tenue"
+ },
+ "giardino-di-elsa": {
+  "giardino-di-elsa-contatti-y-13": "margine/dx/pagina",
+  "giardino-di-elsa-home-36": "voce/sx/pagina",
+  "giardino-di-elsa-home-pf-1": "angolo/dx/pieno",
+  "giardino-di-elsa-progetti-x-13": "bicolore/sx/tenue"
+ },
+ "girandola": {
+  "girandola-home-11": "rovescio/sx/tenue",
+  "girandola-home-32": "manifesto/dx/scuro",
+  "girandola-home-79": "cresce/sx/pagina",
+  "girandola-preventivo-6": "fissa/dx/tenue",
+  "girandola-sicurezza-6": "rivista/sx/tenue",
+  "girandola-spettacoli-31": "sfalsata/sx/pagina",
+  "girandola-spettacoli-6": "colonna/dx/tenue"
+ },
+ "giroscopio": {
+  "giroscopio-home-1": "ap_quadro/dx/pieno"
+ },
+ "girotondo": {
+  "girotondo-gli-spazi-22": "sfalsata/dx/pagina",
+  "girotondo-gli-spazi-44": "cornice/sx/tenue",
+  "girotondo-gli-spazi-6": "mezza/sx/pieno",
+  "girotondo-home-29": "cresce/sx/scuro",
+  "girotondo-home-50": "fissa/dx/tenue",
+  "girotondo-iscrizioni-6": "asse/dx/tenue",
+  "girotondo-la-giornata-27": "tinta/dx/pieno",
+  "girotondo-la-giornata-6": "colonna/sx/tenue"
+ },
+ "giulia-marchi": {
+  "giulia-marchi-home-29": "scheda/dx/pieno",
+  "giulia-marchi-home-pf-1": "orizzonte/sx/tenue",
+  "giulia-marchi-progetti-y-13": "voce/sx/tenue"
+ },
+ "giunto": {
+  "giunto-come-funziona-21": "bassa/sx/scuro",
+  "giunto-come-funziona-6": "mezza/dx/scuro",
+  "giunto-contatti-6": "colonna/dx/tenue",
+  "giunto-home-43": "asse/sx/pagina",
+  "giunto-soluzioni-6": "fissa/sx/tenue"
+ },
+ "glifo": {
+  "glifo-home-54": "piena/dx/scuro",
+  "glifo-home-pf-1": "insegna/sx/pieno",
+  "glifo-licenze-y-13": "fili/sx/tenue"
+ },
+ "gomitolo": {
+  "gomitolo-home-11": "gradino/dx/tenue",
+  "gomitolo-la-lana-6": "mezza/sx/scuro",
+  "gomitolo-maglie-32": "rivista/sx/pagina",
+  "gomitolo-maglie-6": "fissa/dx/tenue",
+  "gomitolo-negozi-6": "manifesto/dx/tenue"
+ },
+ "halden-classic": {
+  "halden-classic-home-39": "tinta/sx/pieno",
+  "halden-classic-l-archivio-6": "mezza/dx/scuro",
+  "halden-classic-la-storia-43": "rivista/dx/pagina",
+  "halden-classic-la-storia-6": "manifesto/sx/pagina",
+  "halden-classic-le-auto-6": "asse/sx/tenue"
+ },
+ "il-gufo": {
+  "il-gufo-consigli-x-13": "scheda/dx/pieno",
+  "il-gufo-home-46": "margine/sx/pagina",
+  "il-gufo-home-pf-1": "intarsio/dx/pagina"
+ },
+ "il-pozzo": {
+  "il-pozzo-club-x-6": "piena/sx/pieno",
+  "il-pozzo-home-36": "bicolore/dx/tenue",
+  "il-pozzo-programma-y-13": "margine/dx/tenue"
+ },
+ "inchiostro-riso": {
+  "inchiostro-riso-home-pf-1": "piastra/sx/pieno"
+ },
+ "incudine": {
+  "incudine-contatti-6": "bordo/dx/tenue",
+  "incudine-home-11": "campo/dx/scuro",
+  "incudine-home-36": "tinta/sx/pieno",
+  "incudine-la-forgia-6": "rivista/sx/tenue",
+  "incudine-lavori-6": "fissa/dx/tenue"
+ },
+ "insegna": {
+  "insegna-dominio-e-hosting-38": "bordo/sx/pagina",
+  "insegna-dominio-e-hosting-6": "fissa/dx/tenue",
+  "insegna-home-43": "cornice/sx/pieno",
+  "insegna-home-57": "scheda/dx/scuro",
+  "insegna-home-65": "sfalsata/sx/tenue",
+  "insegna-lavori-32": "margine/sx/pagina",
+  "insegna-lavori-44": "asse/dx/pagina",
+  "insegna-lavori-6": "rivista/dx/tenue",
+  "insegna-lo-studio-34": "cresce/dx/pagina",
+  "insegna-lo-studio-6": "colonna/sx/tenue",
+  "insegna-preventivo-6": "manifesto/sx/tenue"
+ },
+ "kaamos": {
+  "kaamos-arrivare-6": "manifesto/sx/tenue",
+  "kaamos-esperienze-6": "cornice/dx/tenue",
+  "kaamos-home-48": "fili/sx/pagina",
+  "kaamos-home-57": "rivista/dx/tenue",
+  "kaamos-il-lodge-6": "fissa/sx/tenue"
+ },
+ "lanterna": {
+  "lanterna-home-11": "gradino/dx/tenue",
+  "lanterna-home-78": "bassa/sx/scuro",
+  "lanterna-le-regole-21": "bicolore/sx/pagina",
+  "lanterna-le-regole-6": "fissa/dx/tenue",
+  "lanterna-le-stanze-45": "tinta/sx/pieno",
+  "lanterna-le-stanze-6": "cornice/dx/tenue",
+  "lanterna-prenota-6": "rivista/dx/pagina"
+ },
+ "lanterne": {
+  "lanterne-dona-6": "rivista/dx/pagina",
+  "lanterne-home-24": "manifesto/sx/scuro",
+  "lanterne-la-notte-6": "tinta/sx/tenue",
+  "lanterne-unisciti-6": "asse/dx/tenue"
+ },
+ "lastra": {
+  "lastra-collezione-6": "fissa/dx/tenue",
+  "lastra-dentro-6": "colonna/sx/tenue",
+  "lastra-negozi-6": "manifesto/dx/tenue"
+ },
+ "leva-consulenza": {
+  "leva-consulenza-home-1": "ap_lato/sx/pieno"
+ },
+ "linea-reno": {
+  "linea-reno-home-1": "ap_lato/sx/scuro"
+ },
+ "luce-rossa": {
+  "luce-rossa-camera-oscura-6": "sfalsata/sx/tenue",
+  "luce-rossa-collezione-6": "cornice/dx/tenue",
+  "luce-rossa-negozi-6": "asse/sx/tenue"
+ },
+ "lumen-analytics": {
+  "lumen-analytics-home-51": "fili/dx/pagina",
+  "lumen-analytics-home-pf-1": "fondo/sx/scuro",
+  "lumen-analytics-prodotto-y-13": "voce/sx/tenue"
+ },
+ "lunga-posa": {
+  "lunga-posa-aziende-6": "gradino/dx/pagina",
+  "lunga-posa-boudoir-14": "asse/dx/tenue",
+  "lunga-posa-boudoir-6": "filetto/sx/pagina",
+  "lunga-posa-boudoir-69": "campo/sx/pieno",
+  "lunga-posa-eventi-13": "rivista/sx/tenue",
+  "lunga-posa-eventi-6": "rovescio/dx/pagina",
+  "lunga-posa-famiglia-6": "centro/dx/tenue",
+  "lunga-posa-home-53": "cresce/sx/scuro",
+  "lunga-posa-lavori-6": "gradino/sx/pagina",
+  "lunga-posa-ritratti-6": "filetto/dx/tenue",
+  "lunga-posa-ritratti-79": "centro/sx/tenue",
+  "lunga-posa-studio-17": "manifesto/dx/scuro"
+ },
+ "lungolago": {
+  "lungolago-contatti-6": "fissa/sx/tenue",
+  "lungolago-home-11": "campo/dx/scuro",
+  "lungolago-home-26": "cornice/sx/pieno",
+  "lungolago-home-47": "rivista/dx/pagina",
+  "lungolago-le-ville-40": "mezza/sx/scuro",
+  "lungolago-le-ville-6": "bordo/dx/tenue",
+  "lungolago-servizi-6": "tinta/dx/tenue"
+ },
+ "madia": {
+  "madia-assistenza-7": "gradino/sx/tenue",
+  "madia-box-6": "rivista/dx/tenue",
+  "madia-home-69": "bassa/dx/scuro",
+  "madia-produttori-6": "colonna/sx/tenue"
+ },
+ "maison-blanche": {
+  "maison-blanche-atelier-x-13": "bicolore/dx/pagina",
+  "maison-blanche-collezione-y-19": "fili/sx/pagina",
+  "maison-blanche-home-pf-1": "angolo/sx/pieno"
+ },
+ "mano-libera": {
+  "mano-libera-home-30": "mezza/sx/scuro",
+  "mano-libera-home-43": "bicolore/dx/tenue",
+  "mano-libera-la-bottega-6": "rivista/sx/pagina",
+  "mano-libera-prenota-6": "cornice/dx/tenue",
+  "mano-libera-servizi-28": "tinta/dx/pieno",
+  "mano-libera-servizi-6": "colonna/sx/tenue"
+ },
+ "mare-pulito": {
+  "mare-pulito-dona-y-6": "scheda/sx/pieno",
+  "mare-pulito-volontari-y-13": "piena/dx/scuro"
+ },
+ "margini": {
+  "margini-home-pf-1": "insegna/dx/pieno",
+  "margini-numeri-x-13": "rovescio/dx/pagina",
+  "margini-numeri-x-6": "bicolore/sx/scuro"
+ },
+ "marmi-lizza": {
+  "marmi-lizza-home-1": "ap_lato/dx/scuro"
+ },
+ "meridiana": {
+  "meridiana-contatti-6": "bordo/sx/pagina",
+  "meridiana-home-28": "tinta/sx/pieno",
+  "meridiana-home-44": "fissa/dx/tenue",
+  "meridiana-il-metodo-6": "asse/dx/tenue",
+  "meridiana-lo-studio-34": "mezza/dx/scuro",
+  "meridiana-lo-studio-6": "sfalsata/sx/pagina"
+ },
+ "meriggio-energia": {
+  "meriggio-energia-home-1": "ap_riquadri/sx/scuro"
+ },
+ "mezza-delle-mura": {
+  "mezza-delle-mura-classifiche-x-18": "filetto/dx/tenue"
+ },
+ "mezzanotte": {
+  "mezzanotte-cocktail-x-17": "campo/dx/pieno",
+  "mezzanotte-cocktail-x-6": "voce/sx/scuro",
+  "mezzanotte-home-pf-1": "fondo/dx/scuro",
+  "mezzanotte-serate-y-19": "margine/sx/tenue"
+ },
+ "moneta": {
+  "moneta-home-pf-1": "angolo/sx/pieno",
+  "moneta-prezzi-y-6": "piena/dx/scuro"
+ },
+ "morsetto": {
+  "morsetto-preventivo-6": "cornice/sx/tenue",
+  "morsetto-pronto-intervento-6": "manifesto/dx/tenue",
+  "morsetto-servizi-6": "sfalsata/sx/tenue"
+ },
+ "nove-lune": {
+  "nove-lune-accompagnamento-27": "bordo/sx/pagina",
+  "nove-lune-accompagnamento-6": "bassa/dx/scuro",
+  "nove-lune-contatti-6": "fissa/dx/tenue",
+  "nove-lune-corsi-34": "colonna/dx/pagina",
+  "nove-lune-corsi-6": "tinta/sx/pieno",
+  "nove-lune-home-11": "campo/sx/scuro",
+  "nove-lune-home-45": "manifesto/dx/pagina",
+  "nove-lune-home-53": "asse/sx/tenue"
+ },
+ "nove-posti": {
+  "nove-posti-home-29": "mezza/sx/scuro",
+  "nove-posti-home-42": "piena/dx/pieno",
+  "nove-posti-il-banco-6": "sfalsata/sx/tenue",
+  "nove-posti-il-percorso-40": "bassa/sx/scuro",
+  "nove-posti-il-percorso-6": "tinta/dx/tenue",
+  "nove-posti-prenota-6": "fissa/dx/tenue"
+ },
+ "nutrire": {
+  "nutrire-contatti-y-6": "scheda/sx/scuro",
+  "nutrire-home-33": "fili/dx/pagina",
+  "nutrire-home-pf-1": "piastra/sx/pieno",
+  "nutrire-metodo-x-10": "bicolore/dx/tenue"
+ },
+ "officine-quota": {
+  "officine-quota-home-1": "ap_manifesto/dx/pieno"
+ },
+ "ombra-riserbo": {
+  "ombra-riserbo-contatti-6": "colonna/dx/tenue",
+  "ombra-riserbo-home-35": "cornice/dx/pieno",
+  "ombra-riserbo-home-51": "rivista/sx/tenue",
+  "ombra-riserbo-l-agenzia-31": "cresce/dx/pagina",
+  "ombra-riserbo-l-agenzia-6": "manifesto/sx/tenue",
+  "ombra-riserbo-servizi-6": "fissa/sx/tenue"
+ },
+ "onde-corte": {
+  "onde-corte-home-pf-1": "orizzonte/dx/tenue"
+ },
+ "ora-blu": {
+  "ora-blu-atelier-30": "mezza/dx/scuro",
+  "ora-blu-atelier-6": "rovescio/sx/tenue",
+  "ora-blu-campioni-6": "filetto/sx/tenue",
+  "ora-blu-collezione-6": "gradino/dx/tenue"
+ },
+ "orbita-bassa": {
+  "orbita-bassa-contatti-6": "manifesto/sx/pagina",
+  "orbita-bassa-home-29": "cornice/sx/pieno",
+  "orbita-bassa-home-42": "margine/dx/tenue",
+  "orbita-bassa-i-dati-6": "fissa/dx/tenue",
+  "orbita-bassa-la-costellazione-32": "mezza/dx/scuro",
+  "orbita-bassa-la-costellazione-6": "rivista/sx/tenue"
+ },
+ "orlo": {
+  "orlo-assistenza-7": "rovescio/sx/tenue",
+  "orlo-atelier-6": "bassa/dx/scuro",
+  "orlo-home-92": "bicolore/dx/tenue",
+  "orlo-lookbook-6": "manifesto/sx/tenue"
+ },
+ "oro-fino": {
+  "oro-fino-collezioni-y-19": "fili/sx/tenue",
+  "oro-fino-home-44": "voce/dx/tenue",
+  "oro-fino-home-pf-1": "finestra/sx/tenue"
+ },
+ "orto-vivo": {
+  "orto-vivo-home-pf-1": "intarsio/sx/tenue",
+  "orto-vivo-menu-y-6": "margine/dx/tenue"
+ },
+ "osteria-fumo": {
+  "osteria-fumo-home-43": "margine/dx/tenue"
+ },
+ "pagine-sparse": {
+  "pagine-sparse-catalogo-y-13": "piena/dx/pieno"
+ },
+ "parla-mondo": {
+  "parla-mondo-home-pf-1": "piastra/sx/pieno",
+  "parla-mondo-metodo-x-21": "scheda/dx/scuro",
+  "parla-mondo-metodo-x-32": "filetto/sx/tenue"
+ },
+ "passo-lento": {
+  "passo-lento-contatti-y-6": "bicolore/sx/tenue",
+  "passo-lento-home-53": "piena/dx/pieno",
+  "passo-lento-home-pf-1": "finestra/sx/tenue",
+  "passo-lento-viaggi-y-19": "fili/dx/tenue"
+ },
+ "pastificio-sorgiva": {
+  "pastificio-sorgiva-come-la-facciamo-57": "cresce/dx/scuro",
+  "pastificio-sorgiva-home-1": "ap_quadro/dx/pieno",
+  "pastificio-sorgiva-home-31": "mezza/sx/scuro"
+ },
+ "pennino": {
+  "pennino-assistenza-7": "gradino/sx/tenue",
+  "pennino-calligrafia-27": "bordo/sx/pagina",
+  "pennino-calligrafia-6": "mezza/dx/scuro",
+  "pennino-home-78": "tinta/dx/pieno",
+  "pennino-pennini-28": "manifesto/sx/scuro",
+  "pennino-pennini-7": "centro/dx/tenue"
+ },
+ "penombra": {
+  "penombra-home-64": "manifesto/dx/scuro",
+  "penombra-progetti-54": "cresce/dx/tenue",
+  "penombra-progetti-6": "orizzonte/sx/tenue"
+ },
+ "persiana": {
+  "persiana-l-agenzia-14": "piena/sx/pieno",
+  "persiana-l-agenzia-6": "bassa/dx/scuro",
+  "persiana-le-case-6": "mezza/dx/tenue",
+  "persiana-vendi-6": "sfalsata/sx/tenue"
+ },
+ "pianta-libera": {
+  "pianta-libera-appartamenti-34": "cresce/dx/pagina",
+  "pianta-libera-appartamenti-6": "cornice/sx/tenue",
+  "pianta-libera-cantiere-32": "rivista/dx/pagina",
+  "pianta-libera-cantiere-6": "tinta/sx/tenue",
+  "pianta-libera-home-29": "bassa/sx/scuro",
+  "pianta-libera-home-56": "mezza/dx/pieno",
+  "pianta-libera-ufficio-vendite-6": "asse/sx/tenue"
+ },
+ "pista-nera": {
+  "pista-nera-contatti-6": "rivista/dx/pagina",
+  "pista-nera-corsi-6": "sfalsata/sx/tenue",
+  "pista-nera-home-14": "gradino/dx/pagina",
+  "pista-nera-home-29": "manifesto/sx/scuro",
+  "pista-nera-home-44": "voce/dx/tenue",
+  "pista-nera-home-52": "colonna/sx/tenue",
+  "pista-nera-le-piste-6": "bassa/dx/scuro",
+  "pista-nera-maestri-23": "piena/dx/pieno",
+  "pista-nera-maestri-31": "cresce/sx/pagina",
+  "pista-nera-maestri-6": "cornice/sx/tenue"
+ },
+ "pixel-club": {
+  "pixel-club-home-pf-1": "angolo/sx/pieno"
+ },
+ "pollice": {
+  "pollice-casi-7": "bordo/sx/tenue",
+  "pollice-contatti-7": "mezza/dx/scuro",
+  "pollice-home-11": "rovescio/dx/tenue"
+ },
+ "presa-diretta": {
+  "presa-diretta-home-29": "bassa/sx/scuro",
+  "presa-diretta-home-42": "voce/dx/pagina",
+  "presa-diretta-home-50": "colonna/sx/tenue",
+  "presa-diretta-lo-studio-39": "mezza/sx/pieno",
+  "presa-diretta-lo-studio-6": "asse/dx/tenue",
+  "presa-diretta-prenota-6": "sfalsata/dx/pagina",
+  "presa-diretta-tariffe-6": "bordo/sx/tenue"
+ },
+ "profondo": {
+  "profondo-home-40": "manifesto/sx/tenue",
+  "profondo-i-corsi-6": "asse/dx/tenue",
+  "profondo-il-centro-6": "tinta/sx/scuro",
+  "profondo-le-uscite-6": "bordo/dx/tenue"
+ },
+ "radice": {
+  "radice-a-domicilio-6": "mezza/dx/pieno",
+  "radice-consulenze-6": "fissa/sx/tenue",
+  "radice-contatti-6": "bordo/dx/pagina",
+  "radice-home-14": "gradino/sx/pagina",
+  "radice-home-47": "cresce/dx/scuro",
+  "radice-home-61": "margine/sx/tenue",
+  "radice-ricette-45": "manifesto/dx/tenue",
+  "radice-ricette-6": "sfalsata/sx/tenue"
+ },
+ "raspa": {
+  "raspa-collezione-6": "cornice/sx/tenue",
+  "raspa-home-11": "campo/dx/scuro",
+  "raspa-i-lavaggi-6": "fissa/dx/tenue",
+  "raspa-negozi-6": "colonna/sx/tenue"
+ },
+ "rastrello": {
+  "rastrello-contatti-6": "fissa/sx/pagina",
+  "rastrello-giardini-31": "cresce/sx/pagina",
+  "rastrello-giardini-6": "bordo/dx/tenue",
+  "rastrello-home-52": "mezza/dx/scuro",
+  "rastrello-le-stagioni-6": "tinta/dx/pieno"
+ },
+ "respiro": {
+  "respiro-chi-siamo-34": "sfalsata/sx/pagina",
+  "respiro-chi-siamo-6": "colonna/dx/tenue",
+  "respiro-contatti-6": "manifesto/dx/pagina",
+  "respiro-home-29": "cresce/sx/pagina",
+  "respiro-home-42": "fili/dx/tenue",
+  "respiro-home-50": "rivista/sx/pagina",
+  "respiro-percorsi-43": "mezza/dx/scuro",
+  "respiro-percorsi-6": "cornice/sx/tenue"
+ },
+ "rewind-vintage": {
+  "rewind-vintage-arrivi-x-13": "margine/sx/tenue"
+ },
+ "rifugio-larice": {
+  "rifugio-larice-prenota-y-13": "voce/sx/tenue"
+ },
+ "riga-di-comando": {
+  "riga-di-comando-changelog-x-15": "campo/sx/scuro",
+  "riga-di-comando-home-pf-1": "piastra/dx/pieno",
+  "riga-di-comando-prezzi-y-12": "scheda/dx/tenue"
+ },
+ "ring": {
+  "ring-home-45": "colonna/sx/tenue",
+  "ring-i-corsi-6": "rivista/dx/tenue",
+  "ring-iscriviti-6": "cornice/sx/tenue",
+  "ring-la-palestra-35": "mezza/sx/scuro",
+  "ring-la-palestra-6": "asse/dx/tenue"
+ },
+ "ristretto": {
+  "ristretto-assistenza-7": "gradino/dx/tenue",
+  "ristretto-intensita-7": "filetto/sx/tenue",
+  "ristretto-torrefazione-26": "sfalsata/sx/pagina",
+  "ristretto-torrefazione-6": "fissa/dx/tenue"
+ },
+ "rovescio": {
+  "rovescio-collezione-6": "colonna/dx/tenue",
+  "rovescio-il-rovescio-32": "cresce/dx/scuro",
+  "rovescio-il-rovescio-6": "bordo/sx/tenue",
+  "rovescio-negozi-6": "sfalsata/sx/tenue"
+ },
+ "ruggine": {
+  "ruggine-home-pf-1": "fondo/sx/scuro",
+  "ruggine-musica-y-13": "piena/dx/pieno",
+  "ruggine-tour-x-14": "centro/sx/tenue"
+ },
+ "rugiada": {
+  "rugiada-contatti-6": "bordo/dx/pagina",
+  "rugiada-home-29": "mezza/sx/scuro",
+  "rugiada-home-42": "piena/dx/pieno",
+  "rugiada-home-50": "asse/sx/tenue",
+  "rugiada-il-laboratorio-21": "bassa/dx/scuro",
+  "rugiada-il-laboratorio-6": "cornice/sx/tenue",
+  "rugiada-prodotti-6": "manifesto/sx/tenue"
+ },
+ "ruota-libera": {
+  "ruota-libera-bici-sospesa-19": "voce/dx/pagina",
+  "ruota-libera-bici-sospesa-27": "cresce/sx/tenue",
+  "ruota-libera-bici-sospesa-6": "tinta/sx/scuro",
+  "ruota-libera-home-107": "rivista/dx/pagina",
+  "ruota-libera-home-11": "filetto/sx/tenue",
+  "ruota-libera-l-officina-6": "bordo/dx/tenue",
+  "ruota-libera-partecipa-6": "manifesto/sx/pagina"
+ },
+ "sali-argento": {
+  "sali-argento-archivio-y-19": "fili/sx/tenue",
+  "sali-argento-home-pf-1": "angolo/dx/pieno",
+  "sali-argento-studio-12": "bicolore/dx/tenue"
+ },
+ "sartoria-ferro": {
+  "sartoria-ferro-home-32": "margine/dx/tenue",
+  "sartoria-ferro-home-pf-1": "intarsio/sx/pieno",
+  "sartoria-ferro-tessuti-y-6": "scheda/sx/scuro"
+ },
+ "sbieco": {
+  "sbieco-atelier-6": "bassa/sx/scuro",
+  "sbieco-collezione-6": "mezza/dx/pieno",
+  "sbieco-negozi-6": "bordo/sx/tenue"
+ },
+ "scappamento": {
+  "scappamento-home-29": "bordo/sx/pagina",
+  "scappamento-home-45": "scheda/dx/pieno",
+  "scappamento-home-53": "asse/sx/tenue",
+  "scappamento-il-laboratorio-50": "cresce/sx/scuro",
+  "scappamento-il-laboratorio-6": "colonna/dx/tenue",
+  "scappamento-la-bottega-6": "manifesto/dx/tenue",
+  "scappamento-orologi-22": "rivista/dx/pagina",
+  "scappamento-orologi-6": "sfalsata/sx/tenue"
+ },
+ "scheda-madre": {
+  "scheda-madre-home-1": "ap_centro/sx/scuro"
+ },
+ "scheggia": {
+  "scheggia-home-36": "bassa/dx/scuro",
+  "scheggia-i-vetri-6": "colonna/sx/tenue",
+  "scheggia-la-vetreria-6": "manifesto/dx/tenue",
+  "scheggia-preventivo-6": "cornice/sx/tenue"
+ },
+ "scia": {
+  "scia-cantiere-6": "campo/dx/scuro",
+  "scia-cantiere-78": "cornice/sx/tenue",
+  "scia-configura-6": "centro/dx/tenue",
+  "scia-modello-6": "rovescio/sx/tenue"
+ },
+ "scroscio": {
+  "scroscio-home-12": "centro/sx/tenue",
+  "scroscio-home-31": "bassa/dx/scuro",
+  "scroscio-impermeabili-29": "bordo/sx/pagina"
+ },
+ "scudo": {
+  "scudo-contatti-y-13": "margine/dx/pagina",
+  "scudo-home-pf-1": "finestra/sx/pagina"
+ },
+ "settimo-asse": {
+  "settimo-asse-home-1": "ap_centro/sx/scuro"
+ },
+ "siero": {
+  "siero-assistenza-7": "centro/dx/tenue",
+  "siero-ingredienti-6": "asse/sx/tenue",
+  "siero-routine-6": "mezza/dx/scuro"
+ },
+ "sifone": {
+  "sifone-bagni-6": "mezza/dx/pieno",
+  "sifone-contatti-6": "colonna/sx/pagina",
+  "sifone-home-43": "bassa/sx/scuro",
+  "sifone-servizi-29": "cresce/sx/tenue",
+  "sifone-servizi-6": "fissa/dx/tenue"
+ },
+ "sillage": {
+  "sillage-home-37": "mezza/dx/scuro",
+  "sillage-il-laboratorio-31": "sfalsata/dx/tenue",
+  "sillage-il-laboratorio-40": "fissa/sx/pagina",
+  "sillage-il-laboratorio-6": "manifesto/sx/tenue",
+  "sillage-la-bottega-6": "bordo/dx/pagina",
+  "sillage-le-fragranze-6": "colonna/sx/tenue"
+ },
+ "sincope": {
+  "sincope-home-14": "filetto/dx/pagina",
+  "sincope-home-32": "bordo/sx/scuro",
+  "sincope-home-45": "piena/dx/pieno",
+  "sincope-home-53": "asse/sx/tenue",
+  "sincope-il-club-36": "mezza/sx/tenue",
+  "sincope-il-club-6": "tinta/dx/tenue",
+  "sincope-prenota-6": "fissa/dx/tenue",
+  "sincope-programma-6": "manifesto/sx/tenue"
+ },
+ "sirena": {
+  "sirena-chi-siamo-6": "sfalsata/dx/tenue",
+  "sirena-diventa-volontario-6": "rivista/sx/tenue",
+  "sirena-home-22": "bordo/dx/tenue",
+  "sirena-home-49": "tinta/sx/pieno",
+  "sirena-sostienici-32": "bassa/sx/scuro",
+  "sirena-sostienici-6": "colonna/dx/tenue"
+ },
+ "soffio": {
+  "soffio-gli-insegnanti-30": "bordo/sx/tenue",
+  "soffio-gli-insegnanti-6": "bassa/dx/scuro",
+  "soffio-home-27": "mezza/sx/scuro",
+  "soffio-le-lezioni-6": "asse/dx/tenue",
+  "soffio-prova-6": "rivista/sx/pagina"
+ },
+ "soglia": {
+  "soglia-artisti-36": "sfalsata/sx/pagina",
+  "soglia-artisti-6": "bordo/dx/tenue",
+  "soglia-home-14": "centro/sx/pagina",
+  "soglia-home-29": "mezza/dx/scuro",
+  "soglia-home-50": "colonna/sx/tenue",
+  "soglia-mostre-28": "cresce/sx/pagina",
+  "soglia-mostre-6": "cornice/dx/tenue",
+  "soglia-visita-6": "tinta/dx/pieno"
+ },
+ "solco-agritech": {
+  "solco-agritech-contatti-y-6": "voce/sx/tenue",
+  "solco-agritech-home-pf-1": "orizzonte/dx/pagina"
+ },
+ "solleone": {
+  "solleone-brand-29": "colonna/sx/tenue",
+  "solleone-brand-8": "fissa/dx/scuro",
+  "solleone-home-113": "asse/sx/tenue",
+  "solleone-home-61": "bassa/dx/scuro",
+  "solleone-prenota-6": "sfalsata/dx/scuro",
+  "solleone-servizi-6": "filetto/sx/scuro"
+ },
+ "sonnambulo": {
+  "sonnambulo-home-11": "rovescio/dx/tenue",
+  "sonnambulo-la-notte-6": "cornice/sx/tenue",
+  "sonnambulo-negozi-6": "colonna/dx/tenue",
+  "sonnambulo-pigiami-28": "cresce/dx/pagina",
+  "sonnambulo-pigiami-6": "asse/sx/tenue"
+ },
+ "sorriso-clinic": {
+  "sorriso-clinic-prenota-y-13": "piena/dx/pieno",
+  "sorriso-clinic-team-x-13": "scheda/sx/scuro"
+ },
+ "spaiato": {
+  "spaiato-adozioni-6": "bassa/sx/scuro",
+  "spaiato-calzini-28": "cresce/sx/pagina",
+  "spaiato-calzini-6": "sfalsata/dx/tenue",
+  "spaiato-home-11": "campo/dx/scuro",
+  "spaiato-negozi-6": "rivista/dx/tenue"
+ },
+ "spiedo": {
+  "spiedo-assistenza-7": "rovescio/sx/tenue",
+  "spiedo-consegna-7": "filetto/dx/tenue",
+  "spiedo-cucina-23": "bassa/dx/scuro",
+  "spiedo-cucina-6": "cornice/sx/tenue",
+  "spiedo-home-74": "cresce/dx/tenue"
+ },
+ "staffa": {
+  "staffa-contatti-6": "manifesto/dx/pagina",
+  "staffa-home-14": "campo/sx/scuro",
+  "staffa-home-47": "tinta/dx/pieno",
+  "staffa-home-68": "rivista/sx/pagina",
+  "staffa-i-cavalli-31": "margine/dx/pagina",
+  "staffa-i-cavalli-6": "colonna/sx/tenue",
+  "staffa-lezioni-6": "mezza/sx/tenue",
+  "staffa-passeggiate-28": "sfalsata/sx/pagina",
+  "staffa-passeggiate-6": "bassa/dx/scuro"
+ },
+ "stender": {
+  "stender-collezione-6": "manifesto/dx/tenue",
+  "stender-home-11": "filetto/sx/tenue",
+  "stender-negozi-6": "bordo/sx/tenue",
+  "stender-su-misura-6": "mezza/dx/scuro"
+ },
+ "strada-bianca": {
+  "strada-bianca-flotta-6": "rivista/sx/tenue",
+  "strada-bianca-home-35": "tinta/dx/pieno",
+  "strada-bianca-home-48": "bicolore/sx/tenue",
+  "strada-bianca-home-56": "cornice/dx/scuro",
+  "strada-bianca-itinerari-21": "cresce/sx/scuro",
+  "strada-bianca-itinerari-6": "asse/dx/tenue",
+  "strada-bianca-prenota-6": "sfalsata/dx/pagina"
+ },
+ "strapiombo": {
+  "strapiombo-contatti-6": "manifesto/sx/pagina",
+  "strapiombo-corsi-32": "cresce/sx/pagina",
+  "strapiombo-corsi-6": "fissa/dx/tenue",
+  "strapiombo-home-35": "tinta/dx/pieno",
+  "strapiombo-home-54": "fili/sx/pagina",
+  "strapiombo-home-62": "asse/dx/tenue",
+  "strapiombo-la-palestra-36": "sfalsata/sx/pagina",
+  "strapiombo-la-palestra-6": "bassa/dx/scuro"
+ },
+ "strappo": {
+  "strappo-contatti-7": "tinta/sx/pieno",
+  "strappo-home-12": "centro/dx/tenue",
+  "strappo-progetti-7": "colonna/dx/tenue",
+  "strappo-studio-7": "asse/sx/tenue"
+ },
+ "strato": {
+  "strato-home-29": "cresce/sx/pagina",
+  "strato-home-50": "sfalsata/dx/pagina",
+  "strato-preventivo-6": "manifesto/sx/pagina",
+  "strato-progetti-6": "tinta/dx/scuro",
+  "strato-servizi-6": "cornice/sx/tenue"
+ },
+ "studio-assi": {
+  "studio-assi-home-pf-1": "fondo/dx/scuro",
+  "studio-assi-progetti-y-13": "bicolore/sx/tenue",
+  "studio-assi-studio-x-13": "fili/dx/tenue"
+ },
+ "studio-quiete": {
+  "studio-quiete-contatti-y-6": "margine/dx/tenue",
+  "studio-quiete-home-pf-1": "intarsio/sx/pagina"
+ },
+ "suola": {
+  "suola-assistenza-7": "campo/sx/scuro",
+  "suola-calzolaio-27": "rivista/sx/tenue",
+  "suola-calzolaio-6": "colonna/dx/tenue",
+  "suola-numeri-7": "rovescio/dx/tenue"
+ },
+ "synthetica": {
+  "synthetica-contatti-y-13": "voce/sx/pagina",
+  "synthetica-home-65": "piena/dx/pieno",
+  "synthetica-home-pf-1": "insegna/sx/pagina",
+  "synthetica-sicurezza-x-31": "rovescio/dx/pagina"
+ },
+ "tacet": {
+  "tacet-artisti-7": "rovescio/dx/tenue",
+  "tacet-galleria-45": "bassa/dx/scuro",
+  "tacet-galleria-7": "filetto/sx/tenue",
+  "tacet-home-35": "colonna/sx/tenue",
+  "tacet-opere-21": "mezza/dx/pieno",
+  "tacet-opere-8": "gradino/sx/tenue",
+  "tacet-opere-y-6": "voce/sx/pagina",
+  "tacet-visione-7": "centro/dx/pagina"
+ },
+ "tavola-errante": {
+  "tavola-errante-chi-sono-20": "scheda/sx/scuro",
+  "tavola-errante-chi-sono-6": "sfalsata/dx/tenue",
+  "tavola-errante-home-14": "rovescio/sx/tenue",
+  "tavola-errante-home-32": "colonna/dx/pagina",
+  "tavola-errante-home-45": "piena/sx/pieno",
+  "tavola-errante-le-cene-6": "cornice/dx/tenue",
+  "tavola-errante-menu-28": "bassa/dx/scuro",
+  "tavola-errante-menu-6": "rivista/sx/tenue",
+  "tavola-errante-prenota-6": "asse/sx/pagina"
+ },
+ "teatro-darsena": {
+  "teatro-darsena-home-pf-1": "piastra/dx/pieno",
+  "teatro-darsena-stagione-y-13": "piena/sx/scuro"
+ },
+ "teatro-seta": {
+  "teatro-seta-spettacolo-24": "bordo/dx/pagina",
+  "teatro-seta-stagione-9": "sfalsata/sx/tenue"
+ },
+ "telaio": {
+  "telaio-contatti-6": "colonna/dx/pagina",
+  "telaio-home-14": "campo/sx/scuro",
+  "telaio-home-29": "tinta/dx/pieno",
+  "telaio-home-42": "fili/sx/pagina",
+  "telaio-officina-35": "cresce/dx/pagina",
+  "telaio-officina-6": "cornice/sx/tenue",
+  "telaio-su-misura-6": "asse/sx/tenue",
+  "telaio-telai-6": "manifesto/dx/tenue"
+ },
+ "tepidario": {
+  "tepidario-contatti-6": "tinta/dx/pagina",
+  "tepidario-home-14": "rovescio/dx/tenue",
+  "tepidario-home-29": "fissa/sx/pagina",
+  "tepidario-home-42": "bicolore/dx/tenue",
+  "tepidario-home-50": "mezza/sx/scuro",
+  "tepidario-il-rituale-6": "asse/sx/tenue",
+  "tepidario-trattamenti-32": "cresce/sx/tenue",
+  "tepidario-trattamenti-6": "bordo/dx/tenue"
+ },
+ "tessiture-navetta": {
+  "tessiture-navetta-home-1": "ap_manifesto/dx/pieno"
+ },
+ "torchio": {
+  "torchio-contatti-7": "rivista/dx/pagina",
+  "torchio-home-70": "bordo/sx/tenue",
+  "torchio-la-stamperia-7": "cornice/sx/tenue",
+  "torchio-lavori-7": "sfalsata/dx/tenue"
+ },
+ "tornanti": {
+  "tornanti-home-104": "mezza/dx/scuro",
+  "tornanti-i-giri-6": "manifesto/sx/tenue",
+  "tornanti-le-bici-6": "cornice/dx/tenue",
+  "tornanti-prenota-6": "asse/sx/tenue"
+ },
+ "torre": {
+  "torre-home-11": "centro/sx/tenue",
+  "torre-home-84": "mezza/dx/scuro",
+  "torre-la-torre-6": "bassa/sx/scuro",
+  "torre-le-camere-6": "tinta/dx/pieno",
+  "torre-prenota-6": "fissa/sx/tenue"
+ },
+ "tostatura-nove": {
+  "tostatura-nove-contatti-y-6": "scheda/dx/pieno",
+  "tostatura-nove-home-pf-1": "finestra/sx/tenue"
+ },
+ "tracolla": {
+  "tracolla-assistenza-7": "rovescio/dx/tenue",
+  "tracolla-laboratorio-35": "cresce/dx/tenue",
+  "tracolla-laboratorio-6": "cornice/sx/tenue",
+  "tracolla-misure-7": "gradino/sx/tenue"
+ },
+ "tratteggio": {
+  "tratteggio-home-40": "bordo/sx/scuro",
+  "tratteggio-home-55": "voce/dx/tenue",
+  "tratteggio-metodo-25": "fissa/dx/pagina",
+  "tratteggio-metodo-6": "campo/sx/tenue",
+  "tratteggio-restauri-6": "filetto/sx/tenue",
+  "tratteggio-studio-22": "colonna/sx/pagina",
+  "tratteggio-studio-6": "gradino/dx/tenue"
+ },
+ "trentagradi": {
+  "trentagradi-home-11": "filetto/dx/tenue",
+  "trentagradi-home-44": "mezza/sx/scuro",
+  "trentagradi-i-capi-6": "manifesto/dx/tenue",
+  "trentagradi-il-lavaggio-6": "fissa/sx/tenue",
+  "trentagradi-negozi-6": "tinta/dx/pieno"
+ },
+ "trottola": {
+  "trottola-assistenza-7": "filetto/sx/tenue",
+  "trottola-eta-19": "sfalsata/sx/pagina",
+  "trottola-eta-7": "gradino/dx/tenue",
+  "trottola-liste-6": "bordo/dx/tenue"
+ },
+ "truciolo": {
+  "truciolo-contatti-6": "sfalsata/sx/pagina",
+  "truciolo-la-bottega-6": "cornice/dx/tenue",
+  "truciolo-mobili-6": "asse/sx/tenue"
+ },
+ "undici-ulivi": {
+  "undici-ulivi-home-36": "fissa/dx/tenue",
+  "undici-ulivi-il-luogo-6": "tinta/sx/pieno",
+  "undici-ulivi-progetto-6": "campo/dx/scuro",
+  "undici-ulivi-residenze-6": "centro/sx/tenue"
+ },
+ "varco-nove": {
+  "varco-nove-home-1": "ap_banda/dx/pieno"
+ },
+ "velluto": {
+  "velluto-assistenza-7": "centro/dx/tenue",
+  "velluto-atelier-23": "mezza/dx/scuro",
+  "velluto-atelier-6": "asse/sx/tenue",
+  "velluto-collezione-6": "manifesto/sx/tenue"
+ },
+ "venatura": {
+  "venatura-bottega-6": "tinta/dx/scuro",
+  "venatura-home-62": "mezza/dx/scuro",
+  "venatura-home-79": "rivista/sx/tenue",
+  "venatura-legni-6": "bordo/sx/scuro",
+  "venatura-su-misura-6": "cornice/dx/scuro"
+ },
+ "ventaglio": {
+  "ventaglio-collezione-6": "asse/dx/tenue",
+  "ventaglio-la-sartoria-6": "fissa/sx/tenue",
+  "ventaglio-negozi-6": "bassa/dx/scuro"
+ },
+ "ventiquattro": {
+  "ventiquattro-home-64": "tinta/dx/pieno",
+  "ventiquattro-lavori-6": "gradino/sx/tenue",
+  "ventiquattro-servizi-6": "campo/dx/scuro",
+  "ventiquattro-studio-6": "centro/sx/tenue"
+ },
+ "vertebra": {
+  "vertebra-home-36": "bassa/sx/scuro",
+  "vertebra-home-42": "scheda/dx/pieno",
+  "vertebra-home-50": "bordo/sx/tenue",
+  "vertebra-prenota-6": "tinta/dx/pieno",
+  "vertebra-studio-38": "cresce/dx/pagina",
+  "vertebra-studio-6": "manifesto/sx/tenue",
+  "vertebra-trattamenti-43": "rivista/dx/tenue",
+  "vertebra-trattamenti-6": "asse/sx/tenue"
+ },
+ "vetrino": {
+  "vetrino-gli-esami-30": "colonna/dx/pagina",
+  "vetrino-gli-esami-6": "fissa/sx/tenue",
+  "vetrino-home-11": "centro/dx/tenue",
+  "vetrino-prenota-6": "cornice/sx/pieno",
+  "vetrino-prepararsi-6": "tinta/dx/scuro"
+ },
+ "vinile-club": {
+  "vinile-club-dischi-x-13": "fili/sx/pagina",
+  "vinile-club-home-pf-1": "angolo/dx/pieno"
+ },
+ "volo-leggero": {
+  "volo-leggero-contatti-y-6": "bicolore/dx/tenue",
+  "volo-leggero-home-pf-1": "fondo/sx/scuro"
+ },
+ "zapping": {
+  "zapping-home-11": "rovescio/sx/tenue",
+  "zapping-home-84": "cresce/dx/pagina",
+  "zapping-il-programma-6": "bordo/sx/tenue",
+  "zapping-la-sala-6": "manifesto/dx/tenue"
+ },
+ "zolla": {
+  "zolla-gli-orti-36": "cresce/dx/pagina",
+  "zolla-gli-orti-6": "fissa/sx/tenue",
+  "zolla-home-29": "bassa/dx/scuro",
+  "zolla-home-48": "bicolore/sx/tenue",
+  "zolla-home-56": "colonna/dx/tenue",
+  "zolla-insieme-6": "rivista/sx/tenue",
+  "zolla-partecipa-6": "cornice/dx/pieno"
+ },
+ "zucchero-a-velo": {
+  "zucchero-a-velo-contatti-6": "colonna/dx/pagina",
+  "zucchero-a-velo-home-32": "bordo/dx/scuro",
+  "zucchero-a-velo-home-48": "manifesto/sx/pagina",
+  "zucchero-a-velo-la-vetrina-6": "cornice/sx/tenue",
+  "zucchero-a-velo-le-torte-41": "cresce/sx/pagina",
+  "zucchero-a-velo-le-torte-6": "tinta/dx/pieno"
+ }
+}

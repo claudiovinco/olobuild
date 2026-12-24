@@ -5,6 +5,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class Olobuild_Wpcomments_Tile extends Olobuild_Tile_Base {
+    /** Impostazioni del render in corso, lette dalla funzione che disegna ogni commento. */
+    private $_render_ctx = array();
+
 
     protected $type     = 'wpcomments';
     protected $name     = 'Commenti';

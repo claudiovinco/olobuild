@@ -71,6 +71,8 @@ export default {
     { type: 'separator', label: t('Spazio della colonna') },
     { key: 'riempi_colonna', label: t('Elementi'), type: 'select', options: [
       { value: '', label: t('Uno sotto l’altro, in alto') },
+      { value: 'al_centro', label: t('Tutti al centro della colonna') },
+      { value: 'in_fondo', label: t('Tutti in fondo alla colonna') },
       { value: 'ultimo_in_fondo', label: t('L’ultimo in fondo alla colonna') },
       { value: 'allunga_ultimo', label: t('L’ultimo allungato fino in fondo') },
       { value: 'allunga_tutti', label: t('Tutti allungati, a pari altezza') },

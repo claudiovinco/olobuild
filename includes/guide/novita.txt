@@ -3,6 +3,23 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1534 - 2026-12-24 (I temi si rinnovano: composizioni diverse, aperture nuove, effetti più curati)
+- Temi: 934 sezioni in 210 temi hanno un'impaginazione nuova. Le fasce con la foto a tutta larghezza, le citazioni, le introduzioni e i titoli sopra una foto si presentano ora in trenta modi diversi: schermo diviso, foto fino al bordo, titolo grande sul colore, foto che cresce, targa, cornice, riquadri. Testi, foto e link sono quelli di prima.
+- Temi: quindici home (Officine Quota, Fonderia del Mella, Baita Stua, Varco Nove, Linea Reno e altre) hanno un'apertura nuova, ognuna con la sua: a manifesto, a lato, al centro, a riquadri, a banda, a quadro.
+- Temi: le animazioni d'ingresso hanno una regia. Titolo, foto e testo entrano uno dopo l'altro, con gesti scelti tema per tema, senza rimbalzi. Con «riduci movimento» attivo sul dispositivo tutto resta fermo.
+- Animazione d'ingresso, in ogni elemento: otto movimenti nuovi (Svelamento dal basso, dall'alto, da sinistra e dal centro, Apertura della foto, Affioramento, Inclinazione morbida, Crescita lenta). L'Effetto tendina è ridisegnato.
+- Colonna › «Riempi la colonna»: due scelte in più, «Tutti al centro della colonna» e «Tutti in fondo alla colonna».
+- Testimonianza: interlinea, allineamento, spazio interno e grandezza della citazione anche per tablet e telefono. «Corsivo» vale anche nella disposizione Editoriale.
+- Citazione: il filo laterale si può togliere, e ci sono interlinea e grandezza per tablet e telefono.
+- Pagine più leggere: gli stili uguali dei pulsanti si scrivono una volta sola. Nelle pagine provate pesano dal 7 al 9% in meno.
+- Tolti dal registro degli errori gli avvisi PHP di Video, Audio, Commenti, Lavagna e degli effetti del testo.
+- Temi, al telefono: in Cuccia e Gomitolo il testo dell'apertura non finisce più sotto il pulsante, in Bolina e Chiavistello le etichette hanno il loro spazio. In diciassette negozi la nota sotto il pulsante dell'offerta è più staccata.
+- Temi: in Venatura, Lunga Posa, Solleone, Penombra, Ventiquattro e Marmi Lizza le foto a tutto schermo non hanno più il velo grigio. Sono scure solo in basso, dietro il testo, che si legge meglio.
+- Temi: tornano visibili i numeri dei passaggi di Moneta, Volo Leggero, Mare Pulito, Leva e Rewind Vintage. In Capriola, Ora Blu, Raggiera, Tornanti, Solleone e Casa Scogliera i testi colorati più chiari sono più netti.
+- Temi: 173 anteprime nuove (computer, telefono e video) nel selettore dei temi.
+- Tema Abbaglio: i titoli che si mettono a fuoco scorrendo sono nitidi per tutto il tempo in cui si leggono.
+- Un sito che usa già un tema resta com'è: le composizioni nuove arrivano a chi importa il tema da adesso.
+
 ## v1.4.1533 - 2026-12-23 (Le domande a fisarmonica tornano a chiudersi)
 - Impostazioni › Prestazioni › «UIkit subset»: con questa opzione accesa le tile a fisarmonica (Accordion, FAQ) mostravano tutte le risposte aperte, e un clic non le chiudeva. Al foglio di stile ridotto mancava la regola che nasconde i pannelli chiusi.
 - Lo stesso foglio poteva perdere anche altre regole generali: i colori dei link, le righe di separazione, i titoli, i margini di paragrafi ed elenchi. Ora ci sono sempre, e la pagina si vede uguale a quella col foglio intero. Il foglio si rifà da solo con l’aggiornamento.

@@ -249,7 +249,7 @@ class Negozio:
                       responsive={'mobile': {'y': yms[2], 'x': 6, 'fontSize': m(13)}}),
         ]
         if nota:
-            L.append(K.livello(sid + '-n', contenuto=nota, x=x0, y=ys[4], w=42, size=13, peso='500', colore=mix(c['chiaro'], 82),
+            L.append(K.livello(sid + '-n', contenuto=nota, x=x0, y=round(ys[4] + 2.2, 2), w=42, size=13, peso='500', colore=mix(c['chiaro'], 82),
                                letterSpacing=1, ritardo=750, **famm, responsive={'mobile': NO}))
         if bollino:
             lato_b = bollino_x if bollino_x is not None else (x0 + 45 if lato == 'sinistra' else x0 - 11.5)

@@ -2039,7 +2039,13 @@ trait Olobuild_Renderer_Structure_Trait {
         // «Spazio della colonna» (1.4.1524): l'ultimo elemento in fondo, oppure allungato fino in fondo, o tutti
         // allungati. La colonna diventa una pila verticale alta quanto la riga (righe con «Allineamento verticale» Stretch).
         $riempi = (string) ( $s['riempi_colonna'] ?? '' );
-        if ( in_array( $riempi, [ 'ultimo_in_fondo', 'allunga_ultimo', 'allunga_tutti' ], true ) ) {
+        if ( in_array( $riempi, [ 'al_centro', 'in_fondo' ], true ) ) {
+            // Tutto il gruppo a metà altezza o in basso, accanto a una colonna più alta (24 dic 2026).
+            $c = '#' . esc_attr( $col_css_id );
+            $j = 'al_centro' === $riempi ? 'center' : 'flex-end';
+            $hover_css_rules[] = $c . '{display:flex;flex-direction:column;justify-content:' . $j . '}'
+                . $c . ' > .olo-col-dentro{flex:1 1 auto;display:flex;flex-direction:column;justify-content:' . $j . '}';
+        } elseif ( in_array( $riempi, [ 'ultimo_in_fondo', 'allunga_ultimo', 'allunga_tutti' ], true ) ) {
             $c      = '#' . esc_attr( $col_css_id );
             $figlio = ':not(style):not(script):not(.uk-position-cover):not(video):not(.olo-col-dentro)';
             $hover_css_rules[] = $c . '{display:flex;flex-direction:column}' . $c . ' > .olo-col-dentro{flex:1 1 auto;display:flex;flex-direction:column}';

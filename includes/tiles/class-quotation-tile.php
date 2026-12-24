@@ -16,9 +16,11 @@ class Olobuild_Quotation_Tile extends Olobuild_Tile_Base {
         'author'    => 'John Lennon',
         'style'     => 'default',
         'alignment' => 'left',
+        'show_line' => true,
         // Tipografia e colori di citazione e autore ('' = quelli di UIkit, come prima).
         'content_font_family' => '',
         'content_font_size'   => '',
+        'content_line_height' => '',
         'content_font_weight' => '',
         'content_font_style'  => '',
         'content_color'       => '',
@@ -73,6 +75,12 @@ class Olobuild_Quotation_Tile extends Olobuild_Tile_Base {
             $css .= $qsel . '{border-left:0;padding-left:0;border-right:3px solid currentColor;padding-right:.75em}';
         }
 
+        // La linea accanto alla citazione si può togliere (accesa com'era).
+        $linea = $s['show_line'] ?? true;
+        if ( '' !== $linea && null !== $linea && ! filter_var( $linea, FILTER_VALIDATE_BOOLEAN ) ) {
+            $css .= $qsel . '{border-left:0;padding-left:0;border-right:0;padding-right:0}';
+        }
+
         // Tipografia e colori. La tile non ne aveva: restavano i grigi fissi di UIkit
         // (#333 e #999), illeggibili su uno sfondo scuro. Con uno stile tipografico
         // collegato famiglia e peso li governa lui (classe olo-typo-* sul contenitore).
@@ -97,9 +105,17 @@ class Olobuild_Quotation_Tile extends Olobuild_Tile_Base {
         if ( $a_col ) {
             $a_decl .= 'color:' . $a_col . ';';
         }
+        $c_lh = floatval( $s['content_line_height'] ?? 0 );
+        if ( $c_lh > 0 ) {
+            $c_decl .= 'line-height:' . max( 0.8, min( 3, $c_lh ) ) . ';';
+        }
         if ( $c_decl !== '' ) {
             $css .= $qsel . ' .olo-quot-content{' . $c_decl . '}';
         }
+        $css .= $this->css_per_dispositivo( $s, 'content_font_size', $qsel . ' .olo-quot-content', static function ( $v ) {
+            $n = absint( $v );
+            return $n > 0 ? 'font-size:' . $n . 'px;' : '';
+        } );
         if ( $a_decl !== '' ) {
             $css .= $qsel . ' .olo-quot-author,' . $qsel . ' footer{' . $a_decl . '}';
         }

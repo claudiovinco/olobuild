@@ -91,7 +91,7 @@ class Olobuild_Text_Effects {
         $delay     = max( 0, intval( $s['text_effect_delay'] ?? 0 ) );
         $loop      = ! empty( $s['text_effect_loop'] ) ? '1' : '0';
         $cursor    = ! empty( $s['text_effect_cursor'] ) ? '1' : '0';
-        $cursor_ch = $s['text_effect_cursor_char'] !== '' ? $s['text_effect_cursor_char'] : '|';
+        $cursor_ch = ( $s['text_effect_cursor_char'] ?? '' ) !== '' ? $s['text_effect_cursor_char'] : '|';
         $phrases   = trim( (string) ( $s['text_effect_phrases'] ?? '' ) );
         $pause     = max( 200, intval( $s['text_effect_pause'] ?? 1500 ) );
 

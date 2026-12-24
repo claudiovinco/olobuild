@@ -345,6 +345,8 @@ def write_theme(theme, builds, media):
     import gallerie_pro  # la Pro Gallery su misura nei temi Pro (vecchie Galleria e due negozi coi prodotti veri)
     import titoli_stile  # la voce dei titoli di sezione del tema (occhiello, separatore, righe, seconda riga)
     import piedi  # la disposizione del piè di pagina (nome in fondo, in cima, a sinistra, al centro)
+    import composizioni  # fasce, strisce, citazioni e introduzioni ricomposte: ogni tema le sue (composizioni.json)
+    import regia  # le entrate delle sezioni: una regia e un'andatura per tema (regia.json), al posto di firme.ingresso
     for name, built in builds.items():
         togli_indicazioni.applica(built, [], theme['id'])
         varia_passi.applica_tema(theme, name[:-5], built, media)
@@ -356,6 +358,8 @@ def write_theme(theme, builds, media):
         gallerie_pro.applica_tema(theme['id'], name, built)
         titoli_stile.applica_tema(theme['id'], name, built)
         piedi.applica_tema(theme['id'], name, built)
+        composizioni.applica_tema(theme['id'], name, built, theme)
+        regia.applica_tema(theme['id'], name, built)
         nodes = built['content'] if isinstance(built, dict) else built
         check(nodes, media, name)
 

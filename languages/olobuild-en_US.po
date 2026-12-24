@@ -61733,3 +61733,43 @@ msgstr "Theme pages"
 #: 1.4.1518
 msgid "Pagina %s"
 msgstr "Page %s"
+
+#: 1.4.1534
+msgid "Affioramento"
+msgstr "Surface"
+
+#: 1.4.1534
+msgid "Apertura della foto"
+msgstr "Photo opening"
+
+#: 1.4.1534
+msgid "Crescita lenta"
+msgstr "Slow growth"
+
+#: 1.4.1534
+msgid "Inclinazione morbida"
+msgstr "Soft tilt"
+
+#: 1.4.1534
+msgid "Svelamento da sinistra"
+msgstr "Reveal from the left"
+
+#: 1.4.1534
+msgid "Svelamento dal basso"
+msgstr "Reveal from the bottom"
+
+#: 1.4.1534
+msgid "Svelamento dal centro"
+msgstr "Reveal from the center"
+
+#: 1.4.1534
+msgid "Svelamento dall'alto"
+msgstr "Reveal from the top"
+
+#: 1.4.1534
+msgid "Tutti al centro della colonna"
+msgstr "All in the middle of the column"
+
+#: 1.4.1534
+msgid "Tutti in fondo alla colonna"
+msgstr "All at the bottom of the column"

@@ -163,7 +163,7 @@ def apertura(t):
                   entra='fadeIn', ritardo=600, responsive={'mobile': {'x': 78, 'y': 7.6, 'width': 15.6, 'fontSize': m(16)}}),
         K.livello('bo-vento', contenuto='↓ Maestrale · 12 nodi', x=78, y=20, w='auto', size=12, peso='600', colore=C['nero'],
                   bgColor=C['chiaro'], padding=9, borderRadius=999, fontFamily=MONO, letterSpacing=1, entra='fadeInDown',
-                  ritardo=700, responsive={'mobile': {'x': 52, 'y': 14.5, 'fontSize': m(10)}}),
+                  ritardo=700, responsive={'mobile': {'x': 52, 'y': 13.6, 'fontSize': m(10)}}),
     ]
     # il cartiglio col titolo, in alto a sinistra
     livelli += [

@@ -39,6 +39,12 @@ export default {
     quote_accent_color: '',
     quote_font: 'inherit',
     quote_size: 0,
+    quote_size_tablet: '',
+    quote_size_mobile: '',
+    // 0 = l'interlinea di sempre (1.6 nelle schede, 1.28 nell'Editoriale).
+    quote_line_height: 0,
+    quote_align: 'center',
+    card_padding: '',
     // Corsivo della citazione (Singola, Carosello, Griglia): acceso come quando era fisso nel renderer.
     quote_italic: true,
     author_uppercase: false,
@@ -165,32 +171,19 @@ export default {
 
     { type: 'separator', label: t('Testo') },
     { key: 'typography_preset', label: t('Stile tipografico'), type: 'select', optionsSource: 'globalTypography' },
-    // Il Corsivo vale dove la citazione è un blockquote (Singola, Carosello, Griglia): era fisso nel
-    // renderer, e con un font senza corsivo caricato usciva un obliquo finto. L'Editoriale ha la sua
-    // resa (tondo, con le parole in <em> in corsivo) e lì il comando non agirebbe: stessa «Citazione»
-    // senza la riga Corsivo. Una sola delle due si vede, secondo il layout.
+    // Il Corsivo era fisso nel renderer, e con un font senza corsivo caricato usciva un obliquo finto.
+    // Dal 24 dic 2026 vale in tutti i layout, anche nell'Editoriale: un solo controllo.
     { type: 'typography', label: t('Citazione'),
-      responsiveKeys: [],
+      responsiveKeys: ['size'],
       keys: {
         size:      'quote_size',
+        lineHeight: 'quote_line_height',
         color:     'text_color',
         family:    'quote_font',
         uppercase: 'quote_uppercase',
         italic:    'quote_italic',
       },
-      sizeMin: 0, sizeMax: 56,
-      condition: { field: 'layout', op: 'neq', value: 'editorial' },
-    },
-    { type: 'typography', label: t('Citazione'),
-      responsiveKeys: [],
-      keys: {
-        size:      'quote_size',
-        color:     'text_color',
-        family:    'quote_font',
-        uppercase: 'quote_uppercase',
-      },
-      sizeMin: 0, sizeMax: 56,
-      condition: { field: 'layout', op: 'eq', value: 'editorial' },
+      sizeMin: 0, sizeMax: 96,
     },
     { type: 'typography', label: t('Nome'), responsiveKeys: [],
       keys: { color: 'author_color', uppercase: 'author_uppercase' } },
@@ -231,6 +224,8 @@ export default {
 
     { type: 'separator', label: t('Forma') },
     withHover({ key: 'border_radius', label: t('Raggio scheda'), type: 'border-radius' }),
+    { key: 'card_padding', label: t('Padding scheda'), type: 'spacing',
+      condition: { field: 'layout', op: 'neq', value: 'editorial' } },
     { key: 'card_shadow', label: t('Ombra scheda'), type: 'select', options: [
       { value: 'none', label: t('Nessuna') },
       { value: 'sm', label: t('Leggera') },
@@ -253,6 +248,11 @@ export default {
       { value: 'carousel', label: t('Carosello') },
       { value: 'grid', label: t('Griglia') },
     ], description: t('Editoriale: centrata, con le stelle in alto, la citazione con le grazie e il nome sotto.') },
+    { key: 'quote_align', label: t('Allineamento'), type: 'select', options: [
+      { value: 'left', label: t('Sinistra') },
+      { value: 'center', label: t('Centro') },
+      { value: 'right', label: t('Destra') },
+    ], condition: { field: 'layout', value: 'editorial' } },
     { key: 'grid_columns', label: t('Colonne'), type: 'range', min: 1, max: 4, step: 1,
       description: t('Il massimo: in una colonna stretta le schede vanno a capo da sole.'),
       condition: { field: 'layout', value: 'grid' } },

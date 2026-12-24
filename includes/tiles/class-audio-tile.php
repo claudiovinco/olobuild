@@ -5,6 +5,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class Olobuild_Audio_Tile extends Olobuild_Tile_Base {
+    /** Classe della singola tile (la riempie render()). */
+    private $_audio_uid = null;
+
 
     protected $type     = 'audio';
     protected $name     = 'Audio';

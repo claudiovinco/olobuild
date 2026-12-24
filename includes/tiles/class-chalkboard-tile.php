@@ -154,7 +154,8 @@ class Olobuild_Chalkboard_Tile extends Olobuild_Tile_Base {
 
     /** Numeri pseudo-casuali ripetibili (stesso seme = stessa sequenza), in [0, 1). */
     private static function caso( $seme ) {
-        $s = ( (int) $seme * 2654435761 + 1013904223 ) & 0x7fffffff;
+        // Contano solo i 31 bit bassi: con un seme intero (crc32) il prodotto usciva dagli interi di PHP.
+        $s = ( ( (int) $seme & 0x7fffffff ) * 2654435761 + 1013904223 ) & 0x7fffffff;
         return static function () use ( &$s ) {
             $s = ( $s * 1103515245 + 12345 ) & 0x7fffffff;
             return $s / 2147483648;

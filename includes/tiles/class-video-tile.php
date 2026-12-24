@@ -5,6 +5,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class Olobuild_Video_Tile extends Olobuild_Tile_Base {
+    /** Raggio e ombra del riquadro, raggio in hover, classe della singola tile (li riempie render()). */
+    private $_vbr = '';
+    private $_vbr_hover_css = '';
+    private $_v_uid = '';
+
 
     protected $type     = 'video';
     protected $name     = 'Video';

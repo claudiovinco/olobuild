@@ -151,7 +151,7 @@ def apertura(t):
                   fontFamily='Cormorant', fontStyle='italic', lineHeight=1.0, scrollMove=giro, mob={'fontSize': m(48)}),
             pezzo('ch-%sr' % lato, riga(0.635, 0.0035, 0.42), tipo='shape', bgColor=OTTONE, scrollMove=giro),
             pezzo('ch-%s3' % lato, riga(0.68, 0.1), contenuto=sotto, size=31, peso='600', colore=col_sotto, align='center',
-                  fontFamily='Cormorant', lineHeight=1.2, scrollMove=giro, mob={'fontSize': m(15)}),
+                  fontFamily='Cormorant', lineHeight=1.2, scrollMove=giro, mob={'fontSize': m(14)}),
         ]
     testi = [
         K.livello('ch-o', contenuto='Chiavistello · case nel centro storico · Lucca', x=6, y=24, w=40, size=12, peso='500',
@@ -167,16 +167,16 @@ def apertura(t):
         K.livello('ch-s', contenuto='Palazzi con le travi, appartamenti sui tetti, botteghe sotto i portici. Le conosciamo '
                                     'una per una, dal 1998.', x=6, y=55, w=36, size=17, peso='400',
                   colore=mix(C['chiaro'], 90), lineHeight=1.6, ritardo=800,
-                  responsive={'mobile': {'fontSize': m(13), 'y': 20, 'x': 7, 'width': 86}}),
+                  responsive={'mobile': {'fontSize': m(13), 'y': 21.7, 'x': 7, 'width': 86}}),
         K.livello('ch-b', tipo='button', contenuto='Le case in vendita', x=6, y=69, w='auto', size=12, peso='600',
                   colore=C['on_acc'], bgColor=C['acc'], padding=17, borderRadius=0, letterSpacing=2, textTransform='uppercase',
                   entra='fadeInUp', ritardo=1000, buttonUrl=CASE, hover={'bgColor': C['nero'], 'duration': 250},
-                  responsive={'mobile': {'y': 27, 'x': 7, 'fontSize': m(11)}}),
+                  responsive={'mobile': {'y': 30.9, 'x': 7, 'fontSize': m(11)}}),
         K.livello('ch-l', tipo='button', contenuto='La stima gratuita', x=23.5, y=69, w='auto', size=12, peso='600',
                   colore=C['chiaro'], bgColor='transparent', padding=17, borderRadius=0, borderWidth=1,
                   borderColor=mix(C['chiaro'], 70), letterSpacing=2, textTransform='uppercase', entra='fadeInUp', ritardo=1100,
                   buttonUrl=VENDERE, hover={'bgColor': mix(C['chiaro'], 14), 'borderColor': C['chiaro'], 'duration': 250},
-                  responsive={'tablet': {'x': 30}, 'mobile': {'y': 31, 'x': 7, 'fontSize': m(11)}}),
+                  responsive={'tablet': {'x': 30}, 'mobile': {'y': 35.2, 'x': 7, 'fontSize': m(11)}}),
     ]
     veli = K.veli('ch-velo', 'sinistra', 36, 62, colore=C['nero'], forza=86, mobile_alto=37)
     sl = [K.diapositiva('ch-1', K.sfondo_video(V_TETTI, overlay=0.2, colore=C['nero']), veli + livelli + testi,
