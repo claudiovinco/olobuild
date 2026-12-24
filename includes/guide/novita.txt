@@ -3,6 +3,9 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1537 - 2026-12-24 (Mega Menu: il nome del marchio sul telefono)
+- Mega Menu: sul telefono il nome del marchio nella testata ha la stessa grandezza e si legge per intero anche con «riduci movimento» attivo sul dispositivo.
+
 ## v1.4.1536 - 2026-12-24 (Pro Slider: le scene a scorrimento si vedono per intero anche con «riduci movimento»)
 - Pro Slider: con «riduci movimento» attivo sul dispositivo, le scene che si compongono scorrendo passano da una composizione finita alla successiva, senza movimento. Ogni scritta, prezzo e pulsante della scena si vede. Vale per i 72 temi che hanno scene così.
 - Tema Falda: le due sezioni dopo l'apertura stanno una sotto l'altra, senza spazio vuoto attorno. Video dell'anteprima nuovo.

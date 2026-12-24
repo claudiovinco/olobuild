@@ -3981,6 +3981,9 @@ class Olobuild_MegaMenu_Tile extends Olobuild_Tile_Base {
                     if (!Math.max(0, mmNome.scrollWidth - mmNome.clientWidth - 1)) { return 0; }
                     return mmNome.clientWidth / mmNome.scrollWidth;
                 };
+                /* con «riduci movimento» il foglio dell'accessibilità dà a tutti una transizione di 0,01 ms: la misura
+                   leggeva ancora il carattere di prima e il nome scendeva a 11 px, tagliato */
+                mmNome.style.setProperty("transition", "none", "important");
                 var adattaNome = function () {
                     mmNome.style.setProperty("font-size", mmOrig.fs, mmOrig.fsP);
                     mmNome.style.setProperty("letter-spacing", mmOrig.ls, mmOrig.lsP);
