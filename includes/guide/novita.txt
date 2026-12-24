@@ -3,6 +3,9 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1535 - 2026-12-24 (Anteprime nuove dei sei negozi)
+- Temi: Falda, Madia, Orlo, Pennino, Spiedo e Tacet hanno nel selettore dei temi le anteprime nuove (computer, telefono e video), coi prodotti veri del negozio. Le scene che si compongono scorrendo si vedono finite: la busta col sigillo di Pennino, il dürüm di Spiedo, il barometro di Falda.
+
 ## v1.4.1534 - 2026-12-24 (I temi si rinnovano: composizioni diverse, aperture nuove, effetti più curati)
 - Temi: 934 sezioni in 210 temi hanno un'impaginazione nuova. Le fasce con la foto a tutta larghezza, le citazioni, le introduzioni e i titoli sopra una foto si presentano ora in trenta modi diversi: schermo diviso, foto fino al bordo, titolo grande sul colore, foto che cresce, targa, cornice, riquadri. Testi, foto e link sono quelli di prima.
 - Temi: quindici home (Officine Quota, Fonderia del Mella, Baita Stua, Varco Nove, Linea Reno e altre) hanno un'apertura nuova, ognuna con la sua: a manifesto, a lato, al centro, a riquadri, a banda, a quadro.

@@ -35,9 +35,12 @@ NASCONDI = ('#wpadminbar,#turnkey-credit,[class*="olo-cursor"],[id*="olo-cursor"
 # La corsa dei passaggi (la sezione o il Pro Slider fermi mentre si scorre) in una foto sarebbe spazio vuoto: il contenitore
 # torna alto quanto ciò che tiene fermo (dal foglio di stile: l'altezza in linea la riscrive lo script a ogni ridimensionamento). E via le barre fissate in fondo allo schermo, che finirebbero a metà pagina.
 # I passaggi (percorso, prismi, mazzo…) si srotolano: le tappe una sotto l'altra.
-ACCORCIA = """() => { document.querySelectorAll('.olo-h-group').forEach(g => { const t = g.querySelector('.olo-h-track'); if (!t) return;
-    [...t.children].forEach(x => { if (x.matches('.uk-section')) Object.entries({position: 'relative', inset: 'auto', transform: 'none', 'clip-path': 'none',
-      opacity: '1', visibility: 'visible', width: '100%'}).forEach(([k, v]) => x.style.setProperty(k, v, 'important')); x.querySelectorAll(':scope > .uk-container').forEach(c => { ['transform', 'opacity'].forEach(k => { if (c.style[k]) c.style.setProperty(k, k == 'opacity' ? '1' : 'none', 'important'); }); }); g.parentNode.insertBefore(x, g); }); g.dataset.srotolato = ''; });
+# Una tappa senza foto né video di sfondo si stringe attorno a ciò che contiene: a schermo intero, ferma, sarebbe mezza vuota.
+ACCORCIA = """() => { const spoglia = x => getComputedStyle(x).backgroundImage === 'none' && ![...x.children].some(c => !c.matches('.uk-container,style,script')
+     && (c.matches('img,video,picture') || c.querySelector('img,video') || getComputedStyle(c).backgroundImage !== 'none'));
+   document.querySelectorAll('.olo-h-group').forEach(g => { const t = g.querySelector('.olo-h-track'); if (!t) return;
+    [...t.children].forEach(x => { if (x.matches('.uk-section') && spoglia(x)) x.dataset.stretta = ''; if (x.matches('.uk-section')) Object.entries({position: 'relative', inset: 'auto', transform: 'none', 'clip-path': 'none',
+      opacity: '1', visibility: 'visible', width: '100%', ...(spoglia(x) ? {'min-height': '0', height: 'auto'} : {})}).forEach(([k, v]) => x.style.setProperty(k, v, 'important')); x.querySelectorAll(':scope > .uk-container').forEach(c => { ['transform', 'opacity'].forEach(k => { if (c.style[k]) c.style.setProperty(k, k == 'opacity' ? '1' : 'none', 'important'); }); }); g.parentNode.insertBefore(x, g); }); g.dataset.srotolato = ''; });
    const m = document.querySelector('#olo-main-content') || document.body; let n = 0;
   [...m.querySelectorAll('*')].reverse().forEach(e => { const h = e.getBoundingClientRect().height; if (h < innerHeight + 300) return;
     const f = [...e.children].filter(x => !/^(STYLE|SCRIPT|TEMPLATE)$/.test(x.tagName) && getComputedStyle(x).display !== 'none' && getComputedStyle(x).position !== 'absolute');
@@ -91,6 +94,37 @@ async def arrivato(pg, viaggio, quanto=45):
         calmo = 0 if viaggio else calmo + 1
 
 
+# Le scene a metà pagina che si compongono scorrendo (lo slider resta fermo e la pagina lo fa avanzare).
+SCENE = '''() => [...document.querySelectorAll('.mps-scroll-fixed-wrapper')].filter(e => e.firstElementChild && e.getBoundingClientRect().top + scrollY > innerHeight)
+  .map(e => { const s = e.firstElementChild.getBoundingClientRect(), w = e.getBoundingClientRect(); return [Math.round(w.top + scrollY), Math.round(w.height), Math.round(s.top + scrollY), Math.round(s.height)]; })'''
+
+
+async def scena_finita(b, url, vista, telefono, n):
+    """Col movimento ridotto la scena resta all'inizio (il foglio bianco, il piatto vuoto): si fotografa a parte, col movimento
+    normale, quasi a fine corsa."""
+    from PIL import Image
+    pg = await b.new_page(viewport=vista, has_touch=telefono)
+    try:
+        await pg.goto(url, wait_until='load', timeout=45000)
+        await pg.add_style_tag(content=NASCONDI)
+        for y in range(0, 9600, 480):
+            await pg.evaluate('y => scrollTo({top: y, behavior: "instant"})', y)
+            await pg.wait_for_timeout(150)
+        await pg.wait_for_timeout(800)
+        fatte = []
+        for i in range(n):
+            for k in (0, .5, .97):  # la pagina può allungarsi mentre si scorre: la misura si riprende ogni volta
+                su, alta, _, h = (await pg.evaluate(SCENE))[i]
+                await pg.evaluate('y => scrollTo({top: y, behavior: "instant"})', su + (alta - h) * k)
+                await pg.wait_for_timeout(600)
+            await pg.wait_for_timeout(1200)
+            await pg.evaluate(VIA_BARRE)  # il «torna in cima» compare solo dopo aver scorso
+            fatte.append(Image.open(io.BytesIO(await pg.screenshot())).convert('RGB').crop((0, 0, vista['width'], min(h, vista['height']))))
+        return fatte
+    finally:
+        await pg.close()
+
+
 async def foto(b, base, tema, dove, largo):
     from PIL import Image, ImageChops, ImageStat
     telefono = largo < 800
@@ -114,7 +148,7 @@ async def foto(b, base, tema, dove, largo):
                 tutta.paste(cima, (0, 0))
                 cima = tutta
         y = 0
-        while y < min(6900, await pg.evaluate('document.documentElement.scrollHeight')):
+        while y < min(10500, await pg.evaluate('document.documentElement.scrollHeight')):
             await pg.evaluate('y => scrollTo({top: y, behavior: "instant"})', y)
             await pg.wait_for_timeout(200)
             y += 480
@@ -127,7 +161,15 @@ async def foto(b, base, tema, dove, largo):
         await pg.evaluate(A_FUOCO)
         alta = min(6400, await pg.evaluate('document.documentElement.scrollHeight'))
         im = Image.open(io.BytesIO(await pg.screenshot(full_page=True, clip={'x': 0, 'y': 0, 'width': largo, 'height': alta}))).convert('RGB')
-        im.paste(cima, (0, 0))
+        # dalla prima sezione stretta in giù la prima schermata non combacia più
+        fino = await pg.evaluate('() => { const e = document.querySelector("[data-stretta]"); return e ? Math.round(e.getBoundingClientRect().top + scrollY) : 1e6; }')
+        im.paste(cima.crop((0, 0, cima.width, min(cima.height, fino))), (0, 0))
+        scene = [x for x in await pg.evaluate(SCENE) if x[2] < alta]
+        if scene:
+            finite = await scena_finita(b, '%s/%s/' % (base, tema), pg.viewport_size, telefono, len(scene))
+            for (_, _, su, h), q in zip(scene, finite):
+                if abs(q.height - h) < 3:
+                    im.paste(q, (0, su))
         fine = 260 if telefono else 600
         scambio = await pg.evaluate('''() => [...document.querySelectorAll('.olo-sechead__headline')].filter(e => getComputedStyle(e).getPropertyValue('--olo-sh-fs-now').trim()).length''')
         if scambio and not telefono:
