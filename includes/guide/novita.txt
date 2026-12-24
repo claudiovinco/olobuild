@@ -3,6 +3,10 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1542 - 2026-12-24 (Temi: le aperture sul tablet)
+- Fiori d'Arancio e Sillage: nelle aperture i testi del cartoncino e le etichette delle note hanno più respiro sul tablet.
+- Fermento, Focolare, Cangiante, Ciak e Riga di Comando: bollicine, scintille e puntini delle aperture usano «Proporzioni» e restano tondi su ogni schermo.
+
 ## v1.4.1541 - 2026-12-24 (Pro Slider: le proporzioni dei livelli)
 - Pro Slider: nuovo comando «Proporzioni» nella posizione di ogni livello con larghezza e altezza. Con 1:1 un cerchio resta un cerchio e una foto quadrata resta quadrata su ogni schermo, anche negli slider alti quanto la finestra; ci sono 4:3, 3:2, 16:9, le versioni in verticale e «Su misura».
 - Pro Slider: con le proporzioni scelte basta la larghezza, l'altezza la segue; sulla tela le maniglie ridimensionano senza deformare.
