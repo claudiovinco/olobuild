@@ -1208,6 +1208,8 @@ onMounted(() => {
 /* righe con un interruttore (anche seguito da una nota, come nella SEO): nome e interruttore centrati fra loro */
 .cfg-row:has(> .control-col > .cfg-switch:first-child) { align-items: center; }
 .cfg-row:has(> .control-col > .cfg-switch:first-child) > .label-col { padding-top: 0; }
+/* interruttore con accanto il suo stato («Copie pronte: 12») */
+.cfg-row > .control-col:has(> .cfg-switch + .cfg-pill) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .cfg-row .control-col > .cfg-segment:first-child { margin-top: 1px; }
 /* in linea restano solo gli stati brevi (la soglia in pixel dei Dispositivi) */
 .cfg-row .label-col .hint {

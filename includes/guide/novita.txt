@@ -3,6 +3,11 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1544 - 2026-12-26 (Pagine già pronte dopo ogni modifica)
+- Impostazioni, Performance: «Riprepara le pagine». Dopo ogni modifica, e quando le copie scadono, il sito rifà da solo la home e le pagine del menu in alto, per computer e per telefono. Parte dopo un minuto senza modifiche e lavora una pagina alla volta. È spenta: si accende sui siti che ne hanno bisogno.
+- «Riprepara anche le altre lingue»: le stesse pagine in tutte le lingue attive di OLOlang.
+- NavMenu, Barra mobile e Sottonavigazione: la voce della pagina aperta si accende anche nei siti in una sottocartella, con gli indirizzi delle altre lingue (?lang=en) e con i collegamenti relativi.
+
 ## v1.4.1543 - 2026-12-25 (Pagine nelle altre lingue più veloci)
 - Cache a pagina intera: con OLOlang anche gli indirizzi delle altre lingue (?lang=en, ?lang=de…) si aprono dalla cache, dalla seconda visita in poi. Sono quelli di chi arriva da Google o da un collegamento condiviso.
 - La lingua scelta resta ricordata mentre si gira per il sito, anche quando la pagina arriva dalla cache.

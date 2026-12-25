@@ -62873,3 +62873,31 @@ msgstr "Eigenes Seitenverhältnis, Breite:Höhe"
 #: 1.4.1541
 msgid "La forma mantiene queste proporzioni su ogni schermo: un cerchio resta un cerchio anche quando la finestra è più alta o più larga. Si regola la larghezza, l’altezza la segue; dove lo spazio non basta il livello si rimpicciolisce e resta al centro del suo posto."
 msgstr "Die Form behält dieses Seitenverhältnis auf jedem Bildschirm: Ein Kreis bleibt ein Kreis, auch wenn das Fenster höher oder breiter ist. Du stellst die Breite ein, die Höhe folgt; wo der Platz nicht reicht, wird die Ebene kleiner und bleibt in der Mitte ihres Platzes."
+
+#: 1.4.1544
+msgid "Riprepara le pagine"
+msgstr "Seiten neu vorbereiten"
+
+#: 1.4.1544
+msgid "Ogni modifica svuota la cache e la prima visita a ogni pagina aspetta. Acceso, il sito rifà da solo la home e le pagine del menu in alto, per computer e per telefono: parte dopo un minuto senza modifiche, lavora una pagina alla volta e ricomincia quando le copie scadono. È lavoro in più per il server: accendilo se la prima visita è lenta."
+msgstr "Jede Änderung leert den Cache, und der erste Besuch jeder Seite muss warten. Eingeschaltet erstellt die Website die Startseite und die Seiten des oberen Menüs selbst neu, für Computer und Handy: Sie beginnt nach einer Minute ohne Änderungen, arbeitet Seite für Seite und fängt wieder an, wenn die Kopien ablaufen. Das ist zusätzliche Arbeit für den Server: Schalte es ein, wenn der erste Besuch langsam ist."
+
+#: 1.4.1544
+msgid "Riprepara anche le altre lingue"
+msgstr "Auch die anderen Sprachen vorbereiten"
+
+#: 1.4.1544
+msgid "Le stesse pagine in tutte le lingue attive di OLOlang, dopo quelle della lingua principale. Il lavoro cresce con il numero di lingue."
+msgstr "Dieselben Seiten in allen aktiven Sprachen von OLOlang, nach denen der Hauptsprache. Die Arbeit wächst mit der Zahl der Sprachen."
+
+#: 1.4.1544
+msgid "Al lavoro"
+msgstr "In Arbeit"
+
+#: 1.4.1544
+msgid "Copie pronte"
+msgstr "Kopien bereit"
+
+#: 1.4.1544
+msgid "Il sito non riesce ad aprire le sue pagine"
+msgstr "Die Website kann ihre eigenen Seiten nicht öffnen"

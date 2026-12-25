@@ -669,7 +669,7 @@ class Olobuild_NavMenu_Tile extends Olobuild_Tile_Base {
         if ( $alignment === 'right' )  $flex_class = 'uk-flex-right';
 
         // Detect current page for active state
-        $current_url = trailingslashit( home_url( add_query_arg( [], false ) ) );
+        $corrente = Olobuild_Pagina_Corrente::fra( $tree, $children, $grandchildren );
 
         $total = count( $tree );
         ?>
@@ -697,7 +697,7 @@ class Olobuild_NavMenu_Tile extends Olobuild_Tile_Base {
                     <?php foreach ( $tree as $idx => $item ) : ?>
                         <?php
                         $subs       = $children[ $item->ID ] ?? [];
-                        $is_current = trailingslashit( $item->url ) === $current_url;
+                        $is_current = $corrente->e( $item->url );
                         $is_button  = $this->is_button_item( $item, $idx, $total, $s );
                         $is_mega    = ! $is_button && $this->is_mega_item( $item, $subs, $s );
                         $panel_tpl  = $is_button ? 0 : $this->get_panel_template_id( $item->ID, $s );
@@ -1108,7 +1108,7 @@ class Olobuild_NavMenu_Tile extends Olobuild_Tile_Base {
         $s     = $opz['s'] ?? [];
         $desc  = $fs && ! empty( $s['fs_descriptions'] );
         $total = count( $tree );
-        $qui   = trailingslashit( home_url( add_query_arg( [], false ) ) );
+        $qui   = Olobuild_Pagina_Corrente::fra( $tree, $children, $grandchildren );
         $link  = function ( $it ) use ( $fs, $desc, $qui ) {
             // A schermo intero una voce senza pagina («#», come quelle che raccolgono sottovoci) è un'etichetta: un <a>
             // senza href non è un link e non si mette a fuoco; le sottovoci sotto restano link.
@@ -1117,7 +1117,7 @@ class Olobuild_NavMenu_Tile extends Olobuild_Tile_Base {
             if ( $it->target ) {
                 $html .= ' target="' . esc_attr( $it->target ) . '"' . ( '_blank' === $it->target ? ' rel="noopener"' : '' );
             }
-            if ( trailingslashit( $it->url ) === $qui ) { $html .= ' aria-current="page"'; }
+            if ( $qui->e( $it->url ) ) { $html .= ' aria-current="page"'; }
             $html .= '>';
             if ( $fs ) {
                 $html .= '<span class="olo-nav-fs-nome">' . esc_html( $it->title ) . '</span>';
@@ -1133,14 +1133,14 @@ class Olobuild_NavMenu_Tile extends Olobuild_Tile_Base {
         $link_sub = function ( $it ) use ( $qui ) {
             return '<a href="' . esc_url( $it->url ) . '"'
                 . ( $it->target ? ' target="' . esc_attr( $it->target ) . '"' . ( '_blank' === $it->target ? ' rel="noopener"' : '' ) : '' )
-                . ( trailingslashit( $it->url ) === $qui ? ' aria-current="page"' : '' ) . '>' . esc_html( $it->title ) . '</a>';
+                . ( $qui->e( $it->url ) ? ' aria-current="page"' : '' ) . '>' . esc_html( $it->title ) . '</a>';
         };
         foreach ( array_values( $tree ) as $idx => $item ) {
             $subs = $children[ $item->ID ] ?? [];
             $cls  = [];
             // A schermo intero la voce con sottovoci non è una fisarmonica: resta un link e le sottovoci stanno sotto
             if ( ! empty( $subs ) && ! $fs ) { $cls[] = 'uk-parent'; }
-            if ( trailingslashit( $item->url ) === $qui ) { $cls[] = 'uk-active'; }
+            if ( $qui->e( $item->url ) ) { $cls[] = 'uk-active'; }
             if ( $fs && $s && $this->is_button_item( $item, $idx, $total, $s ) ) { $cls[] = 'olo-nav-fs-btn'; }
             echo '<li' . ( $cls ? ' class="' . esc_attr( implode( ' ', $cls ) ) . '"' : '' ) . '>' . $link( $item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $link() escapes url, target and text.
             if ( ! empty( $subs ) && $fs ) {
@@ -1382,7 +1382,7 @@ class Olobuild_NavMenu_Tile extends Olobuild_Tile_Base {
      * Render as vertical navigation list.
      */
     private function render_vertical( $tree, $children, $grandchildren, $s, $nav_id ) {
-        $current_url   = trailingslashit( home_url( add_query_arg( [], false ) ) );
+        $corrente      = Olobuild_Pagina_Corrente::fra( $tree, $children, $grandchildren );
         $show_icons    = ! empty( $s['v_show_icons'] );
         $expand_subs   = ! empty( $s['v_expand_subs'] );
         $icon_style    = $s['v_icon_style'] ?: 'line';
@@ -1393,7 +1393,7 @@ class Olobuild_NavMenu_Tile extends Olobuild_Tile_Base {
             <ul class="olo-vnav-list" style="text-align:<?php echo esc_attr( $alignment ); ?>">
                 <?php foreach ( $tree as $item ) :
                     $subs       = $children[ $item->ID ] ?? [];
-                    $is_current = trailingslashit( $item->url ) === $current_url;
+                    $is_current = $corrente->e( $item->url );
                     $li_cls     = 'olo-vnav-item';
                     if ( $is_current ) $li_cls .= ' olo-vnav-item--active';
                     if ( ! empty( $subs ) ) $li_cls .= ' olo-vnav-item--parent';
@@ -1416,7 +1416,7 @@ class Olobuild_NavMenu_Tile extends Olobuild_Tile_Base {
                             <ul class="olo-vnav-sub">
                                 <?php foreach ( $subs as $sub ) :
                                     $gc = $grandchildren[ $sub->ID ] ?? [];
-                                    $sub_current = trailingslashit( $sub->url ) === $current_url;
+                                    $sub_current = $corrente->e( $sub->url );
                                     $sub_cls = 'olo-vnav-item olo-vnav-item--sub';
                                     if ( $sub_current ) $sub_cls .= ' olo-vnav-item--active';
                                 ?>
@@ -1497,12 +1497,12 @@ class Olobuild_NavMenu_Tile extends Olobuild_Tile_Base {
         $align_class = '';
         if ( $alignment === 'center' ) $align_class = ' uk-flex-center';
         if ( $alignment === 'right' )  $align_class = ' uk-flex-right';
-        $current_url = trailingslashit( home_url( add_query_arg( [], false ) ) );
+        $corrente = Olobuild_Pagina_Corrente::fra( $tree );
         ?>
         <nav class="olo-navmenu olo-navmenu--<?php echo esc_attr( $nav_id ); ?>" role="navigation" aria-label="<?php echo esc_attr__( 'Sub navigation', 'olobuild' ); ?>">
             <ul class="uk-subnav<?php echo esc_attr( $align_class ); ?>">
                 <?php foreach ( $tree as $item ) :
-                    $is_current = trailingslashit( $item->url ) === $current_url;
+                    $is_current = $corrente->e( $item->url );
                 ?>
                     <li<?php echo $is_current ? ' class="uk-active"' : ''; ?>>
                         <a href="<?php echo esc_url( $item->url ); ?>"<?php echo $item->target ? ' target="' . esc_attr( $item->target ) . '"' : ''; ?><?php echo $is_current ? ' aria-current="page"' : ''; ?>>

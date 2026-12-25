@@ -488,7 +488,6 @@ class Olobuild_Mobilebar_Tile extends Olobuild_Tile_Base {
      *                              andava in errore fatale su ogni pagina con la barra.
      */
     private function render_html( $uid, $logo_img, $logo_w, $logo_link, $ham_style, $search_on, $search_ph, $menu_id, $bar_h, $root_pad_sides = [ 'top' => 0, 'right' => 0, 'bottom' => 0, 'left' => 0 ] ) {
-        $current_url = trailingslashit( home_url( add_query_arg( [], false ) ) );
         $search_svg  = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
         $chevron_svg = '<svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>';
 
@@ -535,7 +534,7 @@ class Olobuild_Mobilebar_Tile extends Olobuild_Tile_Base {
             <!-- Dropdown Menu Panel -->
             <div class="olo-mb-dropdown">
                 <nav class="olo-mb-nav" aria-label="<?php echo esc_attr( olobuild_t( 'Mobile navigation' ) ); ?>">
-                    <?php $this->render_menu_items( $menu_id, $current_url, $chevron_svg ); ?>
+                    <?php $this->render_menu_items( $menu_id, $chevron_svg ); ?>
                 </nav>
             </div>
         </div>
@@ -544,7 +543,7 @@ class Olobuild_Mobilebar_Tile extends Olobuild_Tile_Base {
 
     /* ─── Menu Items ─── */
 
-    private function render_menu_items( $menu_id, $current_url, $chevron_svg ) {
+    private function render_menu_items( $menu_id, $chevron_svg ) {
         if ( ! $menu_id ) {
             echo '<ul><li><a href="/">Home</a></li><li><a href="#">' . esc_html( olobuild_t( 'Seleziona un menu nelle impostazioni' ) ) . '</a></li></ul>';
             return;
@@ -567,10 +566,12 @@ class Olobuild_Mobilebar_Tile extends Olobuild_Tile_Base {
             }
         }
 
+        $corrente = Olobuild_Pagina_Corrente::fra( $items );
+
         echo '<ul>';
         foreach ( $tree as $item ) {
             $subs       = $children[ $item->ID ] ?? [];
-            $is_current = trailingslashit( $item->url ) === $current_url;
+            $is_current = $corrente->e( $item->url );
             $li_class   = [];
             if ( $is_current ) $li_class[] = 'olo-mb-active';
             if ( ! empty( $subs ) ) $li_class[] = 'olo-mb-has-children';
@@ -588,7 +589,7 @@ class Olobuild_Mobilebar_Tile extends Olobuild_Tile_Base {
                 echo '<ul class="olo-mb-sub">';
                 foreach ( $subs as $sub ) {
                     $sub_subs    = $children[ $sub->ID ] ?? [];
-                    $sub_current = trailingslashit( $sub->url ) === $current_url;
+                    $sub_current = $corrente->e( $sub->url );
                     $sub_cls     = [];
                     if ( $sub_current ) $sub_cls[] = 'olo-mb-active';
                     if ( ! empty( $sub_subs ) ) $sub_cls[] = 'olo-mb-has-children';
@@ -602,7 +603,7 @@ class Olobuild_Mobilebar_Tile extends Olobuild_Tile_Base {
                         echo '</div>';
                         echo '<ul class="olo-mb-sub">';
                         foreach ( $sub_subs as $ss ) {
-                            $ss_current = trailingslashit( $ss->url ) === $current_url;
+                            $ss_current = $corrente->e( $ss->url );
                             echo '<li' . ( $ss_current ? ' class="olo-mb-active"' : '' ) . '>';
                             echo '<a href="' . esc_url( $ss->url ) . '">' . esc_html( $ss->title ) . '</a>';
                             echo '</li>';

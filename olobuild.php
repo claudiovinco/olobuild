@@ -3,7 +3,7 @@
  * Plugin Name: Olobuild
  * Plugin URI:  https://olotheme.com
  * Description: Professional holonic page builder for WordPress with a drag & drop tile grid system.
- * Version:     1.4.1543
+ * Version:     1.4.1544
  * Author:      Claudio Vinco
  * Author URI:  https://clod.eu
  * Text Domain: olobuild
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'OLOBUILD_VERSION', '1.4.1543' );
+define( 'OLOBUILD_VERSION', '1.4.1544' );
 define( 'OLOBUILD_PATH', plugin_dir_path( __FILE__ ) );
 define( 'OLOBUILD_URL', plugin_dir_url( __FILE__ ) );
 
@@ -514,6 +514,7 @@ require_once OLOBUILD_PATH . 'includes/class-page-css.php';
 require_once OLOBUILD_PATH . 'includes/class-uikit-subset.php';
 require_once OLOBUILD_PATH . 'includes/class-template-library.php';
 require_once OLOBUILD_PATH . 'includes/class-page-integration.php';
+require_once OLOBUILD_PATH . 'includes/class-pagina-corrente.php';
 require_once OLOBUILD_PATH . 'includes/class-header-integration.php';
 require_once OLOBUILD_PATH . 'includes/class-footer-integration.php';
 require_once OLOBUILD_PATH . 'includes/class-single-integration.php';
@@ -574,6 +575,8 @@ require_once OLOBUILD_PATH . 'includes/class-accessibility.php';
 require_once OLOBUILD_PATH . 'includes/class-performance-hints.php';
 require_once OLOBUILD_PATH . 'includes/class-performance-settings.php';
 require_once OLOBUILD_PATH . 'includes/cache/class-full-page-cache.php';
+require_once OLOBUILD_PATH . 'includes/cache/class-ripreparazione.php';
+Olobuild_Ripreparazione::init();
 Olobuild_FullPage_Cache::init();
 require_once OLOBUILD_PATH . 'includes/class-white-label.php';
 require_once OLOBUILD_PATH . 'includes/class-site-import-export.php';

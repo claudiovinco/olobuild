@@ -264,15 +264,11 @@ class Olobuild_Subnav_Tile extends Olobuild_Tile_Base {
 
         if ( $depth === 'auto' ) {
             // Children of the current page's menu item
-            $request_uri  = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
-            $current_url  = home_url( $request_uri );
-            $current_path = rtrim( strtok( wp_parse_url( $current_url, PHP_URL_PATH ) ?: '', '?' ), '/' );
-
             // Find current item in menu
+            $corrente        = Olobuild_Pagina_Corrente::fra( $all_items );
             $current_item_id = 0;
             foreach ( $all_items as $item ) {
-                $item_path = rtrim( wp_parse_url( $item->url, PHP_URL_PATH ) ?: '', '/' );
-                if ( $item_path === $current_path ) {
+                if ( $corrente->e( $item->url ) ) {
                     $current_item_id = $item->ID;
                     break;
                 }

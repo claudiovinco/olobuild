@@ -61675,3 +61675,31 @@ msgstr "Custom proportions, width:height"
 #: 1.4.1541
 msgid "La forma mantiene queste proporzioni su ogni schermo: un cerchio resta un cerchio anche quando la finestra è più alta o più larga. Si regola la larghezza, l’altezza la segue; dove lo spazio non basta il livello si rimpicciolisce e resta al centro del suo posto."
 msgstr "The shape keeps these proportions on every screen: a circle stays a circle even when the window is taller or wider. You set the width and the height follows; where space is tight the layer shrinks and stays centered in its place."
+
+#: 1.4.1544
+msgid "Riprepara le pagine"
+msgstr "Prepare pages again"
+
+#: 1.4.1544
+msgid "Ogni modifica svuota la cache e la prima visita a ogni pagina aspetta. Acceso, il sito rifà da solo la home e le pagine del menu in alto, per computer e per telefono: parte dopo un minuto senza modifiche, lavora una pagina alla volta e ricomincia quando le copie scadono. È lavoro in più per il server: accendilo se la prima visita è lenta."
+msgstr "Every change empties the cache, and the first visit to each page has to wait. When on, the site rebuilds the home page and the pages of the top menu by itself, for computer and phone: it starts after one minute without changes, works on one page at a time and starts again when the copies expire. It is extra work for the server: turn it on if the first visit is slow."
+
+#: 1.4.1544
+msgid "Riprepara anche le altre lingue"
+msgstr "Prepare the other languages too"
+
+#: 1.4.1544
+msgid "Le stesse pagine in tutte le lingue attive di OLOlang, dopo quelle della lingua principale. Il lavoro cresce con il numero di lingue."
+msgstr "The same pages in all the active languages of OLOlang, after those in the main language. The work grows with the number of languages."
+
+#: 1.4.1544
+msgid "Al lavoro"
+msgstr "Working"
+
+#: 1.4.1544
+msgid "Copie pronte"
+msgstr "Copies ready"
+
+#: 1.4.1544
+msgid "Il sito non riesce ad aprire le sue pagine"
+msgstr "The site cannot open its own pages"

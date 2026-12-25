@@ -111,9 +111,26 @@
           <InfoTip :titolo="t('Full-page cache')" :testo="t('Salva l\'HTML generato e lo serve prima di WordPress: abbatte il tempo di risposta (TTFB). Esclude automaticamente utenti loggati, carrello/checkout WooCommerce e richieste POST. Installa il drop-in advanced-cache.php e attiva WP_CACHE; si svuota a ogni modifica di contenuto.')" />
         </div>
         <div class="control-col">
-          <span v-if="form.full_page_cache && motivoCache" class="cfg-pill warn"><span class="dot"></span> {{ motivoCache }}</span>
           <button class="cfg-switch" :class="{ 'is-on': form.full_page_cache }" @click="set('full_page_cache', !form.full_page_cache)" role="switch"></button>
+          <span v-if="form.full_page_cache && motivoCache" class="cfg-pill warn"><span class="dot"></span> {{ motivoCache }}</span>
         </div>
+      </div>
+      <div v-if="form.full_page_cache" class="cfg-row">
+        <div class="label-col">
+          <label>{{ t('Riprepara le pagine') }}</label>
+          <InfoTip :titolo="t('Riprepara le pagine')" :testo="t('Ogni modifica svuota la cache e la prima visita a ogni pagina aspetta. Acceso, il sito rifà da solo la home e le pagine del menu in alto, per computer e per telefono: parte dopo un minuto senza modifiche, lavora una pagina alla volta e ricomincia quando le copie scadono. È lavoro in più per il server: accendilo se la prima visita è lenta.')" />
+        </div>
+        <div class="control-col">
+          <button class="cfg-switch" :class="{ 'is-on': form.full_page_preload }" @click="set('full_page_preload', !form.full_page_preload)" role="switch"></button>
+          <span v-if="form.full_page_preload && ripresa.testo" class="cfg-pill" :class="ripresa.classe" :title="ripresa.intero || null"><span class="dot"></span> {{ ripresa.testo }}</span>
+        </div>
+      </div>
+      <div v-if="form.full_page_cache && form.full_page_preload && stats.fpc.lingue > 1" class="cfg-row">
+        <div class="label-col">
+          <label>{{ t('Riprepara anche le altre lingue') }}</label>
+          <InfoTip :titolo="t('Riprepara anche le altre lingue')" :testo="t('Le stesse pagine in tutte le lingue attive di OLOlang, dopo quelle della lingua principale. Il lavoro cresce con il numero di lingue.')" />
+        </div>
+        <div class="control-col"><button class="cfg-switch" :class="{ 'is-on': form.full_page_preload_lang }" @click="set('full_page_preload_lang', !form.full_page_preload_lang)" role="switch"></button></div>
       </div>
       <div class="cfg-row">
         <div class="label-col">
@@ -306,6 +323,8 @@ const INIZIALE = {
   critical_css_sections: 2,
   // Asset Optimizer
   full_page_cache: false,
+  full_page_preload: false,
+  full_page_preload_lang: false,
   defer_js: true,
   css_cache_files: true,
   minify_css: true,
@@ -329,7 +348,7 @@ const INIZIALE = {
 const form = ref({ ...INIZIALE });
 
 const stats = ref({
-  fpc: { attiva: false, motivo: '', pagine: 0 },
+  fpc: { attiva: false, motivo: '', pagine: 0, lingue: 0, ripresa: { stato: '' } },
   fpc_size: '—',
   css_files: 0,
   css_size: '—',
@@ -347,6 +366,19 @@ const MOTIVI_CACHE = {
 const motivoCache = computed(() => {
   const m = stats.value.fpc && stats.value.fpc.motivo;
   return m ? t(MOTIVI_CACHE[m] || m) : '';
+});
+
+// A che punto è «Riprepara le pagine» (Olobuild_Ripreparazione::stato()).
+const ripresa = computed(() => {
+  const r = (stats.value.fpc && stats.value.fpc.ripresa) || {};
+  if (r.stato === 'attesa') return { testo: t('In attesa'), classe: 'off' };
+  if (r.stato === 'lavora') return { testo: `${t('Al lavoro')}: ${r.pronte}`, classe: 'off' };
+  if (r.stato === 'finita') return { testo: `${t('Copie pronte')}: ${r.pronte}`, classe: 'ok' };
+  if (r.stato === 'ferma') {
+    const codice = String(r.motivo || '').replace(/^cURL error (\d+):.*$/s, 'cURL $1');
+    return { testo: t('Il sito non riesce ad aprire le sue pagine') + (codice ? ` (${codice})` : ''), classe: 'warn', intero: r.motivo };
+  }
+  return { testo: '', classe: '' };
 });
 
 const FLAG_KEYS = [
@@ -415,13 +447,20 @@ async function saveSettings() {
 const onSave = cfgJob(TAB_ID, saveSettings);
 const onDiscard = cfgJob(TAB_ID, reloadJob(loaded, loadSettings));
 
+// Mentre le pagine si ripreparano il conto si aggiorna da solo.
+let giroStati = 0;
 onMounted(() => {
   lettura.leggi();
   loadStats();
+  giroStati = setInterval(() => {
+    const s = stats.value.fpc && stats.value.fpc.ripresa && stats.value.fpc.ripresa.stato;
+    if (!document.hidden && (s === 'attesa' || s === 'lavora')) loadStats();
+  }, 15000);
   window.addEventListener('olo-cfg-save', onSave);
   window.addEventListener('olo-cfg-discard', onDiscard);
 });
 onBeforeUnmount(() => {
+  clearInterval(giroStati);
   window.removeEventListener('olo-cfg-save', onSave);
   window.removeEventListener('olo-cfg-discard', onDiscard);
 });

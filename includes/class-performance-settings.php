@@ -152,6 +152,8 @@ class Olobuild_Performance_Settings {
             'full_page_cache'       => false,
             'full_page_ttl'         => 8,    // ore
             'full_page_exclude'     => '',   // sottostringhe di URL da escludere, una per riga
+            'full_page_preload'      => false, // home e pagine del menu rifatte in sottofondo (Olobuild_Ripreparazione)
+            'full_page_preload_lang' => false, // anche nelle altre lingue
             // CSS per-tile: serve solo le porzioni di frontend.css dei tile in pagina
             'css_per_tile'          => false,
             // UIkit subset: solo i componenti uk-* usati dal sito (auto-appreso)
@@ -211,6 +213,7 @@ class Olobuild_Performance_Settings {
             'critical_css_enabled', 'defer_js', 'css_cache_files', 'minify_css',
             'css_per_tile', 'uikit_subset', 'resource_hints', 'font_preload',
             'fetchpriority', 'lazy_videos', 'browser_cache_headers', 'full_page_cache',
+            'full_page_preload', 'full_page_preload_lang',
             'remove_jquery_migrate', 'remove_emoji_scripts',
             'remove_block_css', 'remove_classic_theme',
         ];

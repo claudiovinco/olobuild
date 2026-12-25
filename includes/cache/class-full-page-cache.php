@@ -203,6 +203,12 @@ class Olobuild_FullPage_Cache {
         return $dati;
     }
 
+    /** Le lingue che hanno l'indirizzo ?lang=xx e il cookie olo_lang ([] senza OLOlang o con indirizzi di un altro tipo). */
+    public static function lingue_per_indirizzo() {
+        $dati = self::dati_lingue();
+        return $dati['lingua_url'] ? $dati['lingue'] : [];
+    }
+
     /** Impronta dei dati delle lingue; '' senza OLOlang, come l'opzione che non c'è ancora. */
     private static function impronta_lingue( array $dati ) {
         return $dati['lingue'] ? md5( (string) wp_json_encode( $dati ) ) : '';
@@ -503,6 +509,10 @@ class Olobuild_FullPage_Cache {
             wp_delete_file( $f );
         }
         update_option( 'olo_fpc_last_purge', time(), false );
+        // «Riprepara le pagine»: se è accesa, le pagine principali si rifanno da sole in sottofondo.
+        if ( class_exists( 'Olobuild_Ripreparazione' ) ) {
+            Olobuild_Ripreparazione::svuotata();
+        }
         return $n;
     }
 
@@ -512,7 +522,7 @@ class Olobuild_FullPage_Cache {
      * advanced-cache.php, wp-config.php non scrivibile, drop-in mancante), quante
      * pagine ci sono e quando è stata svuotata l'ultima volta.
      *
-     * @return array{attiva:bool,motivo:string,pagine:int,byte:int,ultimo:int}
+     * @return array{attiva:bool,motivo:string,pagine:int,byte:int,ultimo:int,lingue:int,ripresa:array}
      */
     public static function stato() {
         $head = file_exists( self::dropin_path() ) ? (string) @file_get_contents( self::dropin_path(), false, null, 0, 600 ) : '';
@@ -555,6 +565,8 @@ class Olobuild_FullPage_Cache {
             'pagine' => $n,
             'byte'   => $b,
             'ultimo' => (int) get_option( 'olo_fpc_last_purge', 0 ),
+            'lingue'  => count( self::dati_lingue()['lingue'] ),
+            'ripresa' => class_exists( 'Olobuild_Ripreparazione' ) ? Olobuild_Ripreparazione::stato() : [ 'stato' => '' ],
         ];
     }
 
@@ -605,5 +617,8 @@ class Olobuild_FullPage_Cache {
         self::ensure_wp_cache( false );
         self::write_config( false );
         self::purge_all();
+        if ( class_exists( 'Olobuild_Ripreparazione' ) ) {
+            Olobuild_Ripreparazione::ferma();
+        }
     }
 }

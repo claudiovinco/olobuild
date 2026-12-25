@@ -882,6 +882,18 @@ export const SETTINGS_FIELD_INDEX = {
 		},
 		{
 			"kind": "field",
+			"label": "Riprepara le pagine",
+			"hint": "Ogni modifica svuota la cache e la prima visita a ogni pagina aspetta. Acceso, il sito rifà da solo la home e le pagine del menu in alto, per computer e per telefono: parte dopo un minuto senza modifiche, lavora una pagina alla volta e ricomincia quando le copie scadono. È lavoro in più per il server: accendilo se la prima visita è lenta.",
+			"section": "Asset optimizer"
+		},
+		{
+			"kind": "field",
+			"label": "Riprepara anche le altre lingue",
+			"hint": "Le stesse pagine in tutte le lingue attive di OLOlang, dopo quelle della lingua principale. Il lavoro cresce con il numero di lingue.",
+			"section": "Asset optimizer"
+		},
+		{
+			"kind": "field",
 			"label": "Defer JavaScript",
 			"hint": "Aggiunge defer agli script frontend di Olobuild. Non blocca il rendering della pagina.",
 			"section": "Asset optimizer"

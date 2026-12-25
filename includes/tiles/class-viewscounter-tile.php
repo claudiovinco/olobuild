@@ -41,6 +41,7 @@ class Olobuild_Viewscounter_Tile extends Olobuild_Tile_Base {
         'duckduckbot', 'twitterbot', 'applebot', 'semrush',
         'ahrefsbot', 'mj12bot', 'dotbot', 'petalbot',
         'bytespider', 'gptbot', 'claudebot',
+        'olobuild-cache', // il sito che riprepara le sue pagine (Olobuild_Ripreparazione)
     ];
 
     public function get_controls() { return []; }
