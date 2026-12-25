@@ -33,6 +33,9 @@ class Olobuild_FullPage_Cache {
     /** Opzione con la versione del plugin per cui la cache è valida. */
     const VERSION_OPT = 'olobuild_fpc_version';
 
+    /** Opzione con l'impronta delle lingue scritte in fpc-config.php (vedi allinea_lingue()). */
+    const LINGUE_OPT = 'olobuild_fpc_lingue';
+
     public static function init() {
         // Ogni deploy (bump di OLOBUILD_VERSION) invalida le pagine in cache: gli asset
         // versionati (subset UIkit, CSS pagina) cambiano nome e l'HTML vecchio li
@@ -51,6 +54,9 @@ class Olobuild_FullPage_Cache {
             self::remove_wp_config_backup();
             update_option( self::VERSION_OPT, OLOBUILD_VERSION, true );
         }
+
+        // Le lingue di OLOlang stanno in fpc-config.php: se cambiano la configurazione si riscrive.
+        add_action( 'init', [ __CLASS__, 'allinea_lingue' ], 20 );
 
         // Reagisce al cambio delle impostazioni Performance (toggle/ttl/esclusioni).
         add_action( 'update_option_' . self::OPT, [ __CLASS__, 'on_settings_change' ], 10, 2 );
@@ -162,6 +168,73 @@ class Olobuild_FullPage_Cache {
             define( 'DONOTCACHEPAGE', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- costante standard dei plugin di cache.
         }
         do_action( 'litespeed_control_set_nocache', 'olobuild: ' . $motivo );
+    }
+
+    /* ── lingue di OLOlang ─────────────────────────────────── */
+
+    /**
+     * Ciò che il drop-in deve sapere di OLOlang per tenere in cache le pagine ?lang=xx (1.4.1543): le lingue attive,
+     * se le lingue hanno quell'indirizzo, e dove si scrive il cookie olo_lang (come Olo_Lang_Cache_Integration::
+     * write_cookie()). Senza OLOlang è tutto vuoto e quelle pagine passano a WordPress, come sempre.
+     *
+     * @return array{lingue:string[],lingua_url:bool,lingua_dominio:string,lingua_copia:string[]}
+     */
+    private static function dati_lingue() {
+        $dati = [ 'lingue' => [], 'lingua_url' => false, 'lingua_dominio' => '', 'lingua_copia' => [] ];
+        if ( ! class_exists( 'Olo_Lang_Language' ) || ! method_exists( 'Olo_Lang_Language', 'get_language_codes' ) ) {
+            return $dati;
+        }
+        $dati['lingue'] = array_values( array_filter( (array) Olo_Lang_Language::get_language_codes(), static function ( $c ) {
+            return is_string( $c ) && '' !== $c;
+        } ) );
+        // write_cookie() c'è dalla 3.27.11: con una OLOlang più vecchia il cookie si scriveva in un altro modo.
+        $conf = Olo_Lang_Language::get_config();
+        if ( 'parameter' !== ( $conf['url_mode'] ?? 'parameter' ) || ! method_exists( 'Olo_Lang_Cache_Integration', 'write_cookie' ) ) {
+            return $dati;
+        }
+        $dati['lingua_url'] = true;
+        // Il dominio condiviso com'è scritto: se vale per l'host della richiesta lo decide il drop-in, perché questa
+        // configurazione può scriverla anche WP-CLI, dove un host non c'è.
+        $dominio = strtolower( ltrim( trim( (string) apply_filters( 'olo_lang_cookie_domain', (string) get_option( 'olo_lang_cookie_domain', '' ) ) ), '.' ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- filtro di OLOlang, letto com'è.
+        $dati['lingua_dominio'] = false !== strpos( $dominio, '.' ) ? $dominio : '';
+        if ( defined( 'COOKIEPATH' ) && COOKIEPATH && '/' !== COOKIEPATH ) {
+            $dati['lingua_copia'] = [ (string) COOKIEPATH, ( defined( 'COOKIE_DOMAIN' ) && COOKIE_DOMAIN ) ? (string) COOKIE_DOMAIN : '' ];
+        }
+        return $dati;
+    }
+
+    /** Impronta dei dati delle lingue; '' senza OLOlang, come l'opzione che non c'è ancora. */
+    private static function impronta_lingue( array $dati ) {
+        return $dati['lingue'] ? md5( (string) wp_json_encode( $dati ) ) : '';
+    }
+
+    /**
+     * Riscrive la configurazione del drop-in quando le lingue non sono più quelle scritte: una lingua accesa o spenta,
+     * OLOlang attivata o disattivata, il dominio del cookie cambiato, anche da WP-CLI o con un ripristino. Si guarda a
+     * ogni richiesta che arriva a WordPress (un confronto fra due stringhe) invece di inseguire ogni modo di cambiarle.
+     * Le pagine si svuotano: selettore e hreflang elencano le lingue di prima.
+     */
+    public static function allinea_lingue() {
+        if ( ! self::is_enabled() || self::impronta_lingue( self::dati_lingue() ) === (string) get_option( self::LINGUE_OPT, '' ) ) {
+            return;
+        }
+        if ( self::write_config( true ) ) {
+            self::purge_all();
+        }
+    }
+
+    /**
+     * La pagina chiesta con ?lang=xx si può tenere in cache? Solo se OLOlang l'ha fatta in quella lingua e scrive lui
+     * il cookie, perché dalla cache lo scrive il drop-in. Nelle demo dei temi no: la lingua resta quella principale e
+     * il cookie non si tocca (Olobuild_Demo_Temi::lascia_il_cookie_della_lingua()).
+     *
+     * @param string $lingua Codice preso dall'indirizzo.
+     * @return bool
+     */
+    public static function lingua_salvabile( $lingua ) {
+        return class_exists( 'Olo_Lang_Language' )
+            && Olo_Lang_Language::detect_current_lang() === $lingua
+            && false !== has_action( 'init', [ 'Olo_Lang_Cache_Integration', 'ensure_cookie' ] );
     }
 
     private static function cache_dir()     { return WP_CONTENT_DIR . '/cache/olobuild/'; }
@@ -371,13 +444,14 @@ class Olobuild_FullPage_Cache {
             update_option( self::SALT_OPT, $salt, false );
         }
 
-        $cfg = [
+        $lingue = self::dati_lingue();
+        $cfg    = [
             'enabled'     => (bool) $enabled,
             'ttl'         => $ttl_hours * HOUR_IN_SECONDS,
             'vary_device' => true,
             'exclude_uri' => $exclude,
             'salt'        => (string) $salt,
-        ];
+        ] + $lingue;
 
         if ( ! file_exists( $dir . 'index.html' ) ) {
             @file_put_contents( $dir . 'index.html', '' );
@@ -386,7 +460,25 @@ class Olobuild_FullPage_Cache {
         // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_var_export -- var_export() serializza l'array di config in un file PHP valido (config del drop-in), non è codice di debug
         $php = "<?php\n// Generato da Olobuild_FullPage_Cache: non modificare a mano.\nreturn " . var_export( $cfg, true ) . ";\n";
 
-        return (bool) @file_put_contents( self::config_path(), $php, LOCK_EX );
+        // Sostituzione atomica: dalla 1.4.1543 la configurazione può cambiare mentre il sito è visitato, e il drop-in la
+        // include a ogni richiesta (letta a metà sarebbe un errore di sintassi). Il file di passaggio finisce in .php:
+        // contiene il salt e, se restasse, il server lo eseguirebbe invece di consegnarlo come testo.
+        $dest = self::config_path();
+        $tmp  = $dir . 'fpc-config.' . getmypid() . '.php';
+        if ( strlen( $php ) !== @file_put_contents( $tmp, $php, LOCK_EX ) ) {
+            wp_delete_file( $tmp );
+            return false;
+        }
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename -- sostituzione atomica (stesso filesystem): WP_Filesystem non garantisce l'atomicità
+        if ( ! @rename( $tmp, $dest ) ) {
+            wp_delete_file( $tmp );
+            return false;
+        }
+        if ( function_exists( 'opcache_invalidate' ) ) {
+            @opcache_invalidate( $dest, true ); // senza, la copia compilata può restare quella di prima
+        }
+        update_option( self::LINGUE_OPT, self::impronta_lingue( $lingue ), true );
+        return true;
     }
 
     /* ── invalidazione ─────────────────────────────────────── */

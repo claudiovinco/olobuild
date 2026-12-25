@@ -3,6 +3,11 @@
 Le modifiche di ogni versione, dalla più recente. Ogni voce dice cosa cambia per chi usa Olobuild.
 La bacheca mostra le ultime 2 versioni nel Centro risorse, la pagina Guida le mostra tutte.
 
+## v1.4.1543 - 2026-12-25 (Pagine nelle altre lingue più veloci)
+- Cache a pagina intera: con OLOlang anche gli indirizzi delle altre lingue (?lang=en, ?lang=de…) si aprono dalla cache, dalla seconda visita in poi. Sono quelli di chi arriva da Google o da un collegamento condiviso.
+- La lingua scelta resta ricordata mentre si gira per il sito, anche quando la pagina arriva dalla cache.
+- Le lingue della cache si aggiornano da sole quando ne accendi o ne spegni una in OLOlang. Le varianti come il portoghese del Brasile hanno la loro copia.
+
 ## v1.4.1542 - 2026-12-24 (Temi: le aperture sul tablet)
 - Fiori d'Arancio e Sillage: nelle aperture i testi del cartoncino e le etichette delle note hanno più respiro sul tablet.
 - Fermento, Focolare, Cangiante, Ciak e Riga di Comando: bollicine, scintille e puntini delle aperture usano «Proporzioni» e restano tondi su ogni schermo.

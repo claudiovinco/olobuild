@@ -15,7 +15,7 @@
  * con PHP puro e servono solo a decidere (confronti) e a comporre la chiave (md5): non
  * finiscono mai in una pagina. Le magic quotes di WordPress non sono ancora applicate.
  *
- * La configurazione (enabled, ttl, esclusioni) è letta da cache/olobuild/fpc-config.php,
+ * La configurazione (enabled, ttl, esclusioni, lingue di OLOlang) è letta da cache/olobuild/fpc-config.php,
  * scritto da Olobuild_FullPage_Cache. Se manca o enabled=false, il drop-in è inerte.
  * La copia in wp-content si riallinea a questo file a ogni nuova versione del plugin
  * (Olobuild_FullPage_Cache::init()).
@@ -111,6 +111,10 @@ if ( ! function_exists( 'olobuild_fpc_gz' ) ) {
         'exclude_uri'  => [],             // sottostringhe di REQUEST_URI da non cachare
         'vary_device'  => true,           // variante mobile/desktop separata
         'salt'         => defined( 'WP_CACHE_KEY_SALT' ) ? WP_CACHE_KEY_SALT : '',
+        'lingue'       => [],             // codici delle lingue attive di OLOlang ([] = OLOlang non c'è)
+        'lingua_url'   => false,          // le lingue hanno l'indirizzo ?lang=xx
+        'lingua_dominio' => '',           // dominio condiviso del cookie olo_lang, senza punto iniziale
+        'lingua_copia' => [],             // [ path, dominio ] della copia del cookie da togliere (sito in sottocartella)
     ];
     $cfg_file = $dir . 'fpc-config.php';
     if ( is_file( $cfg_file ) ) {
@@ -164,13 +168,23 @@ if ( ! function_exists( 'olobuild_fpc_gz' ) ) {
     }
 
     // --- Query string: si cacha solo l'URL "pulito". I parametri di tracking
-    //     vengono ignorati (stessa pagina); qualsiasi altro parametro => no cache. ---
-    $qs = $srv( 'QUERY_STRING' );
+    //     vengono ignorati (stessa pagina); qualsiasi altro parametro => no cache.
+    //     Fa eccezione ?lang=xx (1.4.1543): è l'indirizzo ufficiale delle pagine nelle altre lingue (canonical e
+    //     hreflang di OLOlang), quello di chi arriva da un motore di ricerca o da un collegamento condiviso. Vale
+    //     solo se è scritto esattamente come una lingua attiva: con due lettere qualsiasi chiunque riempirebbe
+    //     il disco di copie. ---
+    $lingue   = array_filter( (array) $cfg['lingue'], 'is_string' );
+    $lang_url = '';
+    $qs       = $srv( 'QUERY_STRING' );
     if ( $qs !== '' ) {
         parse_str( $qs, $params );
         $tracking = [ 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid', 'gad_source', 'mc_cid', 'mc_eid', '_ga' ];
         foreach ( $tracking as $t ) {
             unset( $params[ $t ] );
+        }
+        if ( ! empty( $cfg['lingua_url'] ) && isset( $params['lang'] ) && in_array( $params['lang'], $lingue, true ) ) {
+            $lang_url = $params['lang'];
+            unset( $params['lang'] );
         }
         if ( ! empty( $params ) ) {
             return; // parametri significativi: contenuto potenzialmente diverso.
@@ -208,19 +222,38 @@ if ( ! function_exists( 'olobuild_fpc_gz' ) ) {
 
     // Variante per lingua: OLObuild può servire contenuti diversi in base al
     // cookie olo_lang. Includerlo nella chiave evita di servire la lingua sbagliata
-    // (su sito monolingua resta un'unica variante). Con più cookie olo_lang (la copia
-    // del solo host accanto a quella condivisa fra più siti dello stesso dominio,
-    // OLOlang 3.27.11) vale l'ULTIMO, come per OLOlang: $_COOKIE terrebbe il primo,
-    // cioè il più vecchio. Valore accettato solo se sono due lettere.
-    $valori = [];
-    $grezzo = $srv( 'HTTP_COOKIE' );
-    if ( $grezzo !== '' && preg_match_all( '/(?:^|;)\s*olo_lang=([^;]*)/', $grezzo, $m_lang ) ) {
-        $valori = $m_lang[1];
-    } elseif ( isset( $_COOKIE['olo_lang'] ) && is_string( $_COOKIE['olo_lang'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- drop-in pre-bootstrap (WP_CACHE): niente intestazione Cookie grezza; valore validato sotto con una whitelist di due lettere.
-        $valori = [ $_COOKIE['olo_lang'] ]; // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- come sopra: validato sotto.
+    // (su sito monolingua resta un'unica variante). Si legge come lo legge OLOlang
+    // (normalize_cookie()): con più cookie olo_lang (la copia del solo host accanto a
+    // quella condivisa fra più siti dello stesso dominio, OLOlang 3.27.11) vale
+    // l'ULTIMO, altrimenti quello di $_COOKIE.
+    $cookie_lang = null;
+    $doppio      = false;
+    if ( preg_match_all( '/(?:^|;)\s*olo_lang=([^;]*)/', $srv( 'HTTP_COOKIE' ), $m_lang ) > 1 ) {
+        $cookie_lang = rawurldecode( (string) end( $m_lang[1] ) );
+        $doppio      = true;
+    } elseif ( isset( $_COOKIE['olo_lang'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- drop-in pre-bootstrap (WP_CACHE): sola lettura, validato sotto.
+        $cookie_lang = is_string( $_COOKIE['olo_lang'] ) ? $_COOKIE['olo_lang'] : '?'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- come sopra: confrontato con l'elenco delle lingue attive o con due lettere, mai stampato.
     }
-    $ultimo = $valori ? strtolower( trim( rawurldecode( (string) end( $valori ) ) ) ) : '';
-    $lang   = preg_match( '/^[a-z]{2}$/', $ultimo ) ? $ultimo : '';
+    $lang = '';
+    if ( $lang_url !== '' ) {
+        // Una copia a parte da quella del cookie: la pagina può dipendere dall'indirizzo (voce di menu accesa,
+        // condizioni «parametro nell'indirizzo» e «l'indirizzo contiene», contenuti dinamici con l'URL).
+        $lang = $lang_url . '|?lang';
+    } elseif ( $lingue ) {
+        // Con OLOlang il cookie deve essere proprio una lingua attiva. Un valore diverso che OLOlang potrebbe
+        // capire in un altro modo (EN, pt-br non attivo, una lingua tolta) non si serve e non si salva: fino alla
+        // 1.4.1542 «EN» salvava la pagina italiana come copia inglese, e pt-br la portoghese come copia di tutti.
+        if ( $cookie_lang !== null && $cookie_lang !== '' ) {
+            if ( ! in_array( $cookie_lang, $lingue, true ) ) {
+                return;
+            }
+            $lang = $cookie_lang;
+        }
+    } elseif ( $cookie_lang !== null ) {
+        // Senza OLOlang (o prima che la configurazione sia riscritta): solo due lettere.
+        $ultimo = strtolower( trim( $cookie_lang ) );
+        $lang   = preg_match( '/^[a-z]{2}$/', $ultimo ) ? $ultimo : '';
+    }
 
     // Variante per i motori di ricerca e delle IA: a loro OLObuild dà la pagina intera, senza tile pigre in
     // <template> (Olobuild_Frontend_Renderer::pagina_intera(), stessa regex di MOTORI: tenerle uguali). Una copia a
@@ -249,6 +282,33 @@ if ( ! function_exists( 'olobuild_fpc_gz' ) ) {
             header( 'Vary: Accept-Encoding' );
             header( 'X-Olo-Cache: HIT' );
             header( 'X-Olo-Cache-Age: ' . $age );
+            // Da ?lang=xx la lingua va ricordata anche quando risponde la cache: WordPress non parte e nessun altro
+            // scriverebbe olo_lang, così al clic dopo (i collegamenti interni non hanno ?lang) il visitatore
+            // tornerebbe nella lingua principale. Stessi cookie di Olo_Lang_Cache_Integration::write_cookie(), e solo
+            // quando li scriverebbe ensure_cookie(): lingua diversa da quella ricordata, o più copie del cookie.
+            if ( $lang_url !== '' && ( $cookie_lang !== $lang_url || $doppio ) && ! headers_sent() ) {
+                $solo_host = explode( ':', $host )[0];
+                $dominio   = strtolower( ltrim( (string) $cfg['lingua_dominio'], '.' ) );
+                $dominio   = ( $dominio !== '' && ( $solo_host === $dominio || substr( $solo_host, -( strlen( $dominio ) + 1 ) ) === '.' . $dominio ) ) ? '.' . $dominio : '';
+                $biscotti  = [];
+                if ( $dominio !== '' ) {
+                    $biscotti[] = [ '', '/', '' ]; // la copia del solo host coprirebbe quella condivisa
+                }
+                if ( ! empty( $cfg['lingua_copia'][0] ) ) {
+                    $biscotti[] = [ '', (string) $cfg['lingua_copia'][0], (string) ( $cfg['lingua_copia'][1] ?? '' ) ];
+                }
+                $biscotti[] = [ $lang_url, '/', $dominio ];
+                foreach ( $biscotti as $b ) {
+                    setcookie( 'olo_lang', $b[0], [
+                        'expires'  => time() + ( $b[0] === '' ? -31536000 : 31536000 ),
+                        'path'     => $b[1],
+                        'domain'   => $b[2],
+                        'secure'   => $https,
+                        'httponly' => false, // lo leggono anche i selettori di lingua in JavaScript
+                        'samesite' => 'Lax',
+                    ] );
+                }
+            }
             if ( $gz !== '' ) {
                 header( 'Content-Encoding: gzip' );
                 header( 'Content-Length: ' . (int) @filesize( $gz ) );
@@ -273,7 +333,7 @@ if ( ! function_exists( 'olobuild_fpc_gz' ) ) {
         return; // non generiamo cache da una HEAD.
     }
 
-    $GLOBALS['olobuild_fpc_ctx'] = [ 'dir' => $dir, 'file' => $file, 'ttl' => (int) $cfg['ttl'] ];
+    $GLOBALS['olobuild_fpc_ctx'] = [ 'dir' => $dir, 'file' => $file, 'ttl' => (int) $cfg['ttl'], 'lingua' => $lang_url ];
 
     ob_start( static function ( $html ) {
         $ctx = isset( $GLOBALS['olobuild_fpc_ctx'] ) ? $GLOBALS['olobuild_fpc_ctx'] : null;
@@ -306,6 +366,14 @@ if ( ! function_exists( 'olobuild_fpc_gz' ) ) {
         }
         if ( stripos( $html, '</html>' ) === false ) {
             return $html; // risposta parziale / non una pagina completa.
+        }
+
+        // Da ?lang=xx si salva solo se OLOlang ha davvero fatto la pagina in quella lingua e ne scrive il cookie:
+        // nelle demo dei temi, per esempio, no (Olobuild_FullPage_Cache::lingua_salvabile()).
+        if ( $ctx['lingua'] !== '' && ! ( class_exists( 'Olobuild_FullPage_Cache', false )
+            && method_exists( 'Olobuild_FullPage_Cache', 'lingua_salvabile' )
+            && Olobuild_FullPage_Cache::lingua_salvabile( $ctx['lingua'] ) ) ) {
+            return $html;
         }
 
         // Una tile con una condizione a tempo (Fascia oraria, date, giorni, mesi, «Mostra dal / fino al») ha detto
