@@ -159,5 +159,5 @@ Media: `scripts/temi/cinque_media.py` (Pexels), disegni `cinque_disegni.py`, log
   bollino e il suo video.
 - Giro finale di tutte le pagine a 1440 e a 390 per i cinque temi, senza errori nella console.
 - Pagina di prova `prova-percorso` tolta dal sottosito (404).
-- 1.4.1242 col treno su tutti i siti (commit 4525b0d7); 1.4.1243–1245 (commit cd9150a6) col difetto 16 e 17 e le anteprime v2 di Ruota Libera e del telefono di Doppio Senso.
+- 1.4.1242 col treno su tutti i siti (commit a47ec7ac); 1.4.1243–1245 (commit 4969ff61) col difetto 16 e 17 e le anteprime v2 di Ruota Libera e del telefono di Doppio Senso.
 - Da fare: il Contatore Visite (difetto 8); decidere se rigenerare i temi già scritti col corsivo finto (difetto 9).
